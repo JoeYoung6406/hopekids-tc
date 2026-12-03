@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Hope Kids 台中分部 大班《四把金鑰匙》闖關動畫：老師投影操作，帶孩子複習挪亞、亞伯拉罕、摩西、大衛四個約，四關問答找回四把鑰匙，最後打開應許寶盒，看見四把鑰匙都對上耶穌的出生。">
-<title>四把金鑰匙｜闖關動畫</title>
+<meta name="description" content="Hope Kids 台中分部 大班《四把金鑰匙》故事動畫：老師投影操作，一頁從頭帶到尾。16 幀故事、四個約的關卡與鑰匙問題、開應許寶盒，最後四把鑰匙一一對上耶穌出生時天使報的好消息；可另開講者畫面看台詞。">
+<title>四把金鑰匙｜故事動畫</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Serif+TC:wght@700&display=swap">
@@ -94,7 +94,7 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
   background:linear-gradient(rgba(6,8,28,0),rgba(6,8,28,.6))}
 .rline{position:absolute;left:0;top:0;width:1920px;height:96px;overflow:visible}
 .rbase{fill:none;stroke:rgba(255,228,138,.4);stroke-width:6;stroke-dasharray:2 16;stroke-linecap:round}
-.rp{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-dasharray:1610;stroke-dashoffset:1610;
+.rp{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-dasharray:1646;stroke-dashoffset:1646;
   transition:stroke-dashoffset 1s cubic-bezier(.3,.8,.3,1)}
 .rflow{fill:none;stroke:#fffbe6;stroke-width:7;stroke-linecap:round;stroke-dasharray:6 34;opacity:0}
 [data-a="5"] .rflow,[data-scene="end"] .rflow{opacity:1;animation:flow 1.1s linear infinite}
@@ -108,7 +108,7 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
 .stop .lb{display:flex;flex-direction:column;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.85)}
 .stop b{font-weight:400;font-size:28px}
 .stop small{display:none;font-size:19px;color:var(--gold-hi)}
-[data-scene="align"] .stop small,[data-scene="end"] .stop small{display:block}
+.stop.done small,.stop.now small,[data-scene="align"] .stop small,[data-scene="end"] .stop small,[data-scene="craft"] .stop small{display:block}
 .stop.done .dot{background:#3a3010;border-color:var(--gold)}
 .stop.now .dot{border-color:#fff;box-shadow:0 0 0 6px rgba(245,197,66,.35),0 0 28px rgba(245,197,66,.85)}
 .stop:focus-visible{outline:3px solid var(--gold-hi);outline-offset:4px;border-radius:999px}
@@ -143,8 +143,10 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
 .cap cite{margin-top:6px;font-size:28px;color:var(--ink-2)}
 .cap > *{opacity:0}
 .cap.in > *{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
-.cap.in > :nth-child(2){animation-delay:.9s}
-.cap.in > :nth-child(3){animation-delay:1.8s}
+.cap.in > :nth-child(2){animation-delay:.7s}
+.cap.in > :nth-child(3){animation-delay:1.4s}
+.cap.in > :nth-child(4){animation-delay:2.1s}
+.cap.in > :nth-child(5){animation-delay:2.8s}
 .cap.in > .later{animation:none;opacity:0;display:none}
 .cap.in.more > .later{display:block}
 .cap.in.more > .later{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both}
@@ -411,6 +413,155 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
 .scene.on .ekeys svg:nth-child(3){animation-delay:2.6s}
 .scene.on .ekeys svg:nth-child(4){animation-delay:2.8s}
 
+/* ---------- 字卡：問句、小字、長的大字 ---------- */
+.cap .ask{display:inline-block;margin-top:14px;padding:6px 24px;border-radius:18px;background:var(--ruby);color:#fff;font-size:42px;line-height:1.4}
+.cap .note{margin-top:10px;font-size:32px;line-height:1.5;color:var(--ink-2)}
+.cap .big.m{font-size:80px;-webkit-text-stroke-width:8px}
+.cap .big.s{font-size:64px;-webkit-text-stroke-width:8px}
+.cap .big.xs{font-size:56px;-webkit-text-stroke-width:7px}
+.qsub{margin:8px 0 0;font-size:36px;color:var(--gold-hi);text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.qsub:empty{display:none}
+
+/* ---------- 應許之路：第一個應許之後，終點越來越亮 ---------- */
+.stop.end .dot{transition:box-shadow .8s,background .4s,border-color .4s}
+[data-glow="1"] .stop.end .dot{box-shadow:0 0 14px 2px rgba(255,214,110,.45)}
+[data-glow="2"] .stop.end .dot{box-shadow:0 0 18px 4px rgba(255,214,110,.55)}
+[data-glow="3"] .stop.end .dot{box-shadow:0 0 22px 6px rgba(255,214,110,.65)}
+[data-glow="4"] .stop.end .dot{box-shadow:0 0 28px 9px rgba(255,214,110,.78)}
+[data-glow="5"] .stop.end .dot{box-shadow:0 0 34px 13px rgba(255,214,110,.92)}
+[data-flag="road"] .road{animation:roadglow 1.6s ease-in-out .5s 2}
+[data-flag="promise"] .stop.end .dot{animation:endping 1.4s ease-in-out 1.2s 3}
+@keyframes roadglow{50%{filter:brightness(1.7) drop-shadow(0 0 12px rgba(255,214,110,.9))}}
+@keyframes endping{50%{transform:scale(1.35)}}
+
+/* ---------- 寶盒縫隙透出的光：封條越少，光越亮 ---------- */
+#box .leak{opacity:0;transition:opacity .8s}
+[data-keys="1"] #box .leak{opacity:.25}
+[data-keys="2"] #box .leak{opacity:.45}
+[data-keys="3"] #box .leak{opacity:.7}
+[data-keys="4"] #box .leak{opacity:.95}
+[data-scene="open"] #box .leak{opacity:0}
+
+/* ---------- 老鷹 ---------- */
+.fx .eagle{position:absolute;left:0;top:140px;width:300px;height:135px;opacity:0;transition:opacity .6s}
+.fx.eagling .eagle{opacity:1;animation:eaglefly 11s linear infinite}
+.fx .eagle svg{display:block;width:100%;height:100%;transform-origin:50% 40%;animation:flap .7s ease-in-out infinite alternate}
+@keyframes eaglefly{from{transform:translate(-340px,70px)}50%{transform:translate(900px,-10px)}to{transform:translate(2160px,50px)}}
+@keyframes flap{to{transform:scaleY(.55)}}
+
+/* ---------- 保護／綁住的按鈕字 ---------- */
+.oxb{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.oxb .oxl{font-size:38px;line-height:1.1;color:var(--ink)}
+.oxb .oxl:empty{display:none}
+.oxb.lbl svg{width:140px;height:140px}
+.cdone-sub{margin:22px 0 0;font-size:40px;color:#fff6dc;text-shadow:0 3px 12px rgba(0,0,0,.8);opacity:0}
+[data-state="done"] .cdone-sub{animation:rise .7s 1.3s both}
+
+/* ---------- 方舟有多長 ---------- */
+.sz-t{top:126px;font-size:84px}
+.bars{position:absolute;left:150px;right:150px;top:236px;display:grid;gap:14px}
+.bars .row{display:grid;grid-template-columns:110px 1fr;align-items:center;column-gap:24px;opacity:0}
+.bars svg{width:110px;height:88px}
+.bars .lab{display:block;margin-bottom:6px;font-size:34px;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.bars .track{height:28px;border-radius:14px;background:rgba(255,255,255,.12);overflow:hidden}
+.bars .track i{display:block;width:0;height:100%;border-radius:14px;background:var(--c)}
+.bars .ark .lab{font-size:40px;color:var(--gold-hi)}
+.bars .ark .track{height:40px;border-radius:20px}
+.bars.in .row{animation:rise .5s both}
+.bars.in .track i{animation:grow 1.1s cubic-bezier(.3,.8,.3,1) both}
+.bars.in .row:nth-child(2),.bars.in .row:nth-child(2) i{animation-delay:.6s}
+.bars.in .row:nth-child(3),.bars.in .row:nth-child(3) i{animation-delay:1.2s}
+.bars.in .row:nth-child(4),.bars.in .row:nth-child(4) i{animation-delay:1.9s}
+@keyframes grow{from{width:0}to{width:var(--w)}}
+
+/* ---------- 一個嬰孩，四個名字 ---------- */
+.scene[data-s="names"]{background:rgba(8,10,30,.66)}
+.nm-v{top:126px;font-size:54px;line-height:1.45;color:#fff6dc;text-shadow:0 3px 14px rgba(0,0,0,.8);opacity:0}
+.nm-v cite{margin-top:8px;font-size:30px;color:var(--gold-hi)}
+.nm-v.in{animation:rise .8s both}
+.nms{position:absolute;left:0;right:0;top:326px;display:flex;justify-content:center;gap:36px}
+.nm{width:390px;height:390px;padding:34px 20px 20px;border-radius:34px;background:var(--parch);color:var(--ink);text-align:center;
+  box-shadow:0 14px 0 #c9a45a,0 30px 50px rgba(0,0,0,.45);opacity:0;transform:scale(.6) translateY(40px);
+  transition:opacity .4s,transform .6s cubic-bezier(.3,1.5,.5,1)}
+.nm.show{opacity:1;transform:none}
+.nm svg{width:150px;height:150px}
+.nm b{display:block;margin-top:12px;font-weight:400;font-size:62px;line-height:1.2;color:var(--ruby)}
+.nm span{display:block;margin-top:10px;font-size:30px;color:var(--ink-2)}
+.nm-foot{top:792px;font-size:56px;color:var(--gold-hi);opacity:0;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.nm-foot span{display:block;margin-top:6px;font-size:30px;color:#fff6dc}
+.nm-foot.show{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both}
+.pulse4 .slot:nth-child(4) .k-on{animation:slotpulse 1s ease-in-out 3}
+@keyframes slotpulse{50%{transform:scale(1.35);filter:drop-shadow(0 0 18px #ffd86b)}}
+
+/* ---------- 七百年前的劇透 ---------- */
+.scene[data-s="spoil"]{background:rgba(8,10,30,.62)}
+.sp-t{top:120px;font-size:84px}
+.spcards{position:absolute;left:0;right:0;top:262px;display:flex;justify-content:center;gap:48px}
+.sp{width:500px;height:550px;perspective:1600px;opacity:.45;transform:scale(.94);transition:opacity .4s,transform .4s}
+.sp.cur,.sp.flip{opacity:1;transform:none}
+.sp .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.8,.3,1)}
+.sp.flip .in{transform:rotateY(180deg)}
+.sp .fc{position:absolute;inset:0;display:flex;flex-direction:column;padding:34px 34px 30px;border-radius:32px;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 14px 0 rgba(0,0,0,.25),0 30px 50px rgba(0,0,0,.45)}
+.sp .front{background:#faf6ff;color:#2d2340;border:6px solid #7550ad}
+.sp.cur .front{box-shadow:0 0 0 8px rgba(255,228,138,.9),0 0 60px rgba(255,214,110,.8),0 30px 50px rgba(0,0,0,.45)}
+.sp .no{align-self:flex-start;padding:4px 22px;border-radius:999px;background:#7550ad;color:#fff;font-size:34px}
+.sp .front blockquote{margin-top:26px;font-size:40px;line-height:1.55}
+.sp .front cite{margin-top:auto;font-size:28px;color:#6b5a8a}
+.sp .back{transform:rotateY(180deg);align-items:center;justify-content:center;text-align:center;color:var(--ink);
+  background:linear-gradient(#fff3c4,#f5c542);border:6px solid #b5761a}
+.sp .back svg{width:300px;height:240px}
+.sp .back b{margin-top:8px;font-weight:400;font-size:52px;line-height:1.2;color:var(--ruby)}
+.sp .back span{margin-top:8px;font-size:30px;line-height:1.4}
+.sp-foot{top:868px;font-size:50px;color:var(--gold-hi);opacity:0;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+.sp-foot.show{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both}
+
+/* ---------- 手作：彩虹相框 ---------- */
+.scene[data-s="craft"]{background:radial-gradient(90% 80% at 50% 40%,#2c3478,#141a42 70%)}
+.bow{position:absolute;left:460px;top:110px;width:1000px;height:540px;overflow:visible}
+.bow path{stroke-dasharray:1;stroke-dashoffset:1}
+.scene.on .bow path{animation:draw 1s cubic-bezier(.3,.8,.3,1) both}
+.scene.on .bow path:nth-child(2){animation-delay:.15s}
+.scene.on .bow path:nth-child(3){animation-delay:.3s}
+.scene.on .bow path:nth-child(4){animation-delay:.45s}
+.scene.on .bow path:nth-child(5){animation-delay:.6s}
+.scene.on .bow path:nth-child(6){animation-delay:.75s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bow .cl{opacity:0}
+.scene.on .bow .cl{animation:fadein .6s 1.1s both}
+.cr1{top:650px;font-size:104px;opacity:0}
+.scene.on .cr1{animation:pop .8s 1.3s cubic-bezier(.3,1.4,.5,1) both}
+.cr2{top:800px;font-size:40px;opacity:0;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+.scene.on .cr2{animation:rise .7s 2s both}
+.cr3{top:866px;font-size:50px;color:var(--gold-hi);opacity:0;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+.scene.on .cr3{animation:rise .7s 2.6s both}
+
+/* ---------- 對齊的最後一句：新約第一句話 ---------- */
+.pair .mt{margin:12px 0 0;text-align:center;font-size:36px;line-height:1.5}
+.pair .mt mark{padding:0 8px;border-radius:8px;background:#fbeaa8;color:var(--ink)}
+
+/* ---------- 講者畫面（?presenter） ---------- */
+html.pv,html.pv body{height:auto;overflow:auto;background:#10143a}
+html.pv #stage,html.pv .rotate{display:none!important}
+#pv{max-width:1100px;margin:0 auto;padding:22px 26px 40px;color:#fff6dc;-webkit-user-select:text;user-select:text}
+#pv[hidden]{display:none}
+.pv-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.pv-step{font-size:20px;color:var(--gold-hi)}
+.pv-time{font-size:30px;font-variant-numeric:tabular-nums}
+.pv-top button,.pv-btns button{font:inherit;cursor:pointer;color:#fff;background:#1d2356;border:2px solid rgba(255,228,138,.5);border-radius:999px}
+.pv-top button{font-size:16px;padding:6px 14px}
+.pv-title{margin:16px 0 8px;font-weight:400;font-size:36px;line-height:1.3;color:#fff}
+.pv-hint{display:inline-block;margin:4px 0 0;padding:4px 16px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:20px}
+.pv-hint[hidden]{display:none}
+.pv-say{margin:16px 0;font-size:28px;line-height:1.75;white-space:pre-wrap}
+.pv-next{margin:0;font-size:20px;color:rgba(255,246,220,.7)}
+.pv-btns{display:flex;gap:14px;margin-top:22px}
+.pv-btns button{flex:1;padding:18px;border-radius:18px;font-size:28px}
+.pv-btns .pv-n{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.pv-btns button:focus-visible,.pv-top button:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
+.pv-warn{color:#ffb4a8;font-size:18px}
+.pv-help{margin-top:18px;font-size:16px;line-height:1.7;color:rgba(255,246,220,.6)}
+
 /* ---------- 手機直放時提醒轉橫 ---------- */
 .rotate{position:fixed;left:0;right:0;bottom:0;z-index:99;display:none;padding:10px 14px;font-size:14px;text-align:center;
   background:#1d2356;color:var(--gold-hi)}
@@ -418,7 +569,7 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
 
 @media (prefers-reduced-motion:reduce){
   .bg img.kb,.storm .wave,.storm .ark,.rain i,.scene.on .bolt,.scene.on .rays,.sparks i,.field i,.flow.lit,.fx.glowing .glow,
-  [data-a="5"] .rflow,[data-scene="end"] .rflow{animation:none!important}
+  [data-a="5"] .rflow,[data-scene="end"] .rflow,.fx.eagling .eagle,.fx .eagle svg{animation:none!important}
 }
 </style>
 </head>
@@ -430,6 +581,8 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
       <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe88f"/><stop offset=".5" stop-color="#f5c542"/><stop offset="1" stop-color="#c98a12"/></linearGradient>
       <linearGradient id="ruby" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d23a52"/><stop offset="1" stop-color="#7a1427"/></linearGradient>
       <radialGradient id="glowg"><stop offset="0" stop-color="#fff7d1"/><stop offset=".5" stop-color="#ffd86b" stop-opacity=".6"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient>
+
+      <filter id="soft" x="-20%" y="-400%" width="140%" height="900%"><feGaussianBlur stdDeviation="5"/></filter>
 
       <!-- 四個記號 -->
       <symbol id="i-rainbow" viewBox="0 0 100 100"><g fill="none" stroke-width="6.4">
@@ -500,6 +653,103 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
         <path d="M64 52l8 8 14-16M64 88l8 8 14-16M64 124l8 8 14-16" fill="none" stroke="#3b7fd0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M96 54h40M96 90h40M96 126h40" stroke="#c9c2b0" stroke-width="6" stroke-linecap="round"/></symbol>
 
+      <!-- 第一關、第四關、王冠鑰匙問題的選項圖 -->
+      <symbol id="p-class" viewBox="0 0 200 160">
+        <rect x="30" y="16" width="140" height="88" rx="6" fill="#2f5d46" stroke="#8a5a26" stroke-width="8"/>
+        <path d="M52 46h46M52 66h70M52 86h34" stroke="#f3f7f0" stroke-width="5" stroke-linecap="round"/>
+        <g fill="#c98a12"><rect x="34" y="118" width="56" height="10" rx="3"/><rect x="110" y="118" width="56" height="10" rx="3"/></g>
+        <path d="M40 128v22M84 128v22M116 128v22M160 128v22" stroke="#8a5a26" stroke-width="5" stroke-linecap="round"/></symbol>
+      <symbol id="p-bus" viewBox="0 0 200 160">
+        <rect x="16" y="34" width="168" height="88" rx="18" fill="#f2c230" stroke="#a8700f" stroke-width="5"/>
+        <g fill="#cfeaff" stroke="#a8700f" stroke-width="3"><rect x="30" y="48" width="30" height="28" rx="5"/><rect x="68" y="48" width="30" height="28" rx="5"/><rect x="106" y="48" width="30" height="28" rx="5"/><rect x="144" y="48" width="28" height="40" rx="5"/></g>
+        <rect x="16" y="94" width="168" height="9" fill="#e2483d"/>
+        <g fill="#3b3b3b"><circle cx="56" cy="124" r="17"/><circle cx="146" cy="124" r="17"/></g>
+        <g fill="#c9c9c9"><circle cx="56" cy="124" r="6"/><circle cx="146" cy="124" r="6"/></g></symbol>
+      <symbol id="p-field" viewBox="0 0 200 160">
+        <rect x="8" y="22" width="184" height="116" rx="8" fill="#4fa456"/>
+        <path d="M8 51h184M8 109h184" stroke="#5cb563" stroke-width="16"/>
+        <g fill="none" stroke="#fff" stroke-width="4"><rect x="14" y="28" width="172" height="104" rx="3"/><path d="M100 28v104"/><circle cx="100" cy="80" r="18"/><rect x="14" y="56" width="24" height="48"/><rect x="162" y="56" width="24" height="48"/></g></symbol>
+      <symbol id="p-ark" viewBox="0 0 200 160">
+        <path d="M10 126q45-14 90 0t90 0v24H10z" fill="#4a90d9"/>
+        <path d="M14 92h172l-20 36q-66 12-132 0z" fill="#7a4a22" stroke="#3d220c" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="50" y="62" width="100" height="32" rx="4" fill="#9a6232" stroke="#3d220c" stroke-width="5"/>
+        <path d="M42 64 100 38l58 26z" fill="#6b3d17" stroke="#3d220c" stroke-width="5" stroke-linejoin="round"/>
+        <g fill="#ffd36b"><rect x="62" y="70" width="16" height="12" rx="3"/><rect x="92" y="70" width="16" height="12" rx="3"/><rect x="122" y="70" width="16" height="12" rx="3"/></g></symbol>
+      <symbol id="p-bubok" viewBox="0 0 200 160">
+        <path d="M30 22h140a16 16 0 0 1 16 16v60a16 16 0 0 1-16 16H84l-30 26 6-26H30a16 16 0 0 1-16-16V38a16 16 0 0 1 16-16z" fill="#fff" stroke="#8a7f6c" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M70 66l20 20 40-42" fill="none" stroke="#2f9a55" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="p-bubno" viewBox="0 0 200 160">
+        <path d="M30 22h140a16 16 0 0 1 16 16v60a16 16 0 0 1-16 16H84l-30 26 6-26H30a16 16 0 0 1-16-16V38a16 16 0 0 1 16-16z" fill="#fff" stroke="#8a7f6c" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M78 46l44 44M122 46 78 90" stroke="#d4433a" stroke-width="13" stroke-linecap="round"/></symbol>
+      <symbol id="p-house" viewBox="0 0 200 160">
+        <path d="M46 84h108v62H46z" fill="#f3e2b3" stroke="#8a5a26" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M34 90 100 44l66 46" fill="none" stroke="#8a5a26" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="88" y="108" width="24" height="38" rx="4" fill="#8a5a26"/>
+        <path d="M60 110h16v16H60zM124 110h16v16h-16z" fill="#cfeaff" stroke="#8a5a26" stroke-width="3"/>
+        <use href="#i-crown" x="72" y="0" width="56" height="56"/></symbol>
+      <symbol id="p-palace" viewBox="0 0 200 160">
+        <path d="M24 146V82h152v64z" fill="#f3e2b3" stroke="#a8700f" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M80 146V52h40v94z" fill="#f8ecc8" stroke="#a8700f" stroke-width="5" stroke-linejoin="round"/>
+        <g fill="#f5c542" stroke="#a8700f" stroke-width="4"><path d="M80 52a20 20 0 0 1 40 0z"/><path d="M30 82a16 16 0 0 1 32 0z"/><path d="M138 82a16 16 0 0 1 32 0z"/></g>
+        <path d="M100 32V20" stroke="#a8700f" stroke-width="4"/><circle cx="100" cy="17" r="4" fill="#e2483d"/>
+        <rect x="90" y="112" width="20" height="34" rx="10" fill="#8a5a26"/>
+        <g fill="#cfeaff" stroke="#a8700f" stroke-width="3"><rect x="38" y="100" width="14" height="20" rx="7"/><rect x="148" y="100" width="14" height="20" rx="7"/><rect x="93" y="70" width="14" height="22" rx="7"/></g></symbol>
+      <symbol id="p-crown" viewBox="0 0 200 160">
+        <use href="#i-crown" x="36" y="14" width="128" height="128"/>
+        <use href="#i-bethlehem" x="150" y="8" width="34" height="34"/><use href="#i-bethlehem" x="18" y="40" width="24" height="24"/></symbol>
+      <symbol id="p-sheep" viewBox="0 0 200 160">
+        <path d="M74 112v32M96 116v30M120 116v30M140 112v32" stroke="#3b2810" stroke-width="9" stroke-linecap="round"/>
+        <g fill="#fff" stroke="#cfc8b8" stroke-width="3"><circle cx="72" cy="82" r="26"/><circle cx="100" cy="68" r="28"/><circle cx="130" cy="80" r="26"/><circle cx="86" cy="102" r="24"/><circle cx="118" cy="102" r="24"/></g>
+        <ellipse cx="140" cy="58" rx="10" ry="6" fill="#3b2810" transform="rotate(-30 140 58)"/>
+        <ellipse cx="154" cy="72" rx="17" ry="21" fill="#3b2810"/>
+        <circle cx="160" cy="68" r="3.5" fill="#fff"/></symbol>
+
+      <!-- 應許之路的站名小圖 -->
+      <symbol id="i-sun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="#f5c542" stroke="#a8700f" stroke-width="3"/>
+        <path d="M50 12v12M50 76v12M12 50h12M76 50h12M23 23l8 8M69 69l8 8M77 23l-8 8M31 69l-8 8" stroke="#f5c542" stroke-width="6" stroke-linecap="round"/></symbol>
+      <symbol id="i-scroll" viewBox="0 0 100 100"><rect x="26" y="20" width="48" height="60" fill="#f3e2b3" stroke="#8a5a26" stroke-width="4"/>
+        <g fill="#e6cf98" stroke="#8a5a26" stroke-width="4"><rect x="18" y="12" width="64" height="12" rx="6"/><rect x="18" y="76" width="64" height="12" rx="6"/></g>
+        <path d="M36 38h28M36 50h28M36 62h18" stroke="#8a5a26" stroke-width="3.5" stroke-linecap="round"/></symbol>
+      <symbol id="i-hourglass" viewBox="0 0 100 100"><path d="M26 12h48M26 88h48" stroke="#8a5a26" stroke-width="7" stroke-linecap="round"/>
+        <path d="M32 16h36c0 20-12 26-14 34 2 8 14 14 14 34H32c0-20 12-26 14-34-2-8-14-14-14-34z" fill="#cfeaff" stroke="#8a5a26" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M40 82h20c-2-8-6-12-10-14-4 2-8 6-10 14z" fill="#f5c542"/></symbol>
+
+      <!-- 四個名字的小圖 -->
+      <symbol id="i-bulb" viewBox="0 0 100 100"><path d="M50 12a26 26 0 0 0-16 46c4 4 6 8 6 12h20c0-4 2-8 6-12a26 26 0 0 0-16-46z" fill="#ffe48a" stroke="#a8700f" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="38" y="72" width="24" height="14" rx="4" fill="#b9b2a2" stroke="#7d7464" stroke-width="3"/><path d="M44 92h12" stroke="#7d7464" stroke-width="5" stroke-linecap="round"/>
+        <path d="M50 30v14M44 38h12" stroke="#f08a2c" stroke-width="4" stroke-linecap="round"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 100 100"><path d="M58 6 22 56h24l-8 38 40-52H54z" fill="#f5c542" stroke="#a8700f" stroke-width="4" stroke-linejoin="round"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 100 100"><path d="M50 88C20 66 10 50 10 34a20 20 0 0 1 40-6 20 20 0 0 1 40 6c0 16-10 32-40 54z" fill="#e2483d" stroke="#a8322a" stroke-width="4" stroke-linejoin="round"/></symbol>
+      <symbol id="i-dove" viewBox="0 0 100 100"><path d="M14 60c14-6 26-4 34 4 4-18 18-32 40-34-8 6-12 14-12 24 0 18-16 30-36 30-8 0-14-2-18-6l-10 6 4-12c-2-4-2-8-2-12z" fill="#fff" stroke="#8a94a6" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M48 64c6-14 16-22 30-24" fill="none" stroke="#8a94a6" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="62" r="2.6" fill="#3b2810"/><path d="M14 60 6 62" stroke="#f08a2c" stroke-width="4" stroke-linecap="round"/></symbol>
+
+      <!-- 劇透卡背面 -->
+      <symbol id="p-town" viewBox="0 0 200 160">
+        <path d="M0 150q50-20 100-8t100-4v22H0z" fill="#c9a45a"/>
+        <g fill="#f3e2b3" stroke="#8a5a26" stroke-width="4" stroke-linejoin="round"><rect x="22" y="96" width="44" height="52"/><rect x="72" y="80" width="56" height="68"/><rect x="134" y="100" width="44" height="48"/></g>
+        <path d="M84 80a16 16 0 0 1 32 0z" fill="#e6cf98" stroke="#8a5a26" stroke-width="4"/>
+        <g fill="#8a5a26"><rect x="38" y="118" width="12" height="16" rx="6"/><rect x="92" y="114" width="16" height="34" rx="8"/><rect x="150" y="118" width="12" height="16" rx="6"/></g>
+        <use href="#i-bethlehem" x="136" y="4" width="54" height="54"/></symbol>
+      <symbol id="p-manger" viewBox="0 0 200 160">
+        <path d="M52 152 72 110M148 152 128 110" stroke="#5c3514" stroke-width="7" stroke-linecap="round"/>
+        <path d="M38 96h124l-18 34H56z" fill="#9a6232" stroke="#5c3514" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M40 96q16-14 34-4 14-12 30-2 16-12 32-2 14-8 26 8" fill="#f2c230" stroke="#c98a12" stroke-width="3"/>
+        <circle cx="96" cy="78" r="30" fill="#fff3c4" opacity=".75"/>
+        <ellipse cx="104" cy="90" rx="30" ry="12" fill="#fff" stroke="#c9c2b0" stroke-width="3"/>
+        <circle cx="82" cy="80" r="13" fill="#f3d2b0" stroke="#8a5a26" stroke-width="3"/>
+        <use href="#i-bethlehem" x="146" y="2" width="44" height="44"/></symbol>
+
+      <!-- 保護（打開手掌）／綁住（握拳） -->
+      <symbol id="s-palm" viewBox="0 0 100 100"><g fill="#f3d2b0" stroke="#8a5a26" stroke-width="3.5">
+        <rect x="27" y="14" width="10" height="40" rx="5"/><rect x="39" y="8" width="10" height="44" rx="5"/><rect x="51" y="10" width="10" height="42" rx="5"/><rect x="63" y="18" width="10" height="36" rx="5"/>
+        <rect x="10" y="44" width="10" height="30" rx="5" transform="rotate(-38 15 59)"/><rect x="26" y="42" width="48" height="46" rx="16"/></g></symbol>
+      <symbol id="s-fist" viewBox="0 0 100 100"><g fill="#f3d2b0" stroke="#8a5a26" stroke-width="3.5" stroke-linecap="round">
+        <rect x="24" y="24" width="52" height="54" rx="16"/><path d="M37 24v16M50 24v16M63 24v16M24 54c10 2 20 0 28-8" fill="none"/></g></symbol>
+
+      <!-- 老鷹（出埃及記 19:4） -->
+      <symbol id="eagle" viewBox="0 0 200 90"><path d="M100 36C84 16 52 6 6 14c30 6 52 16 66 30-14 0-28 4-38 12 22-2 40-2 52 2l8 18 6-10 6 10 8-18c12-4 30-4 52-2-10-8-24-12-38-12 14-14 36-24 66-30-46-8-78 2-94 22z" fill="#2b1d0e"/>
+        <circle cx="100" cy="30" r="7" fill="#f3f3f3"/><path d="M104 30l6 3-6 2z" fill="#f5c542"/></symbol>
+
       <!-- 對錯記號 -->
       <symbol id="s-ok" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#2f9a55" stroke="#fff" stroke-width="6"/><path d="M34 62l18 18 36-40" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="s-no" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#d4433a" stroke="#fff" stroke-width="6"/><path d="M40 40l40 40M80 40 40 80" stroke="#fff" stroke-width="12" stroke-linecap="round"/></symbol>
@@ -510,7 +760,7 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
 
   <div class="sky" id="sky"></div>
   <div class="bg"><img alt=""><img alt=""></div>
-  <div class="fx" id="fx"><div class="glow"></div><div class="sparks" id="sparks"></div></div>
+  <div class="fx" id="fx"><div class="glow"></div><div class="sparks" id="sparks"></div><div class="eagle"><svg viewBox="0 0 200 90" aria-hidden="true"><use href="#eagle"/></svg></div></div>
 
   <!-- 0 開場 -->
   <section class="scene" data-s="title">
@@ -546,7 +796,7 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
 
   <!-- 選擇題 -->
   <section class="scene" data-s="quiz">
-    <div class="qhead"><span class="qtag"></span><h2 class="qtext"></h2></div>
+    <div class="qhead"><span class="qtag"></span><h2 class="qtext"></h2><p class="qsub"></p></div>
     <div class="opts"></div>
     <p class="qmsg" aria-live="polite"></p>
   </section>
@@ -571,17 +821,17 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
     <p class="cnt">已經 <b>0</b> 顆</p>
     <p class="c cready">全班一起數，10 秒！<span>老師按 → 開始</span></p>
     <div class="c cask"><h2 class="ttl">數得完嗎？</h2></div>
-    <div class="c cdone"><h2 class="ttl">數不完！</h2><br><blockquote>「你向天觀看，數算眾星，能數得過來嗎？……你的後裔將要如此。」<cite>創世記 15:5</cite></blockquote></div>
+    <div class="c cdone"><h2 class="ttl">數不完！</h2><br><blockquote>「你向天觀看，數算眾星，能數得過來嗎？……你的後裔將要如此。」<cite>創世記 15:5</cite></blockquote><p class="cdone-sub">那時候亞伯蘭一個孩子都沒有，可是他相信神！</p></div>
   </section>
 
   <!-- 圈圈叉叉 -->
   <section class="scene" data-s="ox">
-    <div class="qhead oxhead"><span class="qtag">第四關｜王冠　圈圈叉叉</span></div>
+    <div class="qhead oxhead"><span class="qtag"></span></div>
     <div class="oxdots"><i></i><i></i><i></i></div>
     <div class="oxcard"><p class="oxtext"></p><div class="oxstamp"></div></div>
     <div class="oxbtns">
-      <button type="button" class="oxb o" aria-label="圈，對"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-o"/></svg></button>
-      <button type="button" class="oxb x" aria-label="叉，不對"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-x"/></svg></button>
+      <button type="button" class="oxb o" aria-label="圈，對"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-o"/></svg><span class="oxl"></span></button>
+      <button type="button" class="oxb x" aria-label="叉，不對"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-x"/></svg><span class="oxl"></span></button>
     </div>
     <p class="qmsg oxmsg" aria-live="polite"></p>
   </section>
@@ -641,6 +891,68 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
     <div class="c ekeys"></div>
   </section>
 
+  <!-- 方舟有多長 -->
+  <section class="scene" data-s="size">
+    <h2 class="c ttl sz-t">方舟有多長？</h2>
+    <div class="bars">
+      <div class="row"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#p-class"/></svg><div><span class="lab">教室　約 10 公尺</span><div class="track"><i style="--w:7.4%;--c:#8fa3c8"></i></div></div></div>
+      <div class="row"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#p-bus"/></svg><div><span class="lab">遊覽車　約 12 公尺</span><div class="track"><i style="--w:8.9%;--c:#f2c230"></i></div></div></div>
+      <div class="row"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#p-field"/></svg><div><span class="lab">足球場　約 105 公尺</span><div class="track"><i style="--w:77.8%;--c:#4fa456"></i></div></div></div>
+      <div class="row ark"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#p-ark"/></svg><div><span class="lab">方舟　約 135 公尺，高約四層樓！</span><div class="track"><i style="--w:100%;--c:#b5761a"></i></div></div></div>
+    </div>
+    <div class="cap"></div>
+  </section>
+
+  <!-- 一個嬰孩，四個名字 -->
+  <section class="scene" data-s="names">
+    <blockquote class="c nm-v">「因有一嬰孩為我們而生；有一子賜給我們。」<cite>以賽亞書 9:6　他的名字叫：</cite></blockquote>
+    <div class="nms">
+      <div class="nm"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-bulb"/></svg><b>奇妙策士</b><span>手指點點頭</span></div>
+      <div class="nm"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-bolt"/></svg><b>全能的神</b><span>雙手舉起比力氣</span></div>
+      <div class="nm"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-heart"/></svg><b>永在的父</b><span>雙手抱住自己</span></div>
+      <div class="nm"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-dove"/></svg><b>和平的君</b><span>雙手合起來放胸口</span></div>
+    </div>
+    <p class="c nm-foot">他要坐在大衛的寶座上，直到永遠！<span>以賽亞書 9:7　跟第四把鑰匙接起來了！</span></p>
+  </section>
+
+  <!-- 七百年前的劇透 -->
+  <section class="scene" data-s="spoil">
+    <h2 class="c ttl sp-t">七百年前的劇透</h2>
+    <div class="spcards">
+      <div class="sp"><div class="in">
+        <div class="fc front"><span class="no">劇透一</span><blockquote>「伯利恆以法他啊，你在猶大諸城中為小，將來必有一位從你那裡出來。」</blockquote><cite>彌迦書 5:2</cite></div>
+        <div class="fc back"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#p-town"/></svg><b>伯利恆</b><span>耶穌出生的地方</span></div>
+      </div></div>
+      <div class="sp"><div class="in">
+        <div class="fc front"><span class="no">劇透二</span><blockquote>「必有童女懷孕生子，給他起名叫以馬內利。」</blockquote><cite>以賽亞書 7:14</cite></div>
+        <div class="fc back"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#p-manger"/></svg><b>馬利亞生下耶穌</b><span>以馬內利＝神與我們同在</span></div>
+      </div></div>
+      <div class="sp"><div class="in">
+        <div class="fc front"><span class="no">劇透三</span><blockquote>「他像羊羔……又像羊在剪毛的人手下無聲。」</blockquote><cite>以賽亞書 53:7</cite></div>
+        <div class="fc back"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#p-sheep"/></svg><b>像小羊一樣溫柔</b><span>耶穌是溫柔的王</span></div>
+      </div></div>
+    </div>
+    <p class="c sp-foot">神的計畫幾百年前就寫好了，一步一步照著發生！</p>
+  </section>
+
+  <!-- 手作：彩虹相框 -->
+  <section class="scene" data-s="craft">
+    <svg class="bow" viewBox="0 0 1000 540" aria-hidden="true">
+      <g fill="none" stroke-width="34">
+        <path pathLength="1" d="M80 500a420 420 0 0 1 840 0" stroke="#e2483d"/>
+        <path pathLength="1" d="M114 500a386 386 0 0 1 772 0" stroke="#f08a2c"/>
+        <path pathLength="1" d="M148 500a352 352 0 0 1 704 0" stroke="#f2c230"/>
+        <path pathLength="1" d="M182 500a318 318 0 0 1 636 0" stroke="#43a85a"/>
+        <path pathLength="1" d="M216 500a284 284 0 0 1 568 0" stroke="#3b7fd0"/>
+        <path pathLength="1" d="M250 500a250 250 0 0 1 500 0" stroke="#7c55b8"/>
+      </g>
+      <g class="cl" fill="#fff"><circle cx="110" cy="500" r="56"/><circle cx="178" cy="512" r="44"/><circle cx="60" cy="516" r="38"/><circle cx="890" cy="500" r="56"/><circle cx="822" cy="512" r="44"/><circle cx="940" cy="516" r="38"/></g>
+    </svg>
+    <h2 class="c ttl cr1">天父應許，永不落空！</h2>
+    <p class="c cr2">寶盒裡還有……彩虹底板！每次看到彩虹，就記得：天父說話算話。</p>
+    <p class="c cr3">手作時間：做一個彩虹相框！</p>
+  </section>
+
   <!-- 應許寶盒 -->
   <svg id="box" viewBox="0 0 400 360" aria-hidden="true">
     <g class="shaker">
@@ -659,6 +971,7 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
         <path d="M200 102c-26-40-74-36-62-6 6 12 40 10 62 6zM200 102c26-40 74-36 62-6-6 12-40 10-62 6z" fill="url(#gold)" stroke="#7a4a0c" stroke-width="3" stroke-linejoin="round"/>
         <circle cx="200" cy="100" r="11" fill="url(#gold)" stroke="#7a4a0c" stroke-width="3"/>
       </g>
+      <rect class="leak" x="44" y="153" width="312" height="10" rx="5" fill="#fff3c4" filter="url(#soft)"/>
       <g class="seals">
         <g transform="translate(64 116)"><g class="seal"><rect width="46" height="100" rx="7" fill="#fff6dc" stroke="#b5761a" stroke-width="3"/><use href="#i-rainbow" x="5" y="20" width="36" height="36"/><path d="M10 72h26M10 82h26" stroke="#d9c79a" stroke-width="3"/></g></g>
         <g transform="translate(120 116)"><g class="seal"><rect width="46" height="100" rx="7" fill="#fff6dc" stroke="#b5761a" stroke-width="3"/><use href="#i-star" x="5" y="20" width="36" height="36"/><path d="M10 72h26M10 82h26" stroke="#d9c79a" stroke-width="3"/></g></g>
@@ -677,7 +990,7 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
 
   <nav class="road" id="road" aria-label="應許之路">
     <svg class="rline" viewBox="0 0 1920 96" aria-hidden="true">
-      <path class="rbase" d="M110 48H1720"/><path class="rp" d="M110 48H1720"/><path class="rflow" d="M110 48H1720"/>
+      <path class="rbase" d="M110 48H1756"/><path class="rp" d="M110 48H1756"/><path class="rflow" d="M110 48H1756"/>
       <circle class="rstart" cx="110" cy="48" r="11"/>
     </svg>
   </nav>
@@ -690,9 +1003,21 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
     <button type="button" data-act="notes" aria-pressed="false">台詞</button>
     <button type="button" data-act="mute">聲音：開</button>
     <button type="button" data-act="fs">全螢幕</button>
+    <button type="button" data-act="pv">講者畫面</button>
   </div>
   <div class="notes" id="notes" aria-live="polite"></div>
   <div class="fxtop" id="fxtop"></div>
+</div>
+
+<div id="pv" hidden>
+  <div class="pv-top"><span class="pv-step" id="pvStep">講者畫面</span><span class="pv-time" id="pvTime">0:00</span><button type="button" id="pvReset">計時歸零</button></div>
+  <h1 class="pv-title" id="pvTitle">等待投影畫面……</h1>
+  <p class="pv-hint" id="pvHint" hidden></p>
+  <p class="pv-say" id="pvSay"></p>
+  <p class="pv-next" id="pvNext"></p>
+  <div class="pv-btns"><button type="button" id="pvPrev">上一步</button><button type="button" class="pv-n" id="pvNextBtn">下一步</button></div>
+  <p class="pv-warn" id="pvWarn" aria-live="polite"></p>
+  <p class="pv-help">用法：投影的那個視窗拖到投影機的螢幕、按 F 全螢幕；這個視窗留在筆電上。這裡按 → ←、1 2 3、O X，投影畫面會跟著動。音效要先在投影畫面點一下才會出聲。</p>
 </div>
 
 <p class="rotate">手機請轉成橫的看；投影時用電腦按 F 全螢幕。</p>
@@ -727,93 +1052,159 @@ var K = [null,
 
 var ROAD = [
   {x: 110},
-  {x: 400, name: '挪亞', era: '很久很久以前', icon: 'rainbow'},
-  {x: 730, name: '亞伯拉罕', era: '耶穌出生前約2000年', icon: 'star'},
-  {x: 1060, name: '摩西', era: '耶穌出生前約1400年', icon: 'tablets'},
-  {x: 1390, name: '大衛', era: '耶穌出生前約1000年', icon: 'crown'},
-  {x: 1720, name: '耶穌', era: '應許成就', icon: 'bethlehem'}
+  {x: 300, name: '創造', era: '起點', icon: 'sun'},
+  {x: 508, name: '挪亞', era: '很久以前', icon: 'rainbow'},
+  {x: 716, name: '亞伯拉罕', era: '耶穌前2000年', icon: 'star'},
+  {x: 924, name: '摩西', era: '耶穌前1400年', icon: 'tablets'},
+  {x: 1132, name: '大衛', era: '耶穌前1000年', icon: 'crown'},
+  {x: 1340, name: '以賽亞', era: '耶穌前700年', icon: 'scroll'},
+  {x: 1548, name: '四百年', era: '沒有新先知', icon: 'hourglass'},
+  {x: 1756, name: '耶穌', era: '應許成就', icon: 'bethlehem', end: true}
 ];
+var ROAD_LEN = 1646;
 
+/* 字卡項目：['p', 文字]、['ask', 問句]、['big', 大字]、['c', 小字]、['v', 經文, 出處]；最後加 'L' 表示「按一下才出現」 */
 var STEPS = [
-  {scene: 'title', ch: 0, keys: 0,
-    say: '還記得應許寶盒嗎？它被四條封條封住，要四把金鑰匙才打得開。我們再闖一次關，把鑰匙一把一把找回來！'},
+  {t: '開場｜應許寶盒', scene: 'title', ch: 0, keys: 0,
+    say: '（指寶盒）今天這裡有一個「應許寶盒」，被四條封條封住了。要打開它，需要四把金鑰匙。鑰匙就藏在今天的故事裡，要仔細聽才找得到喔！'},
+  {t: '#00 上禮拜，耶穌來了', scene: 'story', ch: 0, keys: 0, bg: '00', glow: [46, 30],
+    cap: [['p', '上禮拜，耶穌來了！'], ['p', '耶穌願意變成小嬰孩，躺在馬槽裡。'], ['ask', '★ 耶穌為什麼要來到世界上？'], ['big', '神好幾千年前就約好了！', 'L']],
+    say: '先看這張圖，記得嗎？上禮拜我們看到：耶穌本來是神，住在天上，可是祂願意放下一切，變成一個小嬰孩，躺在馬槽裡。\n★ 快問快答：耶穌為什麼要來到世界上？（等一兩個回答，再按 →）\n你們知道嗎？耶穌要來，不是突然決定的。神在好幾千年前就約好了，而且說了一次又一次。今天我們就倒帶回去，把證據一個一個找出來。（腓 2:6-7）'},
 
-  {scene: 'flood', ch: 1, keys: 0,
-    lines: ['挪亞照神的話，造了一艘好大的方舟。', '大雨下了四十天，方舟裡一家八口都平安！'],
-    say: '第一站是誰？（挪亞）雨下得好大，方舟裡的人平安嗎？'},
-  {scene: 'story', ch: 1, keys: 0, bg: '05', glow: [62, 24],
-    lines: ['雨停了，挪亞一家走出方舟。天上出現了……'], big: '彩虹！',
-    verse: '我把虹放在雲彩中，這就可作我與地立約的記號了。', ref: '創世記 9:13', later: true,
-    say: '先讓孩子喊出「彩虹」，再按 → 揭曉。'},
-  {scene: 'quiz', ch: 1, keys: 0,
-    q: {tag: '第一關｜彩虹', q: '神跟挪亞約定了什麼？',
+  {t: '#01 應許之路', scene: 'story', ch: 1, keys: 0, bg: '01', glow: [50, 26], flag: 'road',
+    cap: [['p', '你看這條金色的路，一直走到好遠好遠……'], ['big', '應許之路！'], ['p', '路上，神跟人做了四個約定，就是四把金鑰匙。'], ['ask', '路的盡頭是什麼？走完就知道！']],
+    say: '你看這條路，金色的，彎彎曲曲，一直走到好遠好遠，盡頭有一顆好亮的星星。這條路叫做「應許之路」。（指白板上的長路，畫面下方也是同一條路）\n聖經分成哪兩大部分？（舊約、新約）「約」就是約定。今天我們走舊約這一段，路上神跟人做了四個很重要的約定，就是四把金鑰匙。路的盡頭是什麼？走完就知道。'},
+  {t: '#02 起點：美好的世界（可略）', scene: 'story', ch: 1, keys: 0, bg: '02', spark: true,
+    cap: [['p', '路的起點，在很久很久以前。'], ['p', '神創造了好美的世界，一切都「甚好」。']],
+    say: '（時間不夠可以直接按過去）路的起點在很久很久以前。神創造了一個好美的世界：有河、有花、有小鹿。神看著一切都「甚好」。那時候，人和神好親近。（創 1:31；2:8-10）'},
+  {t: '#03 神沒有放棄', scene: 'story', ch: 1, keys: 0, bg: '03', flag: 'promise',
+    cap: [['p', '可是，人沒有聽神的話，罪進到世界裡。'], ['p', '但是，神沒有放棄！'], ['big', '有一天，會有一位救主來！', 'L'], ['c', '創世記 3:15：女人的後代，會打敗那條騙人的蛇。', 'L']],
+    say: '可是後來，人沒有聽神的話，罪進到世界裡，人和神的關係破掉了。你看，亞當和夏娃要離開這個園子，夏娃在哭，前面的路好暗。\n但是神沒有放棄。就在那時候，神說了第一個應許：有一天，女人的後代會打敗那條騙人的蛇。（按 →）意思是：有一天，會有一位救主來！\n應許之路，就從這裡開始。（看畫面下方，路的終點亮起來了）'},
+
+  {t: '#04 神要挪亞造方舟', scene: 'story', ch: 2, keys: 0, bg: '04', glow: [50, 18],
+    cap: [['p', '地上的人越來越壞，神很難過。'], ['p', '只有挪亞不一樣。神說：「你要造一艘大船。」'], ['big', '「我要與你立約。」', 'L'], ['c', '這是聖經裡第一次出現「約」這個字！', 'L']],
+    say: '過了很多年，地上的人越來越壞，到處欺負人、打架，神很難過。只有一個人不一樣，他叫挪亞。神對他說：「你要造一艘大船，叫方舟。（按 →）我要與你立約。」這是聖經裡第一次出現「約」這個字！'},
+  {t: '第一關｜方舟有多大？', scene: 'quiz', ch: 2, keys: 0,
+    q: {tag: '第一關｜方舟有多大？', q: '方舟要長 300 肘，有多長？', sub: '一肘＝手肘到中指尖',
+      opts: [['像一間教室', 'class'], ['像一台遊覽車', 'bus'], ['比一個足球場還長', 'field', 1]],
+      why: '長大約 135 公尺，高大約四層樓！'},
+    say: '老師伸出手臂，指著手肘到中指尖：「這就是一肘。」神說方舟要長 300 肘。請孩子猜：A 像一間教室、B 像一台遊覽車、C 比一個足球場還長。點孩子選的答案，答錯可以再選；直接按 → 會公布答案。'},
+  {t: '方舟比足球場還長', scene: 'size', ch: 2, keys: 0,
+    cap: [['p', '那時候，一滴雨都還沒下。'], ['v', '凡神所吩咐的，他都照樣行了。', '創世記 6:22']],
+    say: '答案是 C！長大約 135 公尺，比一個足球場還長；高大約有四層樓。\n那時候，一滴雨都還沒下喔。可是聖經說：「凡神所吩咐的，他都照樣行了。」挪亞相信神說的話。'},
+  {t: '#05 大水來了', scene: 'flood', ch: 2, keys: 0,
+    cap: [['p', '大水來了。'], ['p', '方舟裡，挪亞一家八個人和動物都平安！']],
+    say: '大水來了。方舟裡，挪亞一家八個人和動物都平安。（洪水的經過簡短帶過，不需要描述細節）'},
+  {t: '#05 天上出現了……', scene: 'story', ch: 2, keys: 0, bg: '05', glow: [62, 24],
+    cap: [['p', '大水退了，挪亞一家走出方舟，感謝神。'], ['p', '這時候，天上出現了……'], ['big', '彩虹！', 'L'], ['v', '我把虹放在雲彩中，這就可作我與地立約的記號了。', '創世記 9:13', 'L']],
+    say: '大水退了，他們走出方舟，第一件事就是感謝神。這時候天上出現了……（讓孩子喊「彩虹」，再按 →）\n神說：「我把虹放在雲彩中，這就可作我與地立約的記號了。」'},
+  {t: '#05 彩虹是神的印章', scene: 'story', ch: 2, keys: 0, bg: '05', spark: true,
+    cap: [['p', '神說：以後不再有洪水毀壞地了。'], ['p', '彩虹就像神蓋的印章：'], ['big', '我說到，就做到！']],
+    say: '以後不再有洪水毀壞地了。神還說，虹出現的時候，「我看見，就要記念」。彩虹就像神蓋的印章：我說到，就做到。'},
+  {t: '鑰匙問題｜彩虹', scene: 'quiz', ch: 2, keys: 0,
+    q: {tag: '鑰匙問題｜彩虹', q: '神跟挪亞約定了什麼？',
       opts: [['以後天天下大雨', 'raincloud'], ['不再用洪水毀滅大地', 'land', 1], ['每個人送一艘船', 'boat']],
       why: '神說：以後不再有洪水毀壞地了。'},
-    say: '請孩子說答案，老師點孩子選的那一張；答錯可以再選。直接按 → 會公布答案。'},
-  {scene: 'key', ch: 1, keys: 0, k: 1,
-    say: '全班一起唸鑰匙上的字。按 → 鑰匙會飛到右上角。'},
+    say: '★ 鑰匙問題：神跟挪亞約定了什麼？優先請還沒發言的孩子回答，說「不會再淹水」也算對，點孩子選的答案。\n答對的孩子上台：唸鑰匙上的字、把紙鑰匙貼在白板的應許之路上、撕掉寶盒上的彩虹封條。'},
+  {t: '第一把鑰匙：彩虹', scene: 'key', ch: 2, keys: 0, k: 1,
+    say: '全班一起唸：「不再有洪水毀壞地了。」（創 9:11）上台的孩子貼紙鑰匙、撕紙封條。白板的應許之路上寫「很久以前」。\n按 → 鑰匙會飛進右上角。'},
 
-  {scene: 'story', ch: 2, keys: 1, bg: '06', spark: true,
-    lines: ['神帶亞伯蘭走到帳棚外面，說：'],
-    verse: '你向天觀看，數算眾星，能數得過來嗎？', ref: '創世記 15:5',
-    say: '神叫亞伯蘭看天上的什麼？我們也來數數看！'},
-  {scene: 'count', ch: 2, keys: 1,
-    say: '按 → 開始，全班 10 秒數星星。時間到先問「數得完嗎？」，再按 → 揭曉。'},
-  {scene: 'quiz', ch: 2, keys: 1,
-    q: {tag: '第二關｜星星', q: '神說亞伯拉罕的後代，會像什麼一樣多？',
-      opts: [['沙漠裡的駱駝', 'camel'], ['天上的星星', 'stars', 1], ['樹上的蘋果', 'apple']],
-      why: '多到數不完，像天上的星星！'},
-    say: '那時候亞伯蘭一個孩子都沒有，而且已經很老了，可是他相信神。'},
-  {scene: 'key', ch: 2, keys: 1, k: 2,
-    say: '全班一起唸。'},
+  {t: '#06 亞伯蘭', scene: 'story', ch: 3, keys: 1, bg: '06', spark: true,
+    cap: [['p', '又過了很多年，神揀選了一個人，叫亞伯蘭。'], ['p', '有一天晚上，神帶他走到帳棚外面……']],
+    say: '又過了很多年，神揀選了一個人，叫亞伯蘭。有一天晚上，神帶他走到帳棚外面。'},
+  {t: '第二關｜數星星', scene: 'count', ch: 3, keys: 1,
+    say: '給全班 10 秒數天上的星星：「預備，開始！」（按 → 開始）\n時間到：數完的舉手？數不完，對不對？（按 → 揭曉）\n其實神就是這樣考亞伯蘭的：「你向天觀看，數算眾星，能數得過來嗎？……你的後裔將要如此。」可是那時候，亞伯蘭有幾個孩子？一個都沒有，而且他已經很老了。聖經說：亞伯蘭信耶和華。（創 15:2-6）'},
+  {t: '#07 多國的父', scene: 'story', ch: 3, keys: 1, bg: '07', glow: [86, 40],
+    cap: [['p', '神說：「這一大片地，要賜給你的後代。」'], ['p', '還把他的名字改成亞伯拉罕，'], ['big', '意思是「多國的父」！']],
+    say: '神跟他立約：「這一大片地，我要賜給你的後代。」到他九十九歲，神又說：「我是全能的神，你要作多國的父。」還把他的名字改成亞伯拉罕，意思就是「多國的父」。'},
+  {t: '#07 那個後代就是耶穌', scene: 'story', ch: 3, keys: 1, bg: '07', spark: true,
+    cap: [['p', '神說：地上萬國都要因他的後代得福。'], ['big', '這個後代，就是耶穌！', 'L'], ['p', '信耶穌的你和我，也在那片星星裡面！', 'L']],
+    say: '神說，地上萬國都要因他的後代得福。這個後代，後來指的就是……（按 →）耶穌！所以今天信耶穌的你和我，也算在那片星星裡面喔！（創 22:18；加 3:16, 29）'},
+  {t: '鑰匙問題｜星星', scene: 'quiz', ch: 3, keys: 1,
+    q: {tag: '鑰匙問題｜星星', q: '神應許亞伯拉罕什麼？',
+      opts: [['一千隻駱駝', 'camel'], ['後代像星星一樣多', 'stars', 1], ['一大片蘋果園', 'apple']],
+      why: '後代像星星那麼多，萬國都要因他的後代得福！'},
+    say: '★ 鑰匙問題：神應許亞伯拉罕什麼？（後代像星星一樣多、作多國的父、賜給他一塊地，都算對）\n答對的孩子上台唸鑰匙、貼上應許之路，撕掉星星封條。'},
+  {t: '第二把鑰匙：星星', scene: 'key', ch: 3, keys: 1, k: 2,
+    say: '全班一起唸：「數算眾星……你的後裔將要如此。」（創 15:5）應許之路上寫「耶穌出生前約 2000 年」。'},
 
-  {scene: 'story', ch: 3, keys: 2, bg: '08', glow: [52, 14],
-    lines: ['後來，以色列人在埃及當奴隸，好辛苦。', '神派摩西，帶他們走出埃及。'],
-    say: '神派誰去救以色列人？（摩西）'},
-  {scene: 'story', ch: 3, keys: 2, bg: '09', glow: [46, 46],
-    lines: ['在西奈山上，神把十條誡命寫在兩塊石版上。'],
-    say: '神把十誡寫在哪裡？（兩塊石版）'},
-  {scene: 'quiz', ch: 3, keys: 2,
-    q: {tag: '第三關｜石版', q: '神先做了什麼，才給他們十誡？',
+  {t: '#08 老鷹的翅膀（可略）', scene: 'story', ch: 4, keys: 2, bg: '08', glow: [52, 14], fx: 'eagle',
+    cap: [['p', '亞伯拉罕的後代越來越多，成了以色列人。'], ['p', '他們在埃及當奴隸，神派摩西帶他們出來。'], ['v', '我如鷹將你們背在翅膀上，帶來歸我。', '出埃及記 19:4']],
+    say: '（時間不夠可以直接按過去）亞伯拉罕的後代真的越來越多，成了以色列人。後來他們在埃及當奴隸，被欺負了好久。神早就告訴過亞伯拉罕會這樣，也說會救他們出來。\n神派摩西帶他們走出埃及，來到西奈山。神說：「我如鷹將你們背在翅膀上，帶來歸我。」（創 15:13-14；出 19:4）'},
+  {t: '#09 兩塊石版', scene: 'story', ch: 4, keys: 2, bg: '09', glow: [46, 46],
+    cap: [['p', '在西奈山上，神把十條誡命寫在兩塊石版上。'], ['p', '這就是神和以色列人立的約。']],
+    say: '在西奈山上，神把十條誡命寫在兩塊石版上，交給摩西。這就是神和以色列人立的約。'},
+  {t: '第三關｜保護還是綁住？', scene: 'ox', ch: 4, keys: 2, kind: 'hand', tag: '第三關｜保護還是綁住？',
+    items: [
+      {t: '山路旁邊的護欄', a: 'o', why: '有護欄，就不會掉下山！'},
+      {t: '游泳池：「不可奔跑」', a: 'o', why: '不奔跑，就不會滑倒受傷！'},
+      {t: '過馬路要牽手', a: 'o', why: '三個都是保護！十誡也一樣。'}
+    ],
+    say: '老師說三個規定：覺得是「保護」就打開手掌，覺得是「綁住」就握拳。點多數孩子的手勢（鍵盤 1＝保護、2＝綁住），按 → 下一題。\n山路旁的護欄／游泳池「不可奔跑」／過馬路要牽手——都是保護，對不對？十誡也一樣。'},
+  {t: '#09 神先救他們', scene: 'story', ch: 4, keys: 2, bg: '09',
+    cap: [['p', '注意聽，十誡的第一句話：'], ['v', '我是耶和華你的神，曾將你從埃及地為奴之家領出來。', '出埃及記 20:2'], ['big', '神先救他們，再教他們怎麼活！', 'L']],
+    say: '注意聽十誡的第一句：「我是耶和華你的神，曾將你從埃及地為奴之家領出來。」（按 →）神先救他們，才教他們怎麼活。\n不是「守規矩，神才愛你」，是「神愛你，所以告訴你怎樣活最好」。'},
+  {t: '鑰匙問題｜石版', scene: 'quiz', ch: 4, keys: 2,
+    q: {tag: '鑰匙問題｜石版', q: '神先做了什麼，才給他們十誡？',
       opts: [['先把他們從埃及救出來', 'sea', 1], ['先叫他們把規矩守好', 'list']],
       why: '神先救他們，再教他們怎樣生活。'},
-    say: '重點：不是「守規矩，神才愛你」，是「神愛你、先救你，再告訴你怎樣活最好」。'},
-  {scene: 'key', ch: 3, keys: 2, k: 3,
-    say: '全班一起唸。這是十誡的第一句話。'},
+    say: '★ 鑰匙問題：神先做了什麼，才給他們十誡？（把他們從埃及救出來）\n答對的孩子上台唸鑰匙、貼上應許之路，撕掉石版封條。'},
+  {t: '第三把鑰匙：石版', scene: 'key', ch: 4, keys: 2, k: 3,
+    say: '全班一起唸：「我是耶和華你的神，曾將你從埃及地為奴之家領出來。」（出 20:2）字比較長，老師陪著一起唸。應許之路上寫「耶穌出生前約 1400 年」。'},
 
-  {scene: 'story', ch: 4, keys: 3, bg: '10', glow: [78, 20],
-    lines: ['大衛小時候是放羊的，後來神立他作王。', '有一天，大衛想為神做一件事……'],
-    say: '大衛想為神做什麼？我們用圈圈叉叉來玩！'},
-  {scene: 'ox', ch: 4, keys: 3,
-    items: [
-      {t: '大衛小時候，是放羊的小孩。', a: 'o', why: '神從羊圈中把他召來，立他作王。'},
-      {t: '大衛想蓋房子給神，神說：「好，快蓋吧！」', a: 'x', why: '神說：「我耶和華應許你，必為你建立家室。」'},
-      {t: '神應許大衛：你的家會出一位永遠的王。', a: 'o', why: '直到永遠的王是誰呢？最後揭曉！'}
-    ],
-    say: '孩子用雙手比圈或叉，老師點多數人的答案（鍵盤 O / X 也可以）。按 → 下一題。'},
-  {scene: 'key', ch: 4, keys: 3, k: 4,
-    say: '全班一起唸。直到永遠的王是誰？等一下就知道！'},
+  {t: '#10 大衛王', scene: 'story', ch: 5, keys: 3, bg: '10', glow: [78, 20],
+    cap: [['p', '好幾百年後，以色列有一位有名的王：大衛。'], ['p', '他小時候是放羊的，神立他作王。'], ['p', '有一天大衛想：「我要為神蓋一間房子！」']],
+    say: '又過了好幾百年，以色列有一位很有名的王：大衛。還記得嗎？他小時候是放羊的。神說：「我從羊圈中將你召來，立你作王。」\n有一天大衛想：「我住在漂亮的宮殿，神的約櫃卻在帳棚裡。我要為神蓋一間房子！」'},
+  {t: '第四關｜誰蓋房子給誰？', scene: 'quiz', ch: 5, keys: 3,
+    q: {tag: '第四關｜誰蓋房子給誰？', q: '大衛想為神蓋房子，神怎麼回答？', sub: '用手指比 1、2、3 投票',
+      opts: [['「好啊，謝謝你！」', 'bubok'], ['「不用了。」', 'bubno'], ['「不，是我要為你建立一個家。」', 'house', 1]],
+      why: '神說：「我耶和華應許你，必為你建立家室。」'},
+    say: '「你猜神怎麼回答？」請孩子用手指比 1、2、3 投票，點多數孩子選的答案。\n答案是 C！神說：「我耶和華應許你，必為你建立家室。」大衛想送神一間房子，神反過來送大衛一個「家」。（撒下 7:1-2, 8, 11）'},
+  {t: '#11 直到永遠的王', scene: 'story', ch: 5, keys: 3, bg: '11', glow: [78, 22],
+    cap: [['p', '神說的「家」，不是房子，是大衛的家族：'], ['v', '你的國位也必堅定，直到永遠。', '撒母耳記下 7:16'], ['p', '可是大衛死了，後面的王也一個一個死了……', 'L'], ['big', '那位永遠的王，是誰？', 'L']],
+    say: '神說的「家」，不是房子，是大衛的家族：「你的後代會接續你作王，你的國位也必堅定，直到永遠。」直到永遠喔！\n（按 →）可是大衛後來死了，後面的王也一個一個死了。那位「永遠的王」到底是誰？先記住這個問題，故事最後就知道！'},
+  {t: '鑰匙問題｜王冠', scene: 'quiz', ch: 5, keys: 3,
+    q: {tag: '鑰匙問題｜王冠', q: '神應許大衛什麼？',
+      opts: [['一棟最大的宮殿', 'palace'], ['他的家要出一位永遠的王', 'crown', 1], ['一千隻羊', 'sheep']],
+      why: '大衛的家，要出一位永遠的王！'},
+    say: '★ 鑰匙問題：神應許大衛什麼？（他的家要出一位永遠的王）\n答對的孩子上台唸鑰匙、貼上應許之路，撕掉最後一條封條。'},
+  {t: '第四把鑰匙：王冠', scene: 'key', ch: 5, keys: 3, k: 4,
+    say: '全班一起唸：「你的國位也必堅定，直到永遠。」（撒下 7:16）應許之路上寫「耶穌出生前約 1000 年」。'},
 
-  {scene: 'locked', ch: 5, keys: 4,
-    say: '四把都找到了，為什麼還打不開？因為神應許的那一位還沒有來。'},
-  {scene: 'wait', ch: 5, keys: 4,
-    say: '可以請助教關燈。按 → 開始安靜 10 秒，數完會出現一顆星。'},
-  {scene: 'open', ch: 5, keys: 4,
-    say: '寶盒打開了！裡面是誰？（耶穌！）'},
-  {scene: 'align', ch: 5, keys: 4, a: 0,
-    say: '耶穌出生的時候，天使來報好消息。我們一句一句聽，看看對上哪一把鑰匙。'},
-  {scene: 'align', ch: 5, keys: 4, a: 1,
-    say: '先唸左邊「從前」，再按 → 讓光連到耶穌。彩虹：神不放棄這個世界；耶穌出生那一夜，天使讚美神「在地上平安」。'},
-  {scene: 'align', ch: 5, keys: 4, a: 2,
-    say: '星星：萬國要因亞伯拉罕的後代得福；天使說這好消息「是關乎萬民的」，也包括我們！'},
-  {scene: 'align', ch: 5, keys: 4, a: 3,
-    say: '石版：神先救以色列人出埃及；「耶穌」這個名字的意思就是「神拯救」，祂來救我們離開罪。'},
-  {scene: 'align', ch: 5, keys: 4, a: 4,
-    say: '王冠：天使對馬利亞說，神要把大衛的位給耶穌，祂的國沒有窮盡。'},
-  {scene: 'align', ch: 5, keys: 4, a: 5,
-    say: '四把鑰匙都指向耶穌！新約第一句「亞伯拉罕的後裔，大衛的子孫，耶穌基督」，就寫著其中兩把。'},
-  {scene: 'end', ch: 5, keys: 4, bg: '15',
-    say: '全班一起大聲說，一次比一次大聲！'}
+  {t: '#12 寶盒還打不開', scene: 'locked', ch: 6, keys: 4,
+    say: '四條封條都撕掉了！（可以請孩子試著打開）可是寶盒還不能開，因為神應許的那一位還沒有來。'},
+  {t: '#12 先知以賽亞', scene: 'story', ch: 6, keys: 4, bg: '12', glow: [68, 26],
+    cap: [['p', '後來，神派了很多先知對大家說話。'], ['p', '耶穌出生前大約七百年，以賽亞寫下：'], ['v', '因有一嬰孩為我們而生；有一子賜給我們。', '以賽亞書 9:6', 'L']],
+    say: '後來神派了很多先知對大家說話，其中一位叫以賽亞。在耶穌出生前大約七百年，他寫下了一段很驚人的話：（按 →）\n「因有一嬰孩為我們而生；有一子賜給我們。」\n（應許之路上寫「耶穌出生前約 700 年」）'},
+  {t: '#12 一個嬰孩，四個名字', scene: 'names', ch: 6, keys: 4, bg: '12',
+    say: '這個嬰孩有四個名字，跟我做動作記起來！每按一次 → 出現一個：\n奇妙策士（手指點點頭）、全能的神（雙手舉起比力氣）、永在的父（雙手抱住自己）、和平的君（雙手合起來放胸口）。再快一次！\n最後按 →：以賽亞還說，這個孩子要坐在大衛的寶座上，直到永遠。跟第四把鑰匙接起來了！（賽 9:6-7）'},
+  {t: '#13 七百年前的劇透', scene: 'spoil', ch: 6, keys: 4, bg: '13',
+    say: '先知們還寫了好多「劇透」，在耶穌出生前好幾百年，就把聖誕故事的重點先說出來了！老師唸亮起來的那張，全班搶答，再按 → 翻牌。\n劇透一：伯利恆，耶穌出生的地方（你看圖的後面，那個小城就是伯利恆）。\n劇透二：馬利亞生耶穌。以馬內利的意思是「神與我們同在」。\n劇透三：神要派來的王，不是兇巴巴的王，是像小羊一樣溫柔、願意為我們受苦的王。（點到為止）\n最後按 →：神的計畫幾百年前就寫好了，一步一步照著發生。'},
+
+  {t: '#14 四百年的安靜', scene: 'wait', ch: 7, keys: 4,
+    say: '先知說完這些話以後，就再也沒有新的先知了。整整四百年，沒有人再聽到神新的話。\n請助教關燈、拉上窗簾（有怕黑的孩子就留一盞小燈）。按 → 開始，全班安靜 10 秒，一點聲音都不出。\n10 秒後出現一顆星：「在黑暗中行走的百姓，看見了大光。」'},
+  {t: '#14 他們一直抬頭看', scene: 'story', ch: 7, keys: 4, bg: '14', glow: [79, 14],
+    cap: [['p', '才 10 秒就好久，他們等了四百年！'], ['p', '可是他們沒有放棄，一直抬頭看，一直等。'], ['big', '我們來打開寶盒！', 'L']],
+    say: '才 10 秒就好久，對不對？他們等了四百年。可是你看這些人，他們沒有放棄，一直抬頭看，一直等。\n（燈先不要開）四把鑰匙都找齊了。（按 →）我們來打開寶盒！請四位拿過鑰匙的孩子到寶盒旁邊，準備一起掀開盒蓋。'},
+
+  {t: '#15 寶盒裡的光', scene: 'open', ch: 8, keys: 4,
+    say: '（燈還暗著）四位拿過鑰匙的孩子一起掀開盒蓋，盒子裡的 LED 燈亮起來；老師拿出耶穌降生圖卡。\n哇，有光！四把鑰匙打開的寶盒裡，是誰？（耶穌！）（開燈）'},
+  {t: '四把鑰匙對上耶穌的出生', scene: 'align', ch: 8, keys: 4, a: 0,
+    say: '原來，神的應許一個一個都實現在耶穌身上！耶穌出生的時候，天使來報好消息。我們一句一句聽，看看對上哪一把鑰匙。'},
+  {t: '對齊｜彩虹', scene: 'align', ch: 8, keys: 4, a: 1,
+    say: '先唸左邊「從前」那一句，再按 → 讓光連到耶穌。\n彩虹：神不放棄這個世界。耶穌出生那一夜，一大群天使讚美神：「在地上平安歸與他所喜悅的人！」神不放棄這個世界，耶穌帶著平安來了！'},
+  {t: '對齊｜星星', scene: 'align', ch: 8, keys: 4, a: 2,
+    say: '星星：神說地上萬國都要因亞伯拉罕的後裔得福。耶穌出生那一夜，天使對牧羊人說：「我報給你們大喜的信息，是關乎萬民的。」那位後裔就是耶穌，萬民也包括我們！'},
+  {t: '對齊｜石版', scene: 'align', ch: 8, keys: 4, a: 3,
+    say: '石版：神先把以色列人從埃及救出來。天使在夢中對約瑟說：「你要給他起名叫耶穌，因他要將自己的百姓從罪惡裡救出來。」「耶穌」這個名字的意思就是「神拯救」，祂來救我們離開罪！'},
+  {t: '對齊｜王冠', scene: 'align', ch: 8, keys: 4, a: 4,
+    say: '王冠：神應許大衛，他的國位直到永遠。天使對馬利亞說：「主神要把他祖大衛的位給他……他的國也沒有窮盡。」那位直到永遠的王出生了，就是耶穌！（下禮拜的故事會再講到天使對馬利亞說的這句話）'},
+  {t: '四把鑰匙都指向耶穌', scene: 'align', ch: 8, keys: 4, a: 5,
+    say: '聖經說：「神的應許，不論有多少，在基督都是是的。」神答應過的每一件事，在耶穌身上都說「是！」這條路走了兩千多年，神一次都沒有忘記。\n（按 →）新約聖經的第一句話就是：「亞伯拉罕的後裔，大衛的子孫，耶穌基督……」今天的兩把鑰匙，就寫在新約的第一句話裡！'},
+  {t: '一起喊', scene: 'end', ch: 8, keys: 4, bg: '15',
+    say: '我們一起大聲說：「天父的應許，永不落空！耶穌來了！」可以喊三次，一次比一次大聲！'},
+  {t: '手作：彩虹相框', scene: 'craft', ch: 8, keys: 4,
+    say: '寶盒裡還有東西……（拿出彩虹底板）每次看到彩虹，就記得：天父說話算話。我們來做彩虹相框！接著照教案進行手作與禱告。'}
 ];
 
 /* 四個約，各自對上耶穌出生時天使報的好消息 */
@@ -832,7 +1223,8 @@ var ALIGN = [
     then: {who: '耶穌出生前約一千年，神對大衛說：', q: '你的國位也必堅定，直到永遠。', ref: '撒母耳記下 7:16'},
     now: {who: '天使對馬利亞說：', q: '主神要把他祖大衛的位給他……他的國也沒有窮盡。', ref: '路加福音 1:32-33'}},
   {head: '四把鑰匙，都指向耶穌！', verse: '神的應許，不論有多少，在基督都是是的。', ref: '哥林多後書 1:20',
-    sub: '這條路走了兩千多年，神一次都沒有忘記。'}
+    sub: '這條路走了兩千多年，神一次都沒有忘記。',
+    mt: '新約第一句話：「<mark>亞伯拉罕</mark>的後裔，<mark>大衛</mark>的子孫，耶穌基督的家譜」'}
 ];
 
 function keySvg(k){
@@ -899,7 +1291,7 @@ var roadEl = $('#road');
 ROAD.forEach(function(r, ch){
   if (!ch) return;
   var b = document.createElement('button');
-  b.type = 'button'; b.className = 'stop'; b.dataset.ch = ch; b.style.left = r.x + 'px';
+  b.type = 'button'; b.className = 'stop' + (r.end ? ' end' : ''); b.dataset.ch = ch; b.style.left = r.x + 'px';
   b.innerHTML = '<span class="dot"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-' + r.icon + '"/></svg></span><span class="lb"><b>' + r.name + '</b><small>' + r.era + '</small></span>';
   b.setAttribute('aria-label', '跳到：' + r.name);
   roadEl.appendChild(b);
@@ -940,7 +1332,7 @@ ROAD.forEach(function(r, ch){
   });
   $('.ekeys').innerHTML = keySvg(1) + keySvg(2) + keySvg(3) + keySvg(4);
 })();
-['05', '06', '08', '09', '10', '15'].forEach(function(id){ var im = new Image(); im.src = '../img/' + id + '.jpg'; });
+['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15'].forEach(function(id){ var im = new Image(); im.src = '../img/' + id + '.jpg'; });
 
 /* ---------- 換場引擎 ---------- */
 var SC = {};
@@ -974,10 +1366,17 @@ function next(){
 }
 function back(){ if (cur > 0) go(cur - 1, false); }
 
+var PROMISE = 0;
+STEPS.forEach(function(s, i){ if (s.flag === 'promise') PROMISE = i; });
+
 function render(){
   var s = STEPS[cur];
   stage.dataset.scene = s.scene;
   stage.dataset.a = s.a == null ? '' : s.a;
+  stage.dataset.flag = s.flag || '';
+  /* 應許之路的終點：從第一個應許開始亮，每拿一把鑰匙更亮 */
+  stage.dataset.glow = Math.min(5, (PROMISE && cur >= PROMISE ? 1 : 0) + s.keys);
+  stage.classList.remove('pulse4');
   Object.keys(SC).forEach(function(k){ SC[k].classList.toggle('on', k === s.scene); });
   setKeys(s.keys);
   setBg(s.bg || null);
@@ -988,6 +1387,7 @@ function render(){
   $('#notes').textContent = s.say || '';
   $('#count').textContent = (cur + 1) + ' / ' + STEPS.length;
   try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {}
+  post();
 }
 
 function setKeys(n){
@@ -1012,6 +1412,7 @@ function setFx(s){
   fxEl.classList.toggle('glowing', !!s.glow);
   if (s.glow) { glowEl.style.left = s.glow[0] + '%'; glowEl.style.top = s.glow[1] + '%'; }
   fxEl.classList.toggle('sparkling', !!s.spark);
+  fxEl.classList.toggle('eagling', s.fx === 'eagle');
 }
 function setRoad(ch){
   stopEls.forEach(function(el){
@@ -1019,7 +1420,7 @@ function setRoad(ch){
     el.classList.toggle('done', c < ch);
     el.classList.toggle('now', c === ch);
   });
-  rpEl.style.strokeDashoffset = 1610 - (ROAD[ch].x - 110);
+  rpEl.style.strokeDashoffset = ROAD_LEN - (ROAD[ch].x - 110);
 }
 
 /* ---------- 位置換算、飛鑰匙、彩帶 ---------- */
@@ -1090,15 +1491,24 @@ var R = {}, ABC = 'ABC';
 
 R.title = function(){ later(SFX.thud, 1450); };
 
+/* 字卡：一行一行出現；標了 'L' 的要老師再按一下才出現 */
+function bigSize(t){ var n = t.length; return n <= 9 ? '' : n <= 13 ? ' m' : n <= 16 ? ' s' : ' xs'; }
 function caption(el, s){
-  var lt = s.later ? 'later' : '';
-  var h = (s.lines || []).map(function(t){ return '<p>' + t + '</p>'; }).join('');
-  if (s.big) h += '<h2 class="ttl big ' + lt + '">' + s.big + '</h2>';
-  if (s.verse) h += '<blockquote class="' + lt + '">「' + s.verse + '」<cite>' + s.ref + '</cite></blockquote>';
+  var h = '', hasLater = false;
+  (s.cap || []).forEach(function(a){
+    var k = a[0], later = a[a.length - 1] === 'L' && a.length > (k === 'v' ? 3 : 2);
+    var lc = later ? ' later' : '';
+    if (later) hasLater = true;
+    if (k === 'p') h += '<p class="' + lc.trim() + '">' + a[1] + '</p>';
+    else if (k === 'ask') h += '<p class="ask' + lc + '">' + a[1] + '</p>';
+    else if (k === 'c') h += '<p class="note' + lc + '">' + a[1] + '</p>';
+    else if (k === 'big') h += '<h2 class="ttl big' + bigSize(a[1]) + lc + '">' + a[1] + '</h2>';
+    else if (k === 'v') h += '<blockquote class="' + lc.trim() + '">「' + a[1] + '」<cite>' + a[2] + '</cite></blockquote>';
+  });
   el.innerHTML = h;
   el.classList.remove('more');
   restart(el);
-  if (s.later) {
+  if (hasLater) {
     hook = {next: function(){
       if (el.classList.contains('more')) return false;
       el.classList.add('more');
@@ -1115,6 +1525,7 @@ R.quiz = function(s, sec){
   var q = s.q, okI = -1, done = false;
   $('.qtag', sec).textContent = q.tag;
   $('.qtext', sec).textContent = q.q;
+  $('.qsub', sec).textContent = q.sub || '';
   var box = $('.opts', sec);
   box.className = 'opts n' + q.opts.length;
   box.innerHTML = q.opts.map(function(o, i){
@@ -1211,9 +1622,21 @@ R.count = function(s, sec){
   }};
 };
 
+/* 兩個按鈕的快問快答：圈圈叉叉，或「保護（打開手掌）／綁住（握拳）」 */
 R.ox = function(s, sec){
+  var hand = s.kind === 'hand';
   var card = $('.oxcard', sec), text = $('.oxtext', sec), stampEl = $('.oxstamp', sec), msg = $('.oxmsg', sec);
   var dots = $$('.oxdots i', sec), btns = {o: $('.oxb.o', sec), x: $('.oxb.x', sec)};
+  $('.qtag', sec).textContent = s.tag || '圈圈叉叉';
+  dots.forEach(function(d, j){ d.style.display = j < s.items.length ? '' : 'none'; });
+  [['o', hand ? '#s-palm' : '#s-o', hand ? '保護' : '', hand ? '打開手掌：保護' : '圈，對'],
+   ['x', hand ? '#s-fist' : '#s-x', hand ? '綁住' : '', hand ? '握拳：綁住' : '叉，不對']].forEach(function(c){
+    var b = btns[c[0]];
+    $('use', b).setAttribute('href', c[1]);
+    $('.oxl', b).textContent = c[2];
+    b.classList.toggle('lbl', hand);
+    b.setAttribute('aria-label', c[3]);
+  });
   var i = 0, done = false;
   function show(){
     done = false;
@@ -1232,7 +1655,7 @@ R.ox = function(s, sec){
       done = true;
       b.classList.add('right');
       btns[v === 'o' ? 'x' : 'o'].classList.add('out');
-      stampEl.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-' + it.a + '"/></svg>';
+      stampEl.innerHTML = '<svg viewBox="0 0 ' + (hand ? '120 120' : '100 100') + '" aria-hidden="true"><use href="#s-' + (hand ? 'ok' : it.a) + '"/></svg>';
       restart(card, 'show');
       msg.textContent = (reveal ? '' : '答對了！') + it.why;
       restart(msg, 'show');
@@ -1254,7 +1677,8 @@ R.ox = function(s, sec){
       if (i < s.items.length - 1) { i++; show(); return true; }
       return false;
     },
-    ox: function(v){ choose(v); }
+    ox: function(v){ choose(v); },
+    pick: function(n){ if (n === 0) choose('o'); else if (n === 1) choose('x'); }
   };
   show();
 };
@@ -1297,8 +1721,15 @@ R.align = function(s, sec){
   } else if (a === 5) {
     card.innerHTML = '<h2 class="head ani">' + d.head + '</h2>' +
       '<blockquote class="verse ani d1">「' + d.verse + '」<cite>' + d.ref + '</cite></blockquote>' +
-      '<p class="sub ani d2">' + d.sub + '</p>';
+      '<p class="sub ani d2">' + d.sub + '</p><p class="mt hold">' + d.mt + '</p>';
     later(SFX.bell, 300);
+    hook = {next: function(){
+      if (card.classList.contains('more')) return false;
+      card.classList.add('more');
+      keys[1].classList.add('now'); keys[3].classList.add('now');
+      SFX.shimmer();
+      return true;
+    }};
   } else {
     card.innerHTML = '<div class="cols">' +
       '<div class="col then ani"><span class="tag">從前，神應許</span><p class="who">' + d.then.who + '</p>' +
@@ -1321,36 +1752,91 @@ R.align = function(s, sec){
   restart(card);
 };
 
+/* 方舟有多長：四條長條依序長出來 */
+R.size = function(s, sec){
+  caption($('.cap', sec), s);
+  restart($('.bars', sec));
+  later(SFX.pop, 400); later(SFX.pop, 1000); later(SFX.pop, 1600); later(SFX.ok, 2500);
+};
+
+/* 一個嬰孩，四個名字：每按一次出現一個 */
+R.names = function(s, sec){
+  var cards = $$('.nm', sec), foot = $('.nm-foot', sec), n = 0;
+  cards.forEach(function(c){ c.classList.remove('show'); });
+  foot.classList.remove('show');
+  restart($('.nm-v', sec));
+  hook = {next: function(){
+    if (n < cards.length) { cards[n].classList.add('show'); n++; SFX.key(); return true; }
+    if (!foot.classList.contains('show')) { foot.classList.add('show'); stage.classList.add('pulse4'); SFX.shimmer(); return true; }
+    return false;
+  }};
+};
+
+/* 七百年前的劇透：亮起來的那張先搶答，按一下翻牌 */
+R.spoil = function(s, sec){
+  var cards = $$('.sp', sec), foot = $('.sp-foot', sec), i = 0;
+  cards.forEach(function(c, j){ c.classList.remove('flip'); c.classList.toggle('cur', j === 0); });
+  foot.classList.remove('show');
+  function focus(n){ cards.forEach(function(c, j){ c.classList.toggle('cur', j === n); }); }
+  hook = {next: function(){
+    if (i < cards.length) {
+      cards[i].classList.add('flip');
+      SFX.ok();
+      i++;
+      var n = i;
+      later(function(){ focus(n < cards.length ? n : -1); }, 1500);
+      return true;
+    }
+    if (!foot.classList.contains('show')) { foot.classList.add('show'); SFX.shimmer(); return true; }
+    return false;
+  }};
+};
+
+R.craft = function(){ later(SFX.shimmer, 300); later(SFX.ok, 2200); };
+
 R.end = function(){ later(SFX.fanfare, 700); later(function(){ shower(3800); }, 1500); };
 
+/* ---------- 講者畫面：另開一個視窗看台詞，用 BroadcastChannel 跟投影畫面同步 ---------- */
+var PV = /[?&]presenter\b/.test(location.search);
+var bc = null;
+try { if (window.BroadcastChannel) bc = new BroadcastChannel('four-keys-story'); } catch (e) {}
+function hint(s){
+  if (s.q) {
+    for (var i = 0; i < s.q.opts.length; i++) if (s.q.opts[i][2]) return '答案：' + ABC[i] + '　' + s.q.opts[i][0];
+  }
+  if (s.items) {
+    return '答案：' + s.items.map(function(it){
+      return s.kind === 'hand' ? (it.a === 'o' ? '保護' : '綁住') : (it.a === 'o' ? '圈' : '叉');
+    }).join('、');
+  }
+  return '';
+}
+function post(){
+  if (!bc || PV || cur < 0) return;
+  var s = STEPS[cur], nx = STEPS[cur + 1];
+  try {
+    bc.postMessage({type: 'state', i: cur, n: STEPS.length, t: s.t, say: s.say || '', hint: hint(s), next: nx ? nx.t : '（最後一步）'});
+  } catch (e) {}
+}
+
 /* ---------- 操作：鍵盤、簡報遙控器、滑鼠、觸控 ---------- */
-document.addEventListener('keydown', function(e){
-  if (e.altKey || e.ctrlKey || e.metaKey) return;
-  var k = e.key, onBtn = e.target && e.target.closest && e.target.closest('button,a');
-  unlock();
-  if (k === 'ArrowRight' || k === 'PageDown' || k === 'ArrowDown' || ((k === ' ' || k === 'Enter') && !onBtn)) {
-    e.preventDefault(); if (!e.repeat) next();
-  } else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp' || k === 'Backspace') {
-    e.preventDefault(); if (!e.repeat) back();
-  } else if (k === 'Home') { e.preventDefault(); go(0); }
-  else if (k === 'End') { e.preventDefault(); go(STEPS.length - 1); }
+var NAV = ['ArrowRight', 'PageDown', 'ArrowDown', ' ', 'Enter', 'ArrowLeft', 'PageUp', 'ArrowUp', 'Backspace'];
+function handleKey(k, e){
+  function pd(){ if (e) e.preventDefault(); }
+  if (k === 'ArrowRight' || k === 'PageDown' || k === 'ArrowDown' || k === ' ' || k === 'Enter') { pd(); next(); }
+  else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp' || k === 'Backspace') { pd(); back(); }
+  else if (k === 'Home') { pd(); go(0); }
+  else if (k === 'End') { pd(); go(STEPS.length - 1); }
   else if (/^[1-3]$/.test(k)) { if (hook && hook.pick) hook.pick(+k - 1); }
   else if (/^[abc]$/i.test(k)) { if (hook && hook.pick) hook.pick('abc'.indexOf(k.toLowerCase())); }
   else if (/^o$/i.test(k)) { if (hook && hook.ox) hook.ox('o'); }
   else if (/^x$/i.test(k)) { if (hook && hook.ox) hook.ox('x'); }
-  else if (/^f$/i.test(k)) toggleFs();
+  else if (/^f$/i.test(k)) { if (e) toggleFs(); }
   else if (/^m$/i.test(k)) toggleMute();
   else if (/^n$/i.test(k)) toggleNotes();
-});
-stage.addEventListener('click', function(e){
-  if (e.target.closest('button,a,.chrome,.notes')) return;
-  unlock(); next();
-});
-stopEls.forEach(function(el){
-  el.addEventListener('click', function(e){ e.stopPropagation(); unlock(); go(FIRST[+el.dataset.ch]); el.blur(); });
-});
+}
 
-var muteBtn = $('[data-act="mute"]'), notesBtn = $('[data-act="notes"]'), fsBtn = $('[data-act="fs"]');
+var muteBtn = $('[data-act="mute"]'), notesBtn = $('[data-act="notes"]'), fsBtn = $('[data-act="fs"]'), pvBtn = $('[data-act="pv"]');
 function isFs(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
 function syncChrome(){
   muteBtn.textContent = muted ? '聲音：關' : '聲音：開';
@@ -1368,35 +1854,104 @@ function toggleFs(){
   var el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
   if (req) { var p = req.call(el); if (p && p.catch) p.catch(function(){}); }
 }
-if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) fsBtn.hidden = true;
-document.addEventListener('fullscreenchange', function(){ fit(); syncChrome(); });
-document.addEventListener('webkitfullscreenchange', function(){ fit(); syncChrome(); });
-$('#chrome').addEventListener('click', function(e){
-  var b = e.target.closest('[data-act]');
-  if (!b) return;
-  e.stopPropagation(); unlock();
-  var act = b.dataset.act;
-  if (act === 'prev') back();
-  else if (act === 'next') next();
-  else if (act === 'notes') toggleNotes();
-  else if (act === 'mute') toggleMute();
-  else if (act === 'fs') toggleFs();
-  b.blur();
-});
+function openPresenter(){
+  var w = window.open(location.pathname + '?presenter', 'four-keys-presenter', 'width=1000,height=760');
+  if (w) w.focus();
+}
 
-/* 滑鼠一動才顯示操作列，停 2.6 秒就連游標一起藏起來 */
-var idleT = 0;
-document.addEventListener('mousemove', function(){
-  stage.classList.add('show-chrome'); stage.classList.remove('idle');
-  clearTimeout(idleT);
-  idleT = setTimeout(function(){ stage.classList.remove('show-chrome'); stage.classList.add('idle'); }, 2600);
-});
+function initPresenter(){
+  document.documentElement.classList.add('pv');
+  $('#pv').hidden = false;
+  function el(id){ return document.getElementById(id); }
+  var t0 = Date.now();
+  function tick(){ var s = Math.floor((Date.now() - t0) / 1000); el('pvTime').textContent = (s / 60 | 0) + ':' + ('0' + s % 60).slice(-2); }
+  setInterval(tick, 1000); tick();
+  el('pvReset').onclick = function(){ t0 = Date.now(); tick(); };
+  function send(k){ if (bc) bc.postMessage({cmd: 'key', key: k}); }
+  el('pvPrev').onclick = function(){ send('ArrowLeft'); this.blur(); };
+  el('pvNextBtn').onclick = function(){ send('ArrowRight'); this.blur(); };
+  document.addEventListener('keydown', function(e){
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if ((e.key === ' ' || e.key === 'Enter') && e.target && e.target.closest && e.target.closest('button')) return;
+    if (/^(ArrowRight|ArrowLeft|ArrowUp|ArrowDown|PageUp|PageDown|Home|End| |Enter|[123abcoxABCOX])$/.test(e.key)) {
+      e.preventDefault();
+      if (!e.repeat) send(e.key);
+    }
+  });
+  if (!bc) { el('pvWarn').textContent = '這個瀏覽器不支援講者畫面，請改用 Chrome 或 Edge。'; return; }
+  var seen = false;
+  bc.onmessage = function(e){
+    var d = e.data || {};
+    if (d.type !== 'state') return;
+    seen = true;
+    el('pvStep').textContent = '第 ' + (d.i + 1) + ' / ' + d.n + ' 步';
+    el('pvTitle').textContent = d.t;
+    el('pvSay').textContent = d.say;
+    var h = el('pvHint');
+    h.textContent = d.hint; h.hidden = !d.hint;
+    el('pvNext').textContent = '下一步：' + d.next;
+    el('pvWarn').textContent = '';
+  };
+  bc.postMessage({cmd: 'hello'});
+  setTimeout(function(){
+    if (!seen) el('pvWarn').textContent = '還沒連上投影畫面：請確認投影的那個視窗也開著這一頁。';
+  }, 1500);
+}
 
-/* ---------- 開始 ---------- */
-if (/[?&]notes\b/.test(location.search)) stage.classList.add('show-notes');
-syncChrome();
-var m = (location.search + location.hash).match(/(?:[?&]step=|#)(\d+)/);
-go(m ? Math.max(1, Math.min(STEPS.length, +m[1])) - 1 : 0);
+if (PV) {
+  initPresenter();
+} else {
+  if (bc) bc.onmessage = function(e){
+    var d = e.data || {};
+    if (d.cmd === 'hello') post();
+    else if (d.cmd === 'key' && typeof d.key === 'string') handleKey(d.key, null);
+  };
+  document.addEventListener('keydown', function(e){
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var onBtn = e.target && e.target.closest && e.target.closest('button,a');
+    if ((e.key === ' ' || e.key === 'Enter') && onBtn) return;
+    if (e.repeat && NAV.indexOf(e.key) >= 0) { e.preventDefault(); return; }
+    unlock();
+    handleKey(e.key, e);
+  });
+  stage.addEventListener('click', function(e){
+    if (e.target.closest('button,a,.chrome,.notes')) return;
+    unlock(); next();
+  });
+  stopEls.forEach(function(el){
+    el.addEventListener('click', function(e){ e.stopPropagation(); unlock(); go(FIRST[+el.dataset.ch]); el.blur(); });
+  });
+  if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) fsBtn.hidden = true;
+  if (!bc) pvBtn.hidden = true;
+  document.addEventListener('fullscreenchange', function(){ fit(); syncChrome(); });
+  document.addEventListener('webkitfullscreenchange', function(){ fit(); syncChrome(); });
+  $('#chrome').addEventListener('click', function(e){
+    var b = e.target.closest('[data-act]');
+    if (!b) return;
+    e.stopPropagation(); unlock();
+    var act = b.dataset.act;
+    if (act === 'prev') back();
+    else if (act === 'next') next();
+    else if (act === 'notes') toggleNotes();
+    else if (act === 'mute') toggleMute();
+    else if (act === 'fs') toggleFs();
+    else if (act === 'pv') openPresenter();
+    b.blur();
+  });
+
+  /* 滑鼠一動才顯示操作列，停 2.6 秒就連游標一起藏起來 */
+  var idleT = 0;
+  document.addEventListener('mousemove', function(){
+    stage.classList.add('show-chrome'); stage.classList.remove('idle');
+    clearTimeout(idleT);
+    idleT = setTimeout(function(){ stage.classList.remove('show-chrome'); stage.classList.add('idle'); }, 2600);
+  });
+
+  if (/[?&]notes\b/.test(location.search)) stage.classList.add('show-notes');
+  syncChrome();
+  var m = (location.search + location.hash).match(/(?:[?&]step=|#)(\d+)/);
+  go(m ? Math.max(1, Math.min(STEPS.length, +m[1])) - 1 : 0);
+}
 })();
 </script>
 </body>
