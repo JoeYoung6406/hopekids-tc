@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Hope Kids 台中分部 大班《四把金鑰匙》闖關動畫：老師投影操作，帶孩子複習挪亞、亞伯拉罕、摩西、大衛四個約，四關問答找回四把鑰匙，最後打開應許寶盒，看見四把鑰匙都對上耶穌的出生。">
+<title>四把金鑰匙｜闖關動畫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Serif+TC:wght@700&display=swap">
+<style>
+:root{
+  --night:#141a42;--night-2:#0a0e2a;
+  --gold:#f5c542;--gold-hi:#ffe48a;--bronze:#b5761a;--bronze-dk:#6e4108;
+  --parch:#fff6dc;--parch-2:#f3e2b3;--ink:#3b2810;--ink-2:#6e5634;
+  --ruby:#b8283f;--ok:#2f9a55;--no:#d4433a;
+  --round:"Huninn","jf-openhuninn","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#04051a}
+body{font-family:var(--round);color:#fff;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;color:inherit}
+
+/* ---------- 舞台：固定 1920×1080，用 JS 等比縮放到視窗 ---------- */
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;cursor:pointer;
+  background:radial-gradient(110% 85% at 50% 0%,#2c3478 0%,var(--night) 48%,var(--night-2) 100%)}
+#stage.idle,#stage.idle *{cursor:none!important}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.c{position:absolute;left:0;right:0;margin:0;text-align:center}
+.ttl{margin:0;font-weight:400;color:var(--gold-hi);-webkit-text-stroke:10px var(--bronze-dk);paint-order:stroke fill;
+  text-shadow:0 7px 0 #4a2804,0 14px 30px rgba(0,0,0,.5);letter-spacing:.03em}
+blockquote{margin:0;font-family:var(--serif);font-weight:700}
+cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
+
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.1)}100%{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-18px)}40%{transform:translateX(15px)}60%{transform:translateX(-9px)}80%{transform:translateX(5px)}}
+@keyframes stamp{0%{opacity:0;transform:scale(2.4) rotate(-24deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+@keyframes fadein{to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:.95}}
+@keyframes spark{0%,100%{transform:scale(.3) rotate(0);opacity:.25}50%{transform:scale(1) rotate(45deg);opacity:1}}
+
+/* ---------- 星空、故事圖、圖上特效 ---------- */
+.sky{position:absolute;inset:0;z-index:0}
+.sky i{position:absolute;border-radius:50%;background:#fff;animation:tw 3.2s ease-in-out infinite}
+.bg{position:absolute;inset:0;z-index:1;overflow:hidden}
+.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+.bg img.on{opacity:1}
+.bg img.kb{animation:kb 18s ease-out both}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1.4%,-1.2%)}}
+.bg::after{content:"";position:absolute;inset:0;pointer-events:none;transition:background .8s;
+  background:linear-gradient(180deg,rgba(6,8,28,.6) 0,rgba(6,8,28,0) 16%,rgba(6,8,28,0) 60%,rgba(6,8,28,.55) 100%)}
+[data-scene="end"] .bg::after{background:rgba(6,8,28,.66)}
+.fx{position:absolute;inset:0;z-index:2;pointer-events:none}
+.fx .glow{position:absolute;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;opacity:0;transition:opacity 1s;
+  background:radial-gradient(closest-side,rgba(255,240,190,.7),rgba(255,214,110,.26) 45%,rgba(255,200,80,0))}
+.fx.glowing .glow{opacity:1;animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.88);opacity:.7}50%{transform:scale(1.05);opacity:1}}
+.fx .sparks{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+.fx.sparkling .sparks{opacity:1}
+.sparks i,.field i{position:absolute;display:block;background:#fff8d6;
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.sparks i{animation:spark 2.6s ease-in-out infinite}
+
+/* ---------- 場景切換 ---------- */
+.scene{position:absolute;inset:0;z-index:10;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+.scene.on{opacity:1;visibility:visible;transition:opacity .6s ease .1s,visibility 0s}
+
+/* ---------- 上方：標題與鑰匙欄 ---------- */
+.hud{position:absolute;left:0;right:0;top:0;height:108px;z-index:30;display:flex;align-items:center;justify-content:space-between;
+  padding:0 46px;pointer-events:none;transition:opacity .6s}
+.brand{display:flex;align-items:center;gap:14px;font-size:34px;color:var(--gold-hi);text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.brand svg{width:80px;height:32px}
+.slots{display:flex;gap:16px;transition:opacity .5s}
+.slot{position:relative;width:150px;height:60px}
+.slot > span{position:absolute;inset:0}
+.slot svg{display:block;width:100%;height:100%}
+.slot .k-off{opacity:.3;filter:grayscale(1) brightness(1.3)}
+.slot .k-on{opacity:0;transform:scale(.5);transition:opacity .35s,transform .5s cubic-bezier(.3,1.6,.5,1);
+  filter:drop-shadow(0 0 10px rgba(255,214,110,.7))}
+.slot.got .k-on{opacity:1;transform:none}
+.slot.got.wait .k-on{opacity:0;transform:scale(.5);transition:none}
+.slot.pop .k-on{animation:slotpop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes slotpop{0%{transform:scale(1.7)}100%{transform:none}}
+[data-scene="align"] .slots,[data-scene="end"] .slots{opacity:0}
+[data-scene="wait"] .hud,[data-scene="wait"] .road{opacity:.1}
+
+/* ---------- 下方：應許之路 ---------- */
+.road{position:absolute;left:0;right:0;bottom:0;height:96px;z-index:30;pointer-events:none;transition:opacity .6s;
+  background:linear-gradient(rgba(6,8,28,0),rgba(6,8,28,.6))}
+.rline{position:absolute;left:0;top:0;width:1920px;height:96px;overflow:visible}
+.rbase{fill:none;stroke:rgba(255,228,138,.4);stroke-width:6;stroke-dasharray:2 16;stroke-linecap:round}
+.rp{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-dasharray:1610;stroke-dashoffset:1610;
+  transition:stroke-dashoffset 1s cubic-bezier(.3,.8,.3,1)}
+.rflow{fill:none;stroke:#fffbe6;stroke-width:7;stroke-linecap:round;stroke-dasharray:6 34;opacity:0}
+[data-a="5"] .rflow,[data-scene="end"] .rflow{opacity:1;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.rstart{fill:#1d2356;stroke:var(--gold);stroke-width:4}
+.stop{position:absolute;top:22px;height:52px;margin-left:-26px;display:flex;align-items:center;gap:10px;padding:0;border:0;
+  background:none;cursor:pointer;pointer-events:auto;text-align:left}
+.stop .dot{flex:none;width:52px;height:52px;border-radius:50%;background:#1d2356;border:3px solid rgba(255,228,138,.5);
+  display:grid;place-items:center;transition:background .4s,box-shadow .4s,border-color .4s}
+.stop .dot svg{width:34px;height:34px}
+.stop .lb{display:flex;flex-direction:column;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.85)}
+.stop b{font-weight:400;font-size:28px}
+.stop small{display:none;font-size:19px;color:var(--gold-hi)}
+[data-scene="align"] .stop small,[data-scene="end"] .stop small{display:block}
+.stop.done .dot{background:#3a3010;border-color:var(--gold)}
+.stop.now .dot{border-color:#fff;box-shadow:0 0 0 6px rgba(245,197,66,.35),0 0 28px rgba(245,197,66,.85)}
+.stop:focus-visible{outline:3px solid var(--gold-hi);outline-offset:4px;border-radius:999px}
+
+/* ---------- 老師操作列與台詞（滑鼠一動才出現） ---------- */
+.chrome{position:absolute;left:340px;top:22px;z-index:40;display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;
+  transition:opacity .3s}
+#stage.show-chrome .chrome{opacity:1;pointer-events:auto}
+.chrome button,.chrome a{font-size:24px;line-height:1.2;color:#fff;background:rgba(8,10,34,.84);border:2px solid rgba(255,228,138,.5);
+  border-radius:999px;padding:9px 20px;cursor:pointer;text-decoration:none}
+.chrome button:hover,.chrome a:hover{border-color:var(--gold-hi);color:var(--gold-hi)}
+.chrome button:focus-visible,.chrome a:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
+.chrome .count{font-size:22px;color:rgba(255,255,255,.75);min-width:84px;text-align:center}
+@media (hover:none){#stage .chrome{opacity:1;pointer-events:auto}}
+.notes{position:absolute;left:300px;right:300px;top:100px;z-index:40;display:none;background:rgba(8,10,34,.92);
+  border:2px solid rgba(255,228,138,.45);border-radius:18px;padding:14px 26px;font-size:28px;line-height:1.5;color:#fff6dc}
+#stage.show-notes .notes{display:block}
+
+/* ---------- 飛行的鑰匙、彩帶 ---------- */
+.fxtop{position:absolute;inset:0;z-index:45;pointer-events:none;overflow:hidden}
+.fxtop i{position:absolute;width:18px;height:28px;margin:-14px 0 0 -9px;border-radius:4px}
+.flyer{position:absolute;z-index:50;transform-origin:0 0;pointer-events:none}
+.flyer svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 18px rgba(255,214,110,.95))}
+
+/* ---------- 故事字卡 ---------- */
+.cap{position:absolute;left:90px;bottom:128px;width:1160px;padding:32px 46px 34px;border-radius:30px;color:var(--ink);
+  background:rgba(255,246,220,.95);box-shadow:0 0 0 5px rgba(181,118,26,.6),0 22px 60px rgba(0,0,0,.5)}
+.cap p{margin:0;font-size:50px;line-height:1.45}
+.cap p+p{margin-top:8px}
+.cap .big{margin:4px 0 0;font-size:108px;line-height:1.15}
+.cap blockquote{margin-top:14px;font-size:40px;line-height:1.55}
+.cap cite{margin-top:6px;font-size:28px;color:var(--ink-2)}
+.cap > *{opacity:0}
+.cap.in > *{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.cap.in > :nth-child(2){animation-delay:.9s}
+.cap.in > :nth-child(3){animation-delay:1.8s}
+.cap.in > .later{animation:none;opacity:0;display:none}
+.cap.in.more > .later{display:block}
+.cap.in.more > .later{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both}
+.cap.in.more > .later + .later{animation:rise .7s .5s both}
+
+/* ---------- 標題 ---------- */
+.logo{position:absolute;left:210px;top:96px;width:1500px;height:240px;overflow:visible}
+.logo text{font-family:var(--round);font-size:200px;fill:url(#gold);stroke:#5a3306;stroke-width:18px;paint-order:stroke fill;
+  stroke-linejoin:round;letter-spacing:12px}
+.scene.on .logo{animation:pop .9s cubic-bezier(.3,1.4,.5,1) both}
+.t-sub{top:350px;font-size:58px;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+.scene.on .t-sub{animation:rise .8s .5s both}
+.t-go{top:880px;font-size:36px;color:var(--gold-hi);opacity:0}
+.scene.on .t-go{animation:fadein .6s 1.4s both,pulse 2s 2s ease-in-out infinite}
+
+/* ---------- 洪水 ---------- */
+.storm{position:absolute;inset:0;width:100%;height:100%}
+.storm .wave{animation:wave 6s linear infinite}
+.storm .w2{animation-duration:4.6s}
+.storm .w1{animation-duration:3.4s}
+@keyframes wave{to{transform:translateX(-480px)}}
+.storm .ark{transform-box:fill-box;transform-origin:50% 80%;animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-16px) rotate(1.8deg)}}
+.storm .win{animation:flick 2.4s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.8}50%{opacity:1}}
+.storm .cl{animation:drift 26s linear infinite alternate}
+@keyframes drift{to{transform:translateX(-140px)}}
+.rain{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.rain i{position:absolute;top:-120px;width:3px;height:90px;border-radius:2px;
+  background:linear-gradient(rgba(200,220,255,0),rgba(200,220,255,.75));transform:rotate(14deg);animation:fall .8s linear infinite}
+@keyframes fall{to{transform:translate(-300px,1300px) rotate(14deg)}}
+.bolt{position:absolute;inset:0;background:#e6eeff;opacity:0;pointer-events:none}
+.scene.on .bolt{animation:bolt 6.5s 1.2s infinite}
+@keyframes bolt{0%,100%{opacity:0}1.5%{opacity:.45}3%{opacity:0}4.5%{opacity:.28}6%{opacity:0}}
+
+/* ---------- 問答 ---------- */
+.qhead{position:absolute;left:0;right:0;top:124px;text-align:center}
+.qtag{display:inline-block;font-size:32px;color:var(--night);background:var(--gold);border-radius:999px;padding:6px 28px}
+.qtext{margin:18px auto 0;max-width:1700px;font-size:72px;line-height:1.3;font-weight:400;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.opts{position:absolute;left:0;right:0;top:392px;display:flex;justify-content:center;gap:56px}
+.opt{position:relative;width:480px;height:450px;padding:44px 24px 24px;border:0;border-radius:36px;background:var(--parch);color:var(--ink);
+  box-shadow:0 14px 0 #c9a45a,0 30px 50px rgba(0,0,0,.45);cursor:pointer;display:flex;flex-direction:column;align-items:center;
+  transition:transform .25s,opacity .3s,filter .3s,box-shadow .3s}
+.opts.n2 .opt{width:600px}
+.opt .pic{width:300px;height:240px;flex:none}
+.opt .t{margin-top:18px;font-size:46px;line-height:1.3;text-align:center}
+.opt .abc{position:absolute;left:-18px;top:-18px;width:78px;height:78px;border-radius:50%;background:var(--ruby);color:#fff;font-size:44px;
+  display:grid;place-items:center;box-shadow:0 6px 0 #6d1222}
+.opt:hover{transform:translateY(-6px)}
+.opt:focus-visible,.oxb:focus-visible{outline:6px solid var(--gold-hi);outline-offset:8px}
+.opt.wrong,.oxb.wrong{animation:shake .5s}
+.opt.out,.oxb.out{opacity:.32;filter:grayscale(.85)}
+.opt.right{transform:scale(1.07);box-shadow:0 0 0 10px var(--gold),0 0 70px rgba(245,197,66,.9),0 30px 50px rgba(0,0,0,.45)}
+.opt .stamp{position:absolute;right:-30px;top:-30px;width:124px;height:124px;opacity:0}
+.opt.right .stamp.ok,.opt.wrong .stamp.no,.opt.out .stamp.no{animation:stamp .45s cubic-bezier(.3,1.5,.5,1) forwards}
+.qmsg{position:absolute;left:0;right:0;top:878px;margin:0;text-align:center;font-size:52px;color:var(--gold-hi);
+  text-shadow:0 3px 12px rgba(0,0,0,.65)}
+.qmsg.show{animation:pop .5s cubic-bezier(.3,1.4,.5,1) both}
+
+/* ---------- 拿到鑰匙 ---------- */
+.kcol{position:absolute;left:100px;top:126px;width:1000px;text-align:center}
+.kno{margin:0;font-size:42px;color:var(--gold-hi);text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.bigkey{width:600px;height:240px;margin:10px auto 0;filter:drop-shadow(0 0 30px rgba(255,214,110,.75))}
+.bigkey svg{display:block;width:100%;height:100%}
+.kname{margin-top:6px;font-size:120px;line-height:1.1}
+.kread{margin:18px 0 8px;font-size:34px;color:#fff6dc}
+.kverse{display:inline-block;max-width:980px;padding:22px 36px;border-radius:24px;background:rgba(255,246,220,.95);color:var(--ink);
+  font-size:46px;line-height:1.5;box-shadow:0 0 0 4px rgba(181,118,26,.6),0 18px 40px rgba(0,0,0,.45)}
+.kverse cite{margin-top:4px;font-size:28px;color:var(--ink-2)}
+.kcol > *{opacity:0}
+.kcol.in > *{animation:rise .7s both}
+.kcol.in > .bigkey{animation:keyin 1.1s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes keyin{0%{opacity:0;transform:scale(.2) rotate(-200deg)}70%{opacity:1;transform:scale(1.08) rotate(8deg)}100%{opacity:1;transform:none}}
+.kcol.in > :nth-child(3){animation-delay:.7s}
+.kcol.in > :nth-child(4),.kcol.in > :nth-child(5){animation-delay:1.1s}
+.sealmsg{position:absolute;left:1170px;width:600px;top:760px;margin:0;text-align:center;font-size:44px;color:var(--gold-hi);
+  text-shadow:0 3px 12px rgba(0,0,0,.7);opacity:0}
+.sealmsg.show{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both}
+
+/* ---------- 應許寶盒（各場景共用同一個） ---------- */
+#box{position:absolute;left:0;top:0;width:400px;height:360px;z-index:12;overflow:visible;pointer-events:none;
+  --bx:760px;--by:420px;--bs:.5;opacity:0;transform:translate(var(--bx),var(--by)) scale(var(--bs));transform-origin:200px 180px;
+  transition:transform .9s cubic-bezier(.3,.8,.25,1),opacity .5s}
+[data-scene="title"] #box{--bx:760px;--by:440px;--bs:1.08;opacity:1}
+[data-scene="key"] #box{--bx:1270px;--by:330px;--bs:1;opacity:1}
+[data-scene="locked"] #box{--bx:760px;--by:380px;--bs:1.3;opacity:1}
+[data-scene="wait"] #box{--bx:760px;--by:420px;--bs:1.1;opacity:0}
+[data-scene="open"] #box{--bx:760px;--by:380px;--bs:1.2;opacity:1;animation:boxsink 1s 1.6s forwards}
+@keyframes boxsink{to{transform:translate(760px,600px) scale(.8);opacity:0}}
+#box .shaker{transform-box:fill-box;transform-origin:50% 100%}
+[data-scene="title"] #box .shaker{animation:jiggle .9s 1.4s}
+[data-scene="locked"] #box .shaker{animation:jiggle .9s 1.6s}
+[data-scene="open"] #box .shaker{animation:jiggle .6s .1s}
+@keyframes jiggle{0%,100%{transform:none}15%{transform:rotate(-4deg)}30%{transform:rotate(4deg)}45%{transform:rotate(-3deg)}60%{transform:rotate(3deg)}75%{transform:rotate(-1.5deg)}}
+#box .seal{transform-box:fill-box;transform-origin:50% 0;transition:opacity .3s}
+#box .seal.gone{opacity:0}
+#box .seal.tear{animation:tear 1s cubic-bezier(.5,0,.7,.4) forwards}
+@keyframes tear{0%{transform:none;opacity:1}25%{transform:rotate(-10deg) translateY(-8px);opacity:1}100%{transform:translate(60px,230px) rotate(48deg);opacity:0}}
+#box .lid{transform-box:fill-box;transform-origin:0% 100%}
+[data-scene="open"] #box .lid{animation:lidopen .9s .7s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes lidopen{55%{opacity:1}to{transform:translate(-400px,-150px) rotate(-70deg);opacity:0}}
+#box .inner-glow{opacity:0}
+[data-scene="open"] #box .inner-glow{animation:fadein .5s .75s forwards}
+
+/* ---------- 馬槽圖（開箱後出現，對齊時移到中間上方） ---------- */
+#nativity{position:absolute;left:0;top:0;width:800px;height:450px;z-index:13;border-radius:26px;overflow:hidden;pointer-events:none;
+  box-shadow:0 0 0 8px var(--gold),0 0 0 14px rgba(110,65,8,.9),0 0 90px 20px rgba(255,214,110,.5);
+  --nx:560px;--ny:335px;--ns:.12;opacity:0;transform:translate(var(--nx),var(--ny)) scale(var(--ns));
+  transition:transform .9s cubic-bezier(.3,.8,.25,1),opacity .5s,box-shadow .8s}
+#nativity img{display:block;width:100%;height:100%;object-fit:cover}
+[data-scene="open"] #nativity{--nx:560px;--ny:105px;--ns:1;opacity:1;
+  transition:transform 1.5s cubic-bezier(.2,.9,.25,1) 1.2s,opacity .5s 1.2s}
+[data-scene="align"] #nativity{--nx:560px;--ny:75px;--ns:.8;opacity:1}
+[data-a="5"] #nativity{box-shadow:0 0 0 8px var(--gold),0 0 0 14px rgba(110,65,8,.9),0 0 140px 50px rgba(255,224,130,.85)}
+
+/* ---------- 數星星 ---------- */
+.scene[data-s="count"]{background:radial-gradient(120% 90% at 50% 10%,#1d2566,#0a0e2a 70%)}
+.field{position:absolute;inset:0}
+.field i{animation:popstar .5s cubic-bezier(.3,1.6,.5,1) both,spark 2.4s ease-in-out .5s infinite}
+.field i.g{background:#ffd86b}
+@keyframes popstar{from{transform:scale(0) rotate(-45deg);opacity:0}to{transform:none;opacity:1}}
+.ctitle{top:128px;font-size:80px}
+.timer{position:absolute;right:90px;top:120px;width:170px;height:170px;transition:opacity .4s}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer circle{fill:rgba(10,14,42,.65);stroke-width:10}
+.timer .tr-bg{stroke:rgba(255,255,255,.18)}
+.timer .tr{fill:none;stroke:var(--gold);stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:0}
+[data-state="run"] .timer .tr,[data-state="ask"] .timer .tr,[data-state="done"] .timer .tr{stroke-dashoffset:327}
+[data-state="run"] .timer .tr{transition:stroke-dashoffset 10s linear}
+.timer b{position:absolute;inset:0;display:grid;place-items:center;font-weight:400;font-size:80px}
+.cnt{position:absolute;left:90px;top:150px;margin:0;font-size:40px;color:var(--gold-hi);transition:opacity .4s}
+.cnt b{font-weight:400;font-size:64px;color:#fff}
+[data-state="ready"] .timer,[data-state="ready"] .cnt{opacity:.35}
+.cready,.cask,.cdone{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+[data-state="ready"] .cready,[data-state="ask"] .cask,[data-state="done"] .cdone{opacity:1;visibility:visible;transition:opacity .4s}
+.cready{top:420px;font-size:66px;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+.cready span{display:block;margin-top:26px;font-size:34px;color:var(--gold-hi)}
+.cask{top:380px}
+.cask .ttl{display:inline-block;font-size:150px;padding:20px 60px;border-radius:40px;background:rgba(10,14,42,.6)}
+[data-state="ask"] .cask .ttl{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both}
+.cdone{top:250px}
+.cdone .ttl{display:inline-block;font-size:160px;padding:10px 60px;border-radius:40px;background:rgba(10,14,42,.6)}
+.cdone blockquote{display:inline-block;margin-top:40px;max-width:1500px;padding:26px 44px;border-radius:26px;background:rgba(255,246,220,.95);
+  color:var(--ink);font-size:46px;line-height:1.5;box-shadow:0 0 0 5px rgba(181,118,26,.6),0 22px 60px rgba(0,0,0,.5)}
+.cdone cite{margin-top:6px;font-size:28px;color:var(--ink-2)}
+[data-state="done"] .cdone .ttl{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both}
+[data-state="done"] .cdone blockquote{animation:rise .7s .6s both}
+
+/* ---------- 圈圈叉叉 ---------- */
+.oxhead{top:124px}
+.oxdots{position:absolute;left:0;right:0;top:196px;display:flex;justify-content:center;gap:16px}
+.oxdots i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s}
+.oxdots i.on{background:var(--gold)}
+.oxcard{position:absolute;left:250px;right:250px;top:248px;min-height:250px;padding:40px 70px;border-radius:34px;background:var(--parch);
+  color:var(--ink);display:grid;place-items:center;text-align:center;box-shadow:0 14px 0 #c9a45a,0 30px 50px rgba(0,0,0,.45)}
+.oxcard.in{animation:rise .6s both}
+.oxtext{margin:0;font-size:64px;line-height:1.4}
+.oxstamp{position:absolute;right:-44px;top:-56px;width:190px;height:190px;opacity:0}
+.oxstamp svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.oxcard.show .oxstamp{animation:stamp .5s cubic-bezier(.3,1.5,.5,1) forwards}
+.oxbtns{position:absolute;left:0;right:0;top:568px;display:flex;justify-content:center;gap:180px}
+.oxb{width:270px;height:270px;border:0;border-radius:50%;background:var(--parch);cursor:pointer;display:grid;place-items:center;
+  box-shadow:0 12px 0 #c9a45a,0 26px 46px rgba(0,0,0,.45);transition:transform .25s,opacity .3s,filter .3s,box-shadow .3s}
+.oxb svg{width:170px;height:170px}
+.oxb:hover{transform:translateY(-6px)}
+.oxb.right{transform:scale(1.1);box-shadow:0 0 0 12px var(--gold),0 0 70px rgba(245,197,66,.9),0 26px 46px rgba(0,0,0,.45)}
+
+/* ---------- 寶盒打不開 ---------- */
+.l1{top:150px;font-size:96px;opacity:0}
+.l2{top:820px;font-size:60px;opacity:0;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+.l3{top:905px;font-size:44px;color:var(--gold-hi);opacity:0;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+.scene.on .l1{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both}
+.scene.on .l2{animation:rise .6s 1.7s both}
+.scene.on .l3{animation:rise .6s 2.9s both}
+
+/* ---------- 四百年的安靜 ---------- */
+.scene[data-s="wait"]{background:#020309}
+.w-ready{top:290px;transition:opacity .6s}
+.w-ready p{margin:0;font-size:58px;line-height:1.6}
+.w-ready b{font-weight:400;color:var(--gold-hi)}
+.w-ready .w-hint{margin-top:34px;color:var(--gold-hi)}
+[data-state="run"] .w-ready,[data-state="done"] .w-ready{opacity:0}
+.cd{top:330px;font-size:260px;line-height:1;color:rgba(255,255,255,.16);opacity:0;transition:opacity .6s}
+[data-state="run"] .cd{opacity:1}
+.cd.tick{animation:tick 1s ease-out}
+@keyframes tick{from{transform:scale(1.25);color:rgba(255,255,255,.42)}to{transform:none}}
+.w-star{position:absolute;left:960px;top:320px;width:260px;height:260px;margin:-130px 0 0 -130px;opacity:0;transform:scale(.05)}
+.w-star svg{position:relative;width:100%;height:100%}
+.w-star::before{content:"";position:absolute;inset:-230px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,240,190,.7),rgba(255,214,110,.2) 50%,transparent)}
+[data-state="done"] .w-star{animation:starborn 3s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes starborn{0%{opacity:0;transform:scale(.05)}30%{opacity:1;transform:scale(.25)}100%{opacity:1;transform:scale(1)}}
+.w-verse{top:640px;font-size:62px;line-height:1.5;color:#fff6dc;opacity:0}
+.w-verse cite{margin-top:12px;font-size:32px;color:var(--gold-hi)}
+[data-state="done"] .w-verse{animation:rise 1s 1.6s both}
+
+/* ---------- 開箱 ---------- */
+.scene[data-s="open"]{background:radial-gradient(80% 70% at 50% 55%,#4b3a12,#120f24 72%)}
+.rays{position:absolute;left:960px;top:420px;width:2800px;height:2800px;margin:-1400px 0 0 -1400px;opacity:0;
+  background:repeating-conic-gradient(from 0deg,rgba(255,232,160,.3) 0deg 7deg,rgba(255,232,160,0) 7deg 18deg);
+  -webkit-mask:radial-gradient(closest-side,#000 8%,transparent 72%);mask:radial-gradient(closest-side,#000 8%,transparent 72%)}
+.scene.on .rays{animation:fadein 1s .8s forwards,spin 50s linear infinite}
+.flash{position:absolute;inset:0;background:#fff8e0;opacity:0;pointer-events:none}
+.scene.on .flash{animation:flash 1.1s .75s both}
+@keyframes flash{0%{opacity:0}25%{opacity:.85}100%{opacity:0}}
+.o1{top:170px;font-size:66px;opacity:0;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+.scene.on .o1{animation:o1 1.6s .1s both}
+@keyframes o1{0%{opacity:0;transform:translateY(20px)}20%,75%{opacity:1;transform:none}100%{opacity:0}}
+.o2{top:566px;font-size:150px;opacity:0}
+.scene.on .o2{animation:pop .8s 2.6s cubic-bezier(.3,1.4,.5,1) both}
+.o3{top:780px;font-size:56px;color:#fff6dc;opacity:0;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+.scene.on .o3{animation:rise .8s 3.4s both}
+
+/* ---------- 四把鑰匙對齊耶穌的出生 ---------- */
+.beams{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.beam{fill:none;stroke:#ffd86b;stroke-width:9;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;opacity:0;
+  filter:drop-shadow(0 0 10px rgba(255,214,110,.95));transition:stroke-dashoffset 1.1s ease .15s,opacity .3s}
+.beam.lit{stroke-dashoffset:0;opacity:1}
+.flow{fill:none;stroke:#fffbe6;stroke-width:5;stroke-linecap:round;stroke-dasharray:4 26;opacity:0;transition:opacity .4s 1s}
+.flow.lit{opacity:.95;animation:flow2 1s linear infinite}
+@keyframes flow2{to{stroke-dashoffset:-30}}
+.akey{position:absolute;width:260px;text-align:center;opacity:.25;filter:grayscale(.9);
+  transition:opacity .5s,filter .5s,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.akey svg{display:block;width:260px;height:104px}
+.akey.r svg{transform:scaleX(-1)}
+.akey p{margin:6px 0 0;font-size:32px;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.akey p span{display:block;font-size:22px;color:var(--gold-hi)}
+.akey.lit{opacity:1;filter:none}
+.akey.now{transform:scale(1.14);filter:drop-shadow(0 0 26px rgba(255,214,110,.95))}
+.pair{position:absolute;left:140px;right:140px;top:532px;padding:26px 44px 30px;border-radius:30px;color:var(--ink);
+  background:rgba(255,246,220,.96);box-shadow:0 0 0 5px rgba(181,118,26,.6),0 22px 60px rgba(0,0,0,.5)}
+.pair .head{margin:0;text-align:center;font-size:58px;line-height:1.3;font-weight:400;color:var(--ruby)}
+.pair .sub{margin:16px 0 0;text-align:center;font-size:38px;line-height:1.5;color:var(--ink-2)}
+.pair .verse{margin-top:16px;text-align:center;font-size:50px;line-height:1.45}
+.pair .verse cite{margin-top:4px;font-size:28px;color:var(--ink-2)}
+.pair .cols{display:grid;grid-template-columns:1fr 96px 1fr;align-items:start}
+.pair .tag{display:inline-block;font-size:26px;padding:4px 18px;border-radius:999px;background:var(--parch-2);color:var(--ink-2)}
+.pair .now .tag{background:var(--gold);color:var(--ink)}
+.pair .who{margin:10px 0 4px;font-size:30px;color:var(--ink-2)}
+.pair .col blockquote{font-size:37px;line-height:1.5}
+.pair .col cite{margin-top:4px;font-size:24px;color:var(--ink-2)}
+.pair .arr{align-self:center;width:96px;height:64px;color:var(--bronze)}
+.pair .concl{margin:18px 0 0;text-align:center;font-size:54px;line-height:1.3;font-weight:400;color:var(--ruby)}
+.pair .ani,.pair .hold{opacity:0}
+.pair.in .ani{animation:rise .7s both}
+.pair.in .ani.d1{animation-delay:.5s}
+.pair.in .ani.d2{animation-delay:1s}
+.pair.more .hold{animation:rise .7s both}
+.pair.more .hold.d1{animation-delay:.3s}
+.pair.more .hold.big{animation:pop .8s .9s cubic-bezier(.3,1.4,.5,1) both}
+
+/* ---------- 結尾 ---------- */
+.e0{top:210px;font-size:46px;opacity:0;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.e1{top:300px;font-size:122px;opacity:0}
+.e2{top:480px;font-size:176px;opacity:0}
+.ekeys{top:760px;display:flex;justify-content:center;gap:40px}
+.ekeys svg{width:220px;height:88px;filter:drop-shadow(0 0 16px rgba(255,214,110,.8));opacity:0}
+.scene.on .e0{animation:rise .7s .2s both}
+.scene.on .e1{animation:pop .8s .7s cubic-bezier(.3,1.4,.5,1) both}
+.scene.on .e2{animation:pop .9s 1.5s cubic-bezier(.3,1.4,.5,1) both}
+.scene.on .ekeys svg{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both}
+.scene.on .ekeys svg:nth-child(1){animation-delay:2.2s}
+.scene.on .ekeys svg:nth-child(2){animation-delay:2.4s}
+.scene.on .ekeys svg:nth-child(3){animation-delay:2.6s}
+.scene.on .ekeys svg:nth-child(4){animation-delay:2.8s}
+
+/* ---------- 手機直放時提醒轉橫 ---------- */
+.rotate{position:fixed;left:0;right:0;bottom:0;z-index:99;display:none;padding:10px 14px;font-size:14px;text-align:center;
+  background:#1d2356;color:var(--gold-hi)}
+@media (orientation:portrait) and (max-width:820px){.rotate{display:block}}
+
+@media (prefers-reduced-motion:reduce){
+  .bg img.kb,.storm .wave,.storm .ark,.rain i,.scene.on .bolt,.scene.on .rays,.sparks i,.field i,.flow.lit,.fx.glowing .glow,
+  [data-a="5"] .rflow,[data-scene="end"] .rflow{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="stage" data-scene="title" data-keys="0">
+
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe88f"/><stop offset=".5" stop-color="#f5c542"/><stop offset="1" stop-color="#c98a12"/></linearGradient>
+      <linearGradient id="ruby" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d23a52"/><stop offset="1" stop-color="#7a1427"/></linearGradient>
+      <radialGradient id="glowg"><stop offset="0" stop-color="#fff7d1"/><stop offset=".5" stop-color="#ffd86b" stop-opacity=".6"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient>
+
+      <!-- 四個記號 -->
+      <symbol id="i-rainbow" viewBox="0 0 100 100"><g fill="none" stroke-width="6.4">
+        <path d="M8 72a42 42 0 0 1 84 0" stroke="#e2483d"/><path d="M14.4 72a35.6 35.6 0 0 1 71.2 0" stroke="#f08a2c"/>
+        <path d="M20.8 72a29.2 29.2 0 0 1 58.4 0" stroke="#f2c230"/><path d="M27.2 72a22.8 22.8 0 0 1 45.6 0" stroke="#43a85a"/>
+        <path d="M33.6 72a16.4 16.4 0 0 1 32.8 0" stroke="#3b7fd0"/><path d="M40 72a10 10 0 0 1 20 0" stroke="#7c55b8"/></g></symbol>
+      <symbol id="i-star" viewBox="0 0 100 100"><path d="M50 10 60.6 37.4 89.9 39 67.1 57.6 74.7 86 50 70 25.3 86 32.9 57.6 10.1 39 39.4 37.4Z" fill="#f5c542" stroke="#a8700f" stroke-width="4" stroke-linejoin="round"/></symbol>
+      <symbol id="i-tablets" viewBox="0 0 100 100"><g stroke="#5e5547" stroke-width="3.5" stroke-linejoin="round" fill="#e4ddcf">
+        <path d="M12 86V42a17 17 0 0 1 34 0v44z"/><path d="M54 86V42a17 17 0 0 1 34 0v44z"/></g>
+        <path d="M20 50h18M20 60h18M20 70h18M62 50h18M62 60h18M62 70h18" stroke="#8a7f6c" stroke-width="3" stroke-linecap="round"/></symbol>
+      <symbol id="i-crown" viewBox="0 0 100 100"><path d="M14 74 10 36 30 52 50 24 70 52 90 36 86 74Z" fill="#f5c542" stroke="#a8700f" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="12" y="72" width="76" height="13" rx="4" fill="#c98a12" stroke="#7a4a0c" stroke-width="3.5"/>
+        <g fill="#f5c542" stroke="#a8700f" stroke-width="3"><circle cx="10" cy="34" r="6"/><circle cx="50" cy="22" r="6"/><circle cx="90" cy="34" r="6"/></g>
+        <circle cx="50" cy="56" r="6" fill="#d23a52"/></symbol>
+      <symbol id="i-bethlehem" viewBox="0 0 100 100"><path d="M50 4 57 43 96 50 57 57 50 96 43 57 4 50 43 43Z" fill="#fff3c4" stroke="#f5c542" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M50 24 54 46 76 50 54 54 50 76 46 54 24 50 46 46Z" fill="#fff"/></symbol>
+
+      <!-- 鑰匙外形（跟道具檔的紙鑰匙同一個樣子） -->
+      <symbol id="key-shape" viewBox="0 0 400 160">
+        <path d="M138 64H378a12 12 0 0 1 12 12v8a12 12 0 0 1-12 12H138z" fill="url(#gold)" stroke="#7a4a0c" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M300 92v42a6 6 0 0 0 6 6h12a6 6 0 0 0 6-6V92M340 92v28a6 6 0 0 0 6 6h12a6 6 0 0 0 6-6V92" fill="url(#gold)" stroke="#7a4a0c" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="80" cy="80" r="72" fill="url(#gold)" stroke="#7a4a0c" stroke-width="6"/>
+        <circle cx="80" cy="80" r="55" fill="#fff6dc" stroke="#7a4a0c" stroke-width="4"/>
+        <path d="M28 54a60 60 0 0 1 40-40" fill="none" stroke="#fff4c2" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+      </symbol>
+
+      <!-- 問答選項的小圖 -->
+      <symbol id="p-raincloud" viewBox="0 0 200 160">
+        <g fill="#8792a6"><circle cx="70" cy="66" r="30"/><circle cx="106" cy="52" r="38"/><circle cx="142" cy="70" r="26"/><rect x="46" y="66" width="120" height="30" rx="15"/></g>
+        <g fill="#4a90d9"><path d="M66 108l-7 14a8 8 0 1 0 14 0z"/><path d="M98 116l-7 14a8 8 0 1 0 14 0z"/><path d="M130 106l-7 14a8 8 0 1 0 14 0z"/><path d="M82 134l-6 12a7 7 0 1 0 12 0z"/><path d="M116 138l-6 12a7 7 0 1 0 12 0z"/></g></symbol>
+      <symbol id="p-land" viewBox="0 0 200 160">
+        <circle cx="150" cy="44" r="22" fill="#f5c542"/>
+        <path d="M150 16V8M150 72v8M122 44h-8M178 44h8M170 24l6-6M130 24l-6-6M170 64l6 6M130 64l-6 6" stroke="#f5c542" stroke-width="5" stroke-linecap="round"/>
+        <path d="M0 160V112q48-46 100-8t100-12v68z" fill="#6cbf6a"/><path d="M0 160v-26q60-30 120-4t80 0v30z" fill="#4fa456"/>
+        <circle cx="44" cy="132" r="6" fill="#f06a8a"/><circle cx="90" cy="142" r="6" fill="#ffd34d"/><circle cx="140" cy="134" r="6" fill="#f06a8a"/><circle cx="168" cy="148" r="6" fill="#fff"/></symbol>
+      <symbol id="p-boat" viewBox="0 0 200 160">
+        <path d="M0 128q25-12 50 0t50 0 50 0 50 0v32H0z" fill="#4a90d9"/>
+        <path d="M36 104h128l-20 28H56z" fill="#9a6232" stroke="#5c3514" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M100 104V22" stroke="#5c3514" stroke-width="6" stroke-linecap="round"/>
+        <path d="M104 28l46 66h-46z" fill="#fff" stroke="#c9c2b0" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M96 36 58 94h38z" fill="#e2483d" stroke="#a8322a" stroke-width="3" stroke-linejoin="round"/></symbol>
+      <symbol id="p-camel" viewBox="0 0 200 160">
+        <path d="M56 110v40M118 110v40" stroke="#b97d3c" stroke-width="10" stroke-linecap="round"/>
+        <path d="M70 112v38M132 112v38" stroke="#d9a05b" stroke-width="10" stroke-linecap="round"/>
+        <g fill="#d9a05b"><ellipse cx="96" cy="100" rx="54" ry="24"/><ellipse cx="86" cy="76" rx="26" ry="24"/><ellipse cx="164" cy="44" rx="20" ry="12"/></g>
+        <path d="M140 96 158 50" stroke="#d9a05b" stroke-width="20" stroke-linecap="round"/>
+        <path d="M44 96q-12 6-10 22M150 34l-4-10" fill="none" stroke="#b97d3c" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="168" cy="40" r="3.5" fill="#3b2810"/></symbol>
+      <symbol id="p-stars" viewBox="0 0 200 160">
+        <rect x="6" y="6" width="188" height="148" rx="22" fill="#1d2566"/>
+        <use href="#i-star" x="22" y="18" width="56" height="56"/><use href="#i-star" x="112" y="12" width="44" height="44"/>
+        <use href="#i-star" x="76" y="70" width="60" height="60"/><use href="#i-star" x="146" y="76" width="36" height="36"/>
+        <use href="#i-star" x="24" y="96" width="34" height="34"/>
+        <g fill="#fff"><circle cx="100" cy="30" r="3"/><circle cx="64" cy="70" r="2.5"/><circle cx="170" cy="50" r="2.5"/><circle cx="150" cy="134" r="3"/><circle cx="60" cy="140" r="2"/></g></symbol>
+      <symbol id="p-apple" viewBox="0 0 200 160">
+        <rect x="90" y="96" width="20" height="58" rx="6" fill="#8a5a26"/>
+        <g fill="#5fae5a"><circle cx="70" cy="70" r="36"/><circle cx="130" cy="70" r="36"/><circle cx="100" cy="44" r="38"/><circle cx="100" cy="88" r="30"/></g>
+        <g fill="#e2483d"><circle cx="66" cy="64" r="9"/><circle cx="104" cy="36" r="9"/><circle cx="138" cy="74" r="9"/><circle cx="96" cy="84" r="9"/><circle cx="124" cy="48" r="8"/><circle cx="78" cy="94" r="8"/></g></symbol>
+      <symbol id="p-sea" viewBox="0 0 200 160">
+        <rect width="200" height="160" rx="20" fill="#cfeaff"/>
+        <path d="M70 160 92 40h16l22 120z" fill="#f2d48a"/>
+        <path d="M0 30q12-12 24 0t24 0 24 0L92 40 70 160H0z" fill="#3b7fd0"/>
+        <path d="M200 30q-12-12-24 0t-24 0-24 0L108 40l22 120h70z" fill="#3b7fd0"/>
+        <path d="M0 30q12-12 24 0t24 0 24 0M200 30q-12-12-24 0t-24 0-24 0" fill="none" stroke="#eef8ff" stroke-width="6" stroke-linecap="round"/></symbol>
+      <symbol id="p-list" viewBox="0 0 200 160">
+        <rect x="50" y="14" width="100" height="136" rx="12" fill="#fff" stroke="#8a7f6c" stroke-width="5"/>
+        <rect x="78" y="6" width="44" height="18" rx="6" fill="#c98a12"/>
+        <path d="M64 52l8 8 14-16M64 88l8 8 14-16M64 124l8 8 14-16" fill="none" stroke="#3b7fd0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M96 54h40M96 90h40M96 126h40" stroke="#c9c2b0" stroke-width="6" stroke-linecap="round"/></symbol>
+
+      <!-- 對錯記號 -->
+      <symbol id="s-ok" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#2f9a55" stroke="#fff" stroke-width="6"/><path d="M34 62l18 18 36-40" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="s-no" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#d4433a" stroke="#fff" stroke-width="6"/><path d="M40 40l40 40M80 40 40 80" stroke="#fff" stroke-width="12" stroke-linecap="round"/></symbol>
+      <symbol id="s-o" viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="#2f9a55" stroke-width="14"/></symbol>
+      <symbol id="s-x" viewBox="0 0 100 100"><path d="M20 20l60 60M80 20 20 80" stroke="#d4433a" stroke-width="14" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="sky" id="sky"></div>
+  <div class="bg"><img alt=""><img alt=""></div>
+  <div class="fx" id="fx"><div class="glow"></div><div class="sparks" id="sparks"></div></div>
+
+  <!-- 0 開場 -->
+  <section class="scene" data-s="title">
+    <svg class="logo" viewBox="0 0 1500 240" role="img" aria-label="四把金鑰匙"><text x="750" y="190" text-anchor="middle">四把金鑰匙</text></svg>
+    <p class="c t-sub">闖關找鑰匙，打開應許寶盒！</p>
+    <p class="c t-go">按 → 出發</p>
+  </section>
+
+  <!-- 挪亞：洪水與方舟 -->
+  <section class="scene" data-s="flood">
+    <svg class="storm" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="stormsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151b2b"/><stop offset=".55" stop-color="#2b3650"/><stop offset="1" stop-color="#3a4864"/></linearGradient></defs>
+      <rect width="1920" height="1080" fill="url(#stormsky)"/>
+      <g class="cl" fill="#0f1422" opacity=".9"><ellipse cx="300" cy="110" rx="440" ry="120"/><ellipse cx="960" cy="70" rx="560" ry="130"/><ellipse cx="1640" cy="120" rx="500" ry="140"/></g>
+      <path class="wave w3" fill="#22436b"/>
+      <g class="ark">
+        <path d="M640 640H1280L1222 742Q960 772 698 742Z" fill="#7a4a22" stroke="#3d220c" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M664 676H1258M690 710H1234" stroke="#5c3514" stroke-width="6"/>
+        <rect x="770" y="562" width="380" height="80" rx="8" fill="#9a6232" stroke="#3d220c" stroke-width="7"/>
+        <path d="M748 568 960 500 1172 568Z" fill="#6b3d17" stroke="#3d220c" stroke-width="7" stroke-linejoin="round"/>
+        <g class="win" fill="#ffd36b"><rect x="806" y="586" width="46" height="34" rx="6"/><rect x="880" y="586" width="46" height="34" rx="6"/><rect x="994" y="586" width="46" height="34" rx="6"/><rect x="1068" y="586" width="46" height="34" rx="6"/></g>
+      </g>
+      <path class="wave w2" fill="#2c5888"/>
+      <path class="wave w1" fill="#3a6ea3"/>
+    </svg>
+    <div class="rain" id="rain"></div>
+    <div class="bolt"></div>
+    <div class="cap"></div>
+  </section>
+
+  <!-- 故事圖＋字卡 -->
+  <section class="scene" data-s="story"><div class="cap"></div></section>
+
+  <!-- 選擇題 -->
+  <section class="scene" data-s="quiz">
+    <div class="qhead"><span class="qtag"></span><h2 class="qtext"></h2></div>
+    <div class="opts"></div>
+    <p class="qmsg" aria-live="polite"></p>
+  </section>
+
+  <!-- 拿到鑰匙 -->
+  <section class="scene" data-s="key">
+    <div class="kcol">
+      <p class="kno"></p>
+      <div class="bigkey"></div>
+      <h2 class="ttl kname"></h2>
+      <p class="kread">全班一起唸：</p>
+      <blockquote class="kverse"></blockquote>
+    </div>
+    <p class="sealmsg"></p>
+  </section>
+
+  <!-- 數星星 -->
+  <section class="scene" data-s="count" data-state="ready">
+    <div class="field"></div>
+    <h2 class="c ttl ctitle">數數看，天上有幾顆星？</h2>
+    <div class="timer"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr-bg" cx="60" cy="60" r="52"/><circle class="tr" cx="60" cy="60" r="52"/></svg><b>10</b></div>
+    <p class="cnt">已經 <b>0</b> 顆</p>
+    <p class="c cready">全班一起數，10 秒！<span>老師按 → 開始</span></p>
+    <div class="c cask"><h2 class="ttl">數得完嗎？</h2></div>
+    <div class="c cdone"><h2 class="ttl">數不完！</h2><br><blockquote>「你向天觀看，數算眾星，能數得過來嗎？……你的後裔將要如此。」<cite>創世記 15:5</cite></blockquote></div>
+  </section>
+
+  <!-- 圈圈叉叉 -->
+  <section class="scene" data-s="ox">
+    <div class="qhead oxhead"><span class="qtag">第四關｜王冠　圈圈叉叉</span></div>
+    <div class="oxdots"><i></i><i></i><i></i></div>
+    <div class="oxcard"><p class="oxtext"></p><div class="oxstamp"></div></div>
+    <div class="oxbtns">
+      <button type="button" class="oxb o" aria-label="圈，對"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-o"/></svg></button>
+      <button type="button" class="oxb x" aria-label="叉，不對"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-x"/></svg></button>
+    </div>
+    <p class="qmsg oxmsg" aria-live="polite"></p>
+  </section>
+
+  <!-- 寶盒還打不開 -->
+  <section class="scene" data-s="locked">
+    <h2 class="c ttl l1">四把鑰匙都找到了！</h2>
+    <p class="c l2">可是……寶盒還是打不開！</p>
+    <p class="c l3">因為神應許的那一位，還沒有來。</p>
+  </section>
+
+  <!-- 四百年的安靜 -->
+  <section class="scene" data-s="wait" data-state="ready">
+    <div class="c w-ready">
+      <p>先知說完這些話以後，</p>
+      <p>整整<b>四百年</b>，沒有新的先知。</p>
+      <p class="w-hint">我們一起安靜 10 秒……</p>
+    </div>
+    <div class="c cd">10</div>
+    <div class="w-star"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-bethlehem"/></svg></div>
+    <blockquote class="c w-verse">「在黑暗中行走的百姓，看見了大光。」<cite>以賽亞書 9:2</cite></blockquote>
+  </section>
+
+  <!-- 開箱 -->
+  <section class="scene" data-s="open">
+    <div class="rays"></div>
+    <div class="flash"></div>
+    <p class="c o1">寶盒裡是……</p>
+    <h2 class="c ttl o2">耶穌！</h2>
+    <p class="c o3">神應許的那一位，出生了！</p>
+  </section>
+
+  <!-- 四把鑰匙對齊耶穌的出生 -->
+  <section class="scene" data-s="align">
+    <svg class="beams" viewBox="0 0 1920 1080" aria-hidden="true">
+      <path class="beam" d="M384 192C500 192 540 300 636 300"/>
+      <path class="beam" d="M1536 192C1420 192 1380 300 1284 300"/>
+      <path class="beam" d="M384 388C500 388 540 300 636 300"/>
+      <path class="beam" d="M1536 388C1420 388 1380 300 1284 300"/>
+      <path class="flow" d="M384 192C500 192 540 300 636 300"/>
+      <path class="flow" d="M1536 192C1420 192 1380 300 1284 300"/>
+      <path class="flow" d="M384 388C500 388 540 300 636 300"/>
+      <path class="flow" d="M1536 388C1420 388 1380 300 1284 300"/>
+    </svg>
+    <div class="akey" style="left:110px;top:140px" data-k="1"></div>
+    <div class="akey r" style="left:1550px;top:140px" data-k="2"></div>
+    <div class="akey" style="left:110px;top:336px" data-k="3"></div>
+    <div class="akey r" style="left:1550px;top:336px" data-k="4"></div>
+    <div class="pair"></div>
+  </section>
+
+  <!-- 一起喊 -->
+  <section class="scene" data-s="end">
+    <p class="c e0">全班一起大聲說：</p>
+    <h2 class="c ttl e1">天父的應許，永不落空！</h2>
+    <h2 class="c ttl e2">耶穌來了！</h2>
+    <div class="c ekeys"></div>
+  </section>
+
+  <!-- 應許寶盒 -->
+  <svg id="box" viewBox="0 0 400 360" aria-hidden="true">
+    <g class="shaker">
+      <ellipse cx="200" cy="336" rx="168" ry="16" fill="rgba(0,0,0,.35)"/>
+      <ellipse class="inner-glow" cx="200" cy="130" rx="200" ry="130" fill="url(#glowg)"/>
+      <g class="body">
+        <rect x="40" y="150" width="320" height="180" rx="16" fill="url(#ruby)" stroke="#5a0d1a" stroke-width="4"/>
+        <rect x="186" y="150" width="28" height="180" fill="url(#gold)"/>
+        <path d="M52 312h296" stroke="#e6b23a" stroke-width="4" opacity=".6"/>
+        <rect x="170" y="198" width="60" height="70" rx="12" fill="url(#gold)" stroke="#7a4a0c" stroke-width="3"/>
+        <circle cx="200" cy="222" r="9" fill="#4a0a15"/><path d="M194 228h12l4 22h-20z" fill="#4a0a15"/>
+      </g>
+      <g class="lid">
+        <rect x="26" y="102" width="348" height="60" rx="14" fill="url(#ruby)" stroke="#5a0d1a" stroke-width="4"/>
+        <rect x="186" y="102" width="28" height="60" fill="url(#gold)"/>
+        <path d="M200 102c-26-40-74-36-62-6 6 12 40 10 62 6zM200 102c26-40 74-36 62-6-6 12-40 10-62 6z" fill="url(#gold)" stroke="#7a4a0c" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="200" cy="100" r="11" fill="url(#gold)" stroke="#7a4a0c" stroke-width="3"/>
+      </g>
+      <g class="seals">
+        <g transform="translate(64 116)"><g class="seal"><rect width="46" height="100" rx="7" fill="#fff6dc" stroke="#b5761a" stroke-width="3"/><use href="#i-rainbow" x="5" y="20" width="36" height="36"/><path d="M10 72h26M10 82h26" stroke="#d9c79a" stroke-width="3"/></g></g>
+        <g transform="translate(120 116)"><g class="seal"><rect width="46" height="100" rx="7" fill="#fff6dc" stroke="#b5761a" stroke-width="3"/><use href="#i-star" x="5" y="20" width="36" height="36"/><path d="M10 72h26M10 82h26" stroke="#d9c79a" stroke-width="3"/></g></g>
+        <g transform="translate(234 116)"><g class="seal"><rect width="46" height="100" rx="7" fill="#fff6dc" stroke="#b5761a" stroke-width="3"/><use href="#i-tablets" x="5" y="20" width="36" height="36"/><path d="M10 72h26M10 82h26" stroke="#d9c79a" stroke-width="3"/></g></g>
+        <g transform="translate(290 116)"><g class="seal"><rect width="46" height="100" rx="7" fill="#fff6dc" stroke="#b5761a" stroke-width="3"/><use href="#i-crown" x="5" y="20" width="36" height="36"/><path d="M10 72h26M10 82h26" stroke="#d9c79a" stroke-width="3"/></g></g>
+      </g>
+    </g>
+  </svg>
+
+  <div id="nativity"><img src="../img/15.jpg" alt="伯利恆的馬槽裡，馬利亞和約瑟看著嬰孩耶穌，旁邊有驢和小羊，天上一顆亮星"></div>
+
+  <header class="hud">
+    <div class="brand"><svg viewBox="0 0 400 160" aria-hidden="true"><use href="#key-shape"/></svg>四把金鑰匙</div>
+    <div class="slots" id="slots" aria-label="已經找到的鑰匙"></div>
+  </header>
+
+  <nav class="road" id="road" aria-label="應許之路">
+    <svg class="rline" viewBox="0 0 1920 96" aria-hidden="true">
+      <path class="rbase" d="M110 48H1720"/><path class="rp" d="M110 48H1720"/><path class="rflow" d="M110 48H1720"/>
+      <circle class="rstart" cx="110" cy="48" r="11"/>
+    </svg>
+  </nav>
+
+  <div class="chrome" id="chrome">
+    <a href="../">回教案</a>
+    <button type="button" data-act="prev">上一步</button>
+    <span class="count" id="count"></span>
+    <button type="button" data-act="next">下一步</button>
+    <button type="button" data-act="notes" aria-pressed="false">台詞</button>
+    <button type="button" data-act="mute">聲音：開</button>
+    <button type="button" data-act="fs">全螢幕</button>
+  </div>
+  <div class="notes" id="notes" aria-live="polite"></div>
+  <div class="fxtop" id="fxtop"></div>
+</div>
+
+<p class="rotate">手機請轉成橫的看；投影時用電腦按 F 全螢幕。</p>
+<noscript><p style="position:fixed;inset:auto 0 0;padding:16px;background:#fff6dc;color:#3b2810;text-align:center;margin:0">這一頁要開啟 JavaScript 才能播放。</p></noscript>
+<script>
+(function(){
+'use strict';
+
+var W = 1920, H = 1080;
+var stage = document.getElementById('stage');
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+var RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ---------- 等比縮放到視窗 ---------- */
+var FIT = 1;
+function fit(){
+  var iw = window.innerWidth, ih = window.innerHeight;
+  FIT = Math.min(iw / W, ih / H);
+  stage.style.transform = 'translate(' + ((iw - W * FIT) / 2) + 'px,' + ((ih - H * FIT) / 2) + 'px) scale(' + FIT + ')';
+}
+window.addEventListener('resize', fit);
+fit();
+
+/* ---------- 內容 ---------- */
+var K = [null,
+  {no: '第一把金鑰匙', name: '彩虹', who: '挪亞', icon: 'rainbow', verse: '不再有洪水毀壞地了。', ref: '創世記 9:11', seal: '彩虹封條，撕掉了！'},
+  {no: '第二把金鑰匙', name: '星星', who: '亞伯拉罕', icon: 'star', verse: '數算眾星……你的後裔將要如此。', ref: '創世記 15:5', seal: '星星封條，撕掉了！'},
+  {no: '第三把金鑰匙', name: '石版', who: '摩西', icon: 'tablets', verse: '我是耶和華你的神，曾將你從埃及地為奴之家領出來。', ref: '出埃及記 20:2', seal: '石版封條，撕掉了！'},
+  {no: '第四把金鑰匙', name: '王冠', who: '大衛', icon: 'crown', verse: '你的國位也必堅定，直到永遠。', ref: '撒母耳記下 7:16', seal: '最後一條封條，撕掉了！'}
+];
+
+var ROAD = [
+  {x: 110},
+  {x: 400, name: '挪亞', era: '很久很久以前', icon: 'rainbow'},
+  {x: 730, name: '亞伯拉罕', era: '耶穌出生前約2000年', icon: 'star'},
+  {x: 1060, name: '摩西', era: '耶穌出生前約1400年', icon: 'tablets'},
+  {x: 1390, name: '大衛', era: '耶穌出生前約1000年', icon: 'crown'},
+  {x: 1720, name: '耶穌', era: '應許成就', icon: 'bethlehem'}
+];
+
+var STEPS = [
+  {scene: 'title', ch: 0, keys: 0,
+    say: '還記得應許寶盒嗎？它被四條封條封住，要四把金鑰匙才打得開。我們再闖一次關，把鑰匙一把一把找回來！'},
+
+  {scene: 'flood', ch: 1, keys: 0,
+    lines: ['挪亞照神的話，造了一艘好大的方舟。', '大雨下了四十天，方舟裡一家八口都平安！'],
+    say: '第一站是誰？（挪亞）雨下得好大，方舟裡的人平安嗎？'},
+  {scene: 'story', ch: 1, keys: 0, bg: '05', glow: [62, 24],
+    lines: ['雨停了，挪亞一家走出方舟。天上出現了……'], big: '彩虹！',
+    verse: '我把虹放在雲彩中，這就可作我與地立約的記號了。', ref: '創世記 9:13', later: true,
+    say: '先讓孩子喊出「彩虹」，再按 → 揭曉。'},
+  {scene: 'quiz', ch: 1, keys: 0,
+    q: {tag: '第一關｜彩虹', q: '神跟挪亞約定了什麼？',
+      opts: [['以後天天下大雨', 'raincloud'], ['不再用洪水毀滅大地', 'land', 1], ['每個人送一艘船', 'boat']],
+      why: '神說：以後不再有洪水毀壞地了。'},
+    say: '請孩子說答案，老師點孩子選的那一張；答錯可以再選。直接按 → 會公布答案。'},
+  {scene: 'key', ch: 1, keys: 0, k: 1,
+    say: '全班一起唸鑰匙上的字。按 → 鑰匙會飛到右上角。'},
+
+  {scene: 'story', ch: 2, keys: 1, bg: '06', spark: true,
+    lines: ['神帶亞伯蘭走到帳棚外面，說：'],
+    verse: '你向天觀看，數算眾星，能數得過來嗎？', ref: '創世記 15:5',
+    say: '神叫亞伯蘭看天上的什麼？我們也來數數看！'},
+  {scene: 'count', ch: 2, keys: 1,
+    say: '按 → 開始，全班 10 秒數星星。時間到先問「數得完嗎？」，再按 → 揭曉。'},
+  {scene: 'quiz', ch: 2, keys: 1,
+    q: {tag: '第二關｜星星', q: '神說亞伯拉罕的後代，會像什麼一樣多？',
+      opts: [['沙漠裡的駱駝', 'camel'], ['天上的星星', 'stars', 1], ['樹上的蘋果', 'apple']],
+      why: '多到數不完，像天上的星星！'},
+    say: '那時候亞伯蘭一個孩子都沒有，而且已經很老了，可是他相信神。'},
+  {scene: 'key', ch: 2, keys: 1, k: 2,
+    say: '全班一起唸。'},
+
+  {scene: 'story', ch: 3, keys: 2, bg: '08', glow: [52, 14],
+    lines: ['後來，以色列人在埃及當奴隸，好辛苦。', '神派摩西，帶他們走出埃及。'],
+    say: '神派誰去救以色列人？（摩西）'},
+  {scene: 'story', ch: 3, keys: 2, bg: '09', glow: [46, 46],
+    lines: ['在西奈山上，神把十條誡命寫在兩塊石版上。'],
+    say: '神把十誡寫在哪裡？（兩塊石版）'},
+  {scene: 'quiz', ch: 3, keys: 2,
+    q: {tag: '第三關｜石版', q: '神先做了什麼，才給他們十誡？',
+      opts: [['先把他們從埃及救出來', 'sea', 1], ['先叫他們把規矩守好', 'list']],
+      why: '神先救他們，再教他們怎樣生活。'},
+    say: '重點：不是「守規矩，神才愛你」，是「神愛你、先救你，再告訴你怎樣活最好」。'},
+  {scene: 'key', ch: 3, keys: 2, k: 3,
+    say: '全班一起唸。這是十誡的第一句話。'},
+
+  {scene: 'story', ch: 4, keys: 3, bg: '10', glow: [78, 20],
+    lines: ['大衛小時候是放羊的，後來神立他作王。', '有一天，大衛想為神做一件事……'],
+    say: '大衛想為神做什麼？我們用圈圈叉叉來玩！'},
+  {scene: 'ox', ch: 4, keys: 3,
+    items: [
+      {t: '大衛小時候，是放羊的小孩。', a: 'o', why: '神從羊圈中把他召來，立他作王。'},
+      {t: '大衛想蓋房子給神，神說：「好，快蓋吧！」', a: 'x', why: '神說：「我耶和華應許你，必為你建立家室。」'},
+      {t: '神應許大衛：你的家會出一位永遠的王。', a: 'o', why: '直到永遠的王是誰呢？最後揭曉！'}
+    ],
+    say: '孩子用雙手比圈或叉，老師點多數人的答案（鍵盤 O / X 也可以）。按 → 下一題。'},
+  {scene: 'key', ch: 4, keys: 3, k: 4,
+    say: '全班一起唸。直到永遠的王是誰？等一下就知道！'},
+
+  {scene: 'locked', ch: 5, keys: 4,
+    say: '四把都找到了，為什麼還打不開？因為神應許的那一位還沒有來。'},
+  {scene: 'wait', ch: 5, keys: 4,
+    say: '可以請助教關燈。按 → 開始安靜 10 秒，數完會出現一顆星。'},
+  {scene: 'open', ch: 5, keys: 4,
+    say: '寶盒打開了！裡面是誰？（耶穌！）'},
+  {scene: 'align', ch: 5, keys: 4, a: 0,
+    say: '耶穌出生的時候，天使來報好消息。我們一句一句聽，看看對上哪一把鑰匙。'},
+  {scene: 'align', ch: 5, keys: 4, a: 1,
+    say: '先唸左邊「從前」，再按 → 讓光連到耶穌。彩虹：神不放棄這個世界；耶穌出生那一夜，天使讚美神「在地上平安」。'},
+  {scene: 'align', ch: 5, keys: 4, a: 2,
+    say: '星星：萬國要因亞伯拉罕的後代得福；天使說這好消息「是關乎萬民的」，也包括我們！'},
+  {scene: 'align', ch: 5, keys: 4, a: 3,
+    say: '石版：神先救以色列人出埃及；「耶穌」這個名字的意思就是「神拯救」，祂來救我們離開罪。'},
+  {scene: 'align', ch: 5, keys: 4, a: 4,
+    say: '王冠：天使對馬利亞說，神要把大衛的位給耶穌，祂的國沒有窮盡。'},
+  {scene: 'align', ch: 5, keys: 4, a: 5,
+    say: '四把鑰匙都指向耶穌！新約第一句「亞伯拉罕的後裔，大衛的子孫，耶穌基督」，就寫著其中兩把。'},
+  {scene: 'end', ch: 5, keys: 4, bg: '15',
+    say: '全班一起大聲說，一次比一次大聲！'}
+];
+
+/* 四個約，各自對上耶穌出生時天使報的好消息 */
+var ALIGN = [
+  {head: '四把鑰匙，都對上耶穌的出生！', sub: '耶穌出生的時候，天使來報好消息。<br>一句一句聽，看看對上哪一把鑰匙！'},
+  {concl: '神不放棄這個世界，耶穌帶著平安來了！',
+    then: {who: '很久很久以前，神對挪亞說：', q: '不再有洪水毀壞地了。', ref: '創世記 9:11'},
+    now: {who: '耶穌出生那一夜，一大群天使讚美神：', q: '在地上平安歸與他所喜悅的人！', ref: '路加福音 2:14'}},
+  {concl: '亞伯拉罕的那一位後裔，就是耶穌！',
+    then: {who: '耶穌出生前約兩千年，神對亞伯拉罕說：', q: '地上萬國都必因你的後裔得福。', ref: '創世記 22:18'},
+    now: {who: '天使對牧羊人說：', q: '我報給你們大喜的信息，是關乎萬民的。', ref: '路加福音 2:10'}},
+  {concl: '神從前救他們出埃及，耶穌來救我們離開罪！',
+    then: {who: '耶穌出生前約一千四百年，神說：', q: '我是耶和華你的神，曾將你從埃及地為奴之家領出來。', ref: '出埃及記 20:2'},
+    now: {who: '天使在夢中對約瑟說：', q: '你要給他起名叫耶穌，因他要將自己的百姓從罪惡裡救出來。', ref: '馬太福音 1:21'}},
+  {concl: '直到永遠的王出生了，就是耶穌！',
+    then: {who: '耶穌出生前約一千年，神對大衛說：', q: '你的國位也必堅定，直到永遠。', ref: '撒母耳記下 7:16'},
+    now: {who: '天使對馬利亞說：', q: '主神要把他祖大衛的位給他……他的國也沒有窮盡。', ref: '路加福音 1:32-33'}},
+  {head: '四把鑰匙，都指向耶穌！', verse: '神的應許，不論有多少，在基督都是是的。', ref: '哥林多後書 1:20',
+    sub: '這條路走了兩千多年，神一次都沒有忘記。'}
+];
+
+function keySvg(k){
+  return '<svg viewBox="0 0 400 160" aria-hidden="true"><use href="#key-shape"/><use href="#i-' + K[k].icon + '" x="30" y="30" width="100" height="100"/></svg>';
+}
+
+/* ---------- 音效：用 Web Audio 現場合成，不用載檔案 ---------- */
+var AC = null, muted = false;
+try { muted = localStorage.getItem('four-keys-game-mute') === '1'; } catch (e) {}
+if (/[?&]mute\b/.test(location.search)) muted = true;
+function ac(){
+  if (muted) return null;
+  if (!AC) {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    try { AC = new C(); } catch (e) { return null; }
+  }
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function tone(f, t0, dur, o){
+  var a = ac(); if (!a) return;
+  o = o || {};
+  var t = a.currentTime + t0, osc = a.createOscillator(), g = a.createGain();
+  osc.type = o.type || 'sine';
+  osc.frequency.setValueAtTime(f, t);
+  if (o.f2) osc.frequency.exponentialRampToValueAtTime(o.f2, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(o.gain || 0.15, t + (o.attack || 0.01));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(g); g.connect(a.destination);
+  osc.start(t); osc.stop(t + dur + 0.05);
+}
+function noise(t0, dur, o){
+  var a = ac(); if (!a) return;
+  o = o || {};
+  var n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+  for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  var s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = b; f.type = 'bandpass'; f.frequency.value = o.freq || 1800; f.Q.value = o.q || 0.8; g.gain.value = o.gain || 0.12;
+  s.connect(f); f.connect(g); g.connect(a.destination);
+  s.start(a.currentTime + t0);
+}
+var C5 = 523.25, E5 = 659.25, G5 = 783.99, C6 = 1046.5, E6 = 1318.5, G6 = 1568;
+var SFX = {
+  ok: function(){ [C5, E5, G5, C6].forEach(function(f, i){ tone(f, i * 0.09, 0.4, {type: 'triangle', gain: 0.15}); }); },
+  no: function(){ tone(330, 0, 0.18, {type: 'square', gain: 0.045}); tone(262, 0.16, 0.3, {type: 'square', gain: 0.045}); },
+  tear: function(){ noise(0, 0.4, {gain: 0.2, freq: 2600, q: 0.6}); },
+  key: function(){ tone(G6, 0, 0.5, {gain: 0.08}); tone(C6 * 2, 0.06, 0.6, {gain: 0.07}); tone(E6 * 2, 0.12, 0.7, {gain: 0.05}); },
+  pop: function(){ tone(1200 + Math.random() * 1400, 0, 0.08, {gain: 0.03}); },
+  thud: function(){ tone(130, 0, 0.35, {gain: 0.25, f2: 60}); noise(0, 0.15, {gain: 0.08, freq: 400}); },
+  shimmer: function(){ for (var i = 0; i < 8; i++) tone(1400 + i * 180, i * 0.05, 0.5, {gain: 0.03}); },
+  swell: function(){ tone(220, 0, 1.6, {gain: 0.1, f2: 880, attack: 0.6}); [C5, E5, G5, C6, E6].forEach(function(f, i){ tone(f, 1.1 + i * 0.12, 1.8, {gain: 0.07}); }); },
+  bell: function(){ [784, 988, 1175, 1568].forEach(function(f, i){ tone(f, i * 0.05, 2.2, {gain: 0.06}); }); },
+  fanfare: function(){ [C5, E5, G5].forEach(function(f, i){ tone(f, i * 0.12, 0.3, {type: 'triangle', gain: 0.13}); }); [C6, E6, G6].forEach(function(f){ tone(f, 0.4, 1.5, {type: 'triangle', gain: 0.08}); }); }
+};
+
+/* ---------- 一次性建立：鑰匙欄、應許之路、星空、雨、浪 ---------- */
+$('#slots').innerHTML = [1, 2, 3, 4].map(function(k){
+  return '<div class="slot" title="' + K[k].name + '"><span class="k-off">' + keySvg(k) + '</span><span class="k-on">' + keySvg(k) + '</span></div>';
+}).join('');
+
+var roadEl = $('#road');
+ROAD.forEach(function(r, ch){
+  if (!ch) return;
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'stop'; b.dataset.ch = ch; b.style.left = r.x + 'px';
+  b.innerHTML = '<span class="dot"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-' + r.icon + '"/></svg></span><span class="lb"><b>' + r.name + '</b><small>' + r.era + '</small></span>';
+  b.setAttribute('aria-label', '跳到：' + r.name);
+  roadEl.appendChild(b);
+});
+
+(function(){
+  var h = '', i, s;
+  for (i = 0; i < 150; i++) {
+    s = (Math.random() * 2.6 + 1).toFixed(1);
+    h += '<i style="left:' + (Math.random() * W | 0) + 'px;top:' + (Math.random() * 900 | 0) + 'px;width:' + s + 'px;height:' + s +
+      'px;animation-delay:-' + (Math.random() * 3.2).toFixed(2) + 's;animation-duration:' + (2.4 + Math.random() * 2.4).toFixed(2) + 's"></i>';
+  }
+  $('#sky').innerHTML = h;
+  h = '';
+  for (i = 0; i < 28; i++) {
+    s = (14 + Math.random() * 26) | 0;
+    h += '<i style="left:' + (Math.random() * W | 0) + 'px;top:' + (40 + Math.random() * 540 | 0) + 'px;width:' + s + 'px;height:' + s +
+      'px;animation-delay:-' + (Math.random() * 2.6).toFixed(2) + 's"></i>';
+  }
+  $('#sparks').innerHTML = h;
+  h = '';
+  for (i = 0; i < 130; i++) {
+    h += '<i style="left:' + (Math.random() * 2300 | 0) + 'px;animation-delay:-' + (Math.random() * 0.8).toFixed(2) +
+      's;animation-duration:' + (0.55 + Math.random() * 0.4).toFixed(2) + 's;opacity:' + (0.4 + Math.random() * 0.6).toFixed(2) + '"></i>';
+  }
+  $('#rain').innerHTML = h;
+  function wave(y, amp){
+    var d = 'M0 ' + y;
+    for (var x = 0; x < 2520; x += 240) d += 'q60 ' + (-amp) + ' 120 0t120 0';
+    return d + 'V1080H0Z';
+  }
+  $('.storm .w3').setAttribute('d', wave(700, 26));
+  $('.storm .w2').setAttribute('d', wave(752, 30));
+  $('.storm .w1').setAttribute('d', wave(830, 34));
+  $$('.akey').forEach(function(el){
+    var k = +el.dataset.k;
+    el.innerHTML = keySvg(k) + '<p><b>' + K[k].name + '</b><span>' + K[k].who + '</span></p>';
+  });
+  $('.ekeys').innerHTML = keySvg(1) + keySvg(2) + keySvg(3) + keySvg(4);
+})();
+['05', '06', '08', '09', '10', '15'].forEach(function(id){ var im = new Image(); im.src = '../img/' + id + '.jpg'; });
+
+/* ---------- 換場引擎 ---------- */
+var SC = {};
+$$('.scene').forEach(function(el){ SC[el.dataset.s] = el; });
+var slotEls = $$('.slot'), sealEls = $$('#box .seal'), stopEls = $$('.stop');
+var fxEl = $('#fx'), glowEl = $('#fx .glow'), rpEl = $('.rp'), fxtop = $('#fxtop');
+var cur = -1, hook = null, timers = [], loops = [], gestured = false;
+
+function later(fn, ms){ var id = setTimeout(fn, ms); timers.push(id); return id; }
+function stopTimers(){ timers.forEach(clearTimeout); timers = []; }
+function stopAll(){ stopTimers(); loops.forEach(function(f){ f(); }); loops = []; }
+function restart(el, cls){ cls = cls || 'in'; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+function unlock(){ gestured = true; ac(); }
+var acRaw = ac;
+ac = function(){ return gestured ? acRaw() : null; };
+
+var FIRST = {};
+STEPS.forEach(function(s, i){ if (!(s.ch in FIRST)) FIRST[s.ch] = i; });
+
+function go(i, fwd){
+  i = Math.max(0, Math.min(STEPS.length - 1, i));
+  var prev = STEPS[cur];
+  if (fwd && prev && prev.scene === 'key') flyKey(prev.k);
+  stopAll();
+  cur = i;
+  render();
+}
+function next(){
+  if (hook && hook.next && hook.next()) return;
+  if (cur < STEPS.length - 1) go(cur + 1, true);
+}
+function back(){ if (cur > 0) go(cur - 1, false); }
+
+function render(){
+  var s = STEPS[cur];
+  stage.dataset.scene = s.scene;
+  stage.dataset.a = s.a == null ? '' : s.a;
+  Object.keys(SC).forEach(function(k){ SC[k].classList.toggle('on', k === s.scene); });
+  setKeys(s.keys);
+  setBg(s.bg || null);
+  setFx(s);
+  setRoad(s.ch);
+  hook = null;
+  if (R[s.scene]) R[s.scene](s, SC[s.scene]);
+  $('#notes').textContent = s.say || '';
+  $('#count').textContent = (cur + 1) + ' / ' + STEPS.length;
+  try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {}
+}
+
+function setKeys(n){
+  stage.dataset.keys = n;
+  slotEls.forEach(function(el, i){ el.classList.toggle('got', i < n); });
+  sealEls.forEach(function(el, i){ el.classList.toggle('gone', i < n); el.classList.remove('tear'); });
+}
+var bgImgs = $$('.bg img'), bgCur = null, bgFront = 0;
+function setBg(id){
+  if (id === bgCur) return;
+  bgCur = id;
+  if (!id) { bgImgs.forEach(function(im){ im.classList.remove('on'); }); return; }
+  bgFront ^= 1;
+  var im = bgImgs[bgFront], other = bgImgs[bgFront ^ 1];
+  im.classList.remove('on', 'kb');
+  im.src = '../img/' + id + '.jpg';
+  void im.offsetWidth;
+  im.classList.add('on', 'kb');
+  other.classList.remove('on');
+}
+function setFx(s){
+  fxEl.classList.toggle('glowing', !!s.glow);
+  if (s.glow) { glowEl.style.left = s.glow[0] + '%'; glowEl.style.top = s.glow[1] + '%'; }
+  fxEl.classList.toggle('sparkling', !!s.spark);
+}
+function setRoad(ch){
+  stopEls.forEach(function(el){
+    var c = +el.dataset.ch;
+    el.classList.toggle('done', c < ch);
+    el.classList.toggle('now', c === ch);
+  });
+  rpEl.style.strokeDashoffset = 1610 - (ROAD[ch].x - 110);
+}
+
+/* ---------- 位置換算、飛鑰匙、彩帶 ---------- */
+function rectIn(el){
+  var r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+  return {x: (r.left - s.left) / FIT, y: (r.top - s.top) / FIT, w: r.width / FIT, h: r.height / FIT};
+}
+function flyKey(k){
+  var src = $('.bigkey', SC.key), slot = slotEls[k - 1];
+  if (!src || !slot) return;
+  slot.classList.add('wait');
+  var a = rectIn(src), b = rectIn(slot);
+  var f = document.createElement('div');
+  f.className = 'flyer';
+  f.innerHTML = keySvg(k);
+  f.style.left = a.x + 'px'; f.style.top = a.y + 'px'; f.style.width = a.w + 'px'; f.style.height = a.h + 'px';
+  stage.appendChild(f);
+  function landed(){ if (f.parentNode) f.parentNode.removeChild(f); slot.classList.remove('wait'); restart(slot, 'pop'); SFX.key(); }
+  if (RM || !f.animate || !a.w) { landed(); return; }
+  var dx = b.x - a.x, dy = b.y - a.y, sc = b.w / a.w;
+  f.animate([
+    {transform: 'translate(0px,0px) scale(1)'},
+    {transform: 'translate(' + dx * 0.45 + 'px,' + (dy * 0.45 - 170) + 'px) scale(' + (1 + sc) / 2 + ') rotate(-14deg)', offset: 0.5},
+    {transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')'}
+  ], {duration: 900, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards'}).onfinish = landed;
+}
+var COLORS = ['#e2483d', '#f08a2c', '#f2c230', '#43a85a', '#3b7fd0', '#7c55b8', '#ffe48a'];
+function piece(x, y){
+  var p = document.createElement('i');
+  p.style.left = x + 'px'; p.style.top = y + 'px';
+  p.style.background = COLORS[(Math.random() * COLORS.length) | 0];
+  fxtop.appendChild(p);
+  return p;
+}
+function gone(el){ return function(){ if (el.parentNode) el.parentNode.removeChild(el); }; }
+function confetti(x, y, n){
+  if (!fxtop.animate) return;
+  if (RM) n = Math.min(n, 10);
+  for (var i = 0; i < n; i++) {
+    var p = piece(x, y);
+    var ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.5, v = 240 + Math.random() * 440;
+    var dx = Math.cos(ang) * v, dy = Math.sin(ang) * v;
+    p.animate([
+      {transform: 'translate(0px,0px) rotate(0deg)', opacity: 1},
+      {transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(' + (Math.random() * 540 - 270) + 'deg)', opacity: 1, offset: 0.4},
+      {transform: 'translate(' + dx * 1.3 + 'px,' + (dy + 650) + 'px) rotate(' + (Math.random() * 900 - 450) + 'deg)', opacity: 0}
+    ], {duration: 1500 + Math.random() * 900, easing: 'cubic-bezier(.15,.7,.4,1)', fill: 'forwards'}).onfinish = gone(p);
+  }
+}
+function shower(ms){
+  if (!fxtop.animate) return;
+  var t0 = Date.now();
+  (function tick(){
+    if (Date.now() - t0 > ms) return;
+    for (var i = 0; i < (RM ? 1 : 5); i++) {
+      var p = piece(Math.random() * W, -30);
+      p.animate([
+        {transform: 'translate(0px,0px) rotate(0deg)'},
+        {transform: 'translate(' + (Math.random() * 300 - 150) + 'px,' + (H + 80) + 'px) rotate(' + (Math.random() * 1080 - 540) + 'deg)'}
+      ], {duration: 2600 + Math.random() * 1800, easing: 'linear', fill: 'forwards'}).onfinish = gone(p);
+    }
+    later(tick, 90);
+  })();
+}
+
+/* ---------- 各場景 ---------- */
+var R = {}, ABC = 'ABC';
+
+R.title = function(){ later(SFX.thud, 1450); };
+
+function caption(el, s){
+  var lt = s.later ? 'later' : '';
+  var h = (s.lines || []).map(function(t){ return '<p>' + t + '</p>'; }).join('');
+  if (s.big) h += '<h2 class="ttl big ' + lt + '">' + s.big + '</h2>';
+  if (s.verse) h += '<blockquote class="' + lt + '">「' + s.verse + '」<cite>' + s.ref + '</cite></blockquote>';
+  el.innerHTML = h;
+  el.classList.remove('more');
+  restart(el);
+  if (s.later) {
+    hook = {next: function(){
+      if (el.classList.contains('more')) return false;
+      el.classList.add('more');
+      fxEl.classList.add('sparkling');
+      SFX.shimmer();
+      return true;
+    }};
+  }
+}
+R.flood = function(s, sec){ caption($('.cap', sec), s); };
+R.story = function(s, sec){ caption($('.cap', sec), s); };
+
+R.quiz = function(s, sec){
+  var q = s.q, okI = -1, done = false;
+  $('.qtag', sec).textContent = q.tag;
+  $('.qtext', sec).textContent = q.q;
+  var box = $('.opts', sec);
+  box.className = 'opts n' + q.opts.length;
+  box.innerHTML = q.opts.map(function(o, i){
+    if (o[2]) okI = i;
+    var st = o[2] ? 'ok' : 'no';
+    return '<button type="button" class="opt" aria-label="' + ABC[i] + '：' + o[0] + '"><span class="abc">' + ABC[i] + '</span>' +
+      '<svg class="pic" viewBox="0 0 200 160" aria-hidden="true"><use href="#p-' + o[1] + '"/></svg>' +
+      '<span class="t">' + o[0] + '</span>' +
+      '<svg class="stamp ' + st + '" viewBox="0 0 120 120" aria-hidden="true"><use href="#s-' + st + '"/></svg></button>';
+  }).join('');
+  var msg = $('.qmsg', sec);
+  msg.textContent = ''; msg.classList.remove('show');
+  var btns = $$('.opt', box);
+  btns.forEach(function(b, i){ b.style.animation = 'rise .6s ' + (0.15 + i * 0.12) + 's both'; });
+  function pick(i, reveal){
+    if (done || i < 0 || i >= btns.length) return;
+    var b = btns[i];
+    b.style.animation = '';
+    if (i === okI) {
+      done = true;
+      b.classList.add('right');
+      btns.forEach(function(x, j){ if (j !== i) { x.style.animation = ''; x.classList.add('out'); } });
+      msg.textContent = (reveal ? '答案是 ' + ABC[i] + '！' : '答對了！') + q.why;
+      restart(msg, 'show');
+      SFX.ok();
+      var r = rectIn(b);
+      confetti(r.x + r.w / 2, r.y + r.h / 3, reveal ? 16 : 40);
+    } else {
+      if (b.classList.contains('out')) return;
+      b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong', 'out');
+      msg.textContent = '再想想看！';
+      restart(msg, 'show');
+      SFX.no();
+    }
+  }
+  btns.forEach(function(b, i){
+    b.addEventListener('click', function(e){ e.stopPropagation(); unlock(); pick(i); b.blur(); });
+  });
+  hook = {next: function(){ if (done) return false; pick(okI, true); return true; }, pick: function(i){ pick(i); }};
+};
+
+R.key = function(s, sec){
+  var k = K[s.k];
+  $('.kno', sec).textContent = k.no;
+  $('.bigkey', sec).innerHTML = keySvg(s.k);
+  $('.kname', sec).textContent = k.name;
+  $('.kverse', sec).innerHTML = '「' + k.verse + '」<cite>' + k.ref + '</cite>';
+  var sm = $('.sealmsg', sec);
+  sm.textContent = k.seal; sm.classList.remove('show');
+  restart($('.kcol', sec));
+  later(SFX.key, 300);
+  later(function(){
+    var seal = sealEls[s.k - 1];
+    if (seal) seal.classList.add('tear');
+    SFX.tear();
+    sm.classList.add('show');
+  }, 1700);
+};
+
+R.count = function(s, sec){
+  var field = $('.field', sec), tnum = $('.timer b', sec), cnum = $('.cnt b', sec);
+  field.innerHTML = ''; tnum.textContent = '10'; cnum.textContent = '0';
+  sec.dataset.state = 'ready';
+  var raf = 0, t0 = 0, last = 0, acc = 0, made = 0;
+  function spawn(){
+    made++;
+    var d = document.createElement('i'), sz = 10 + Math.random() * 30;
+    d.style.left = (30 + Math.random() * 1840) + 'px';
+    d.style.top = (110 + Math.random() * 820) + 'px';
+    d.style.width = d.style.height = sz + 'px';
+    d.style.animationDelay = '0s,' + (0.5 + Math.random() * 2).toFixed(2) + 's';
+    if (Math.random() < 0.3) d.className = 'g';
+    field.appendChild(d);
+    if (made % 6 === 1) SFX.pop();
+  }
+  function loop(ts){
+    if (!t0) { t0 = ts; last = ts; }
+    var el = (ts - t0) / 1000;
+    acc += (5 + 85 * Math.pow(Math.min(el, 10) / 10, 2)) * ((ts - last) / 1000);
+    last = ts;
+    while (acc >= 1) { acc -= 1; spawn(); }
+    tnum.textContent = Math.max(0, Math.ceil(10 - el));
+    cnum.textContent = made;
+    if (el >= 10) { raf = 0; sec.dataset.state = 'ask'; SFX.shimmer(); return; }
+    raf = requestAnimationFrame(loop);
+  }
+  loops.push(function(){ if (raf) cancelAnimationFrame(raf); raf = 0; });
+  hook = {next: function(){
+    var st = sec.dataset.state;
+    if (st === 'ready') { sec.dataset.state = 'run'; raf = requestAnimationFrame(loop); return true; }
+    if (st === 'run') return true;
+    if (st === 'ask') { sec.dataset.state = 'done'; SFX.ok(); return true; }
+    return false;
+  }};
+};
+
+R.ox = function(s, sec){
+  var card = $('.oxcard', sec), text = $('.oxtext', sec), stampEl = $('.oxstamp', sec), msg = $('.oxmsg', sec);
+  var dots = $$('.oxdots i', sec), btns = {o: $('.oxb.o', sec), x: $('.oxb.x', sec)};
+  var i = 0, done = false;
+  function show(){
+    done = false;
+    text.textContent = s.items[i].t;
+    dots.forEach(function(d, j){ d.classList.toggle('on', j <= i); });
+    ['o', 'x'].forEach(function(v){ btns[v].classList.remove('right', 'wrong', 'out'); });
+    stampEl.innerHTML = '';
+    card.classList.remove('show');
+    msg.textContent = ''; msg.classList.remove('show');
+    restart(card, 'in');
+  }
+  function choose(v, reveal){
+    if (done) return;
+    var it = s.items[i], b = btns[v];
+    if (v === it.a) {
+      done = true;
+      b.classList.add('right');
+      btns[v === 'o' ? 'x' : 'o'].classList.add('out');
+      stampEl.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-' + it.a + '"/></svg>';
+      restart(card, 'show');
+      msg.textContent = (reveal ? '' : '答對了！') + it.why;
+      restart(msg, 'show');
+      SFX.ok();
+      if (!reveal) { var r = rectIn(b); confetti(r.x + r.w / 2, r.y + r.h / 2, 30); }
+    } else {
+      if (b.classList.contains('out')) return;
+      b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong', 'out');
+      msg.textContent = '再想想看！';
+      restart(msg, 'show');
+      SFX.no();
+    }
+  }
+  btns.o.onclick = function(e){ e.stopPropagation(); unlock(); choose('o'); btns.o.blur(); };
+  btns.x.onclick = function(e){ e.stopPropagation(); unlock(); choose('x'); btns.x.blur(); };
+  hook = {
+    next: function(){
+      if (!done) { choose(s.items[i].a, true); return true; }
+      if (i < s.items.length - 1) { i++; show(); return true; }
+      return false;
+    },
+    ox: function(v){ choose(v); }
+  };
+  show();
+};
+
+R.locked = function(){ later(SFX.thud, 1650); later(SFX.thud, 1950); };
+
+R.wait = function(s, sec){
+  var cd = $('.cd', sec), n = 10;
+  sec.dataset.state = 'ready';
+  cd.textContent = '10';
+  function finish(){ stopTimers(); sec.dataset.state = 'done'; SFX.shimmer(); later(SFX.bell, 1300); }
+  function tick(){ n--; if (n <= 0) { finish(); return; } cd.textContent = n; restart(cd, 'tick'); later(tick, 1000); }
+  hook = {next: function(){
+    var st = sec.dataset.state;
+    if (st === 'ready') { sec.dataset.state = 'run'; restart(cd, 'tick'); later(tick, 1000); return true; }
+    if (st === 'run') { finish(); return true; }
+    return false;
+  }};
+};
+
+R.open = function(){
+  later(SFX.swell, 650);
+  later(SFX.bell, 2600);
+  later(function(){ confetti(960, 640, 60); }, 2650);
+};
+
+R.align = function(s, sec){
+  var a = s.a, d = ALIGN[a], card = $('.pair', sec);
+  var keys = $$('.akey', sec), beams = $$('.beam', sec), flows = $$('.flow', sec);
+  var litTo = a === 5 ? 4 : a, beamTo = a === 5 ? 4 : a - 1;
+  keys.forEach(function(el, i){
+    el.classList.toggle('lit', i < litTo);
+    el.classList.toggle('now', a >= 1 && a <= 4 && i === a - 1);
+  });
+  beams.forEach(function(el, i){ el.classList.toggle('lit', i < beamTo); });
+  flows.forEach(function(el, i){ el.classList.toggle('lit', i < beamTo); });
+  card.classList.remove('more');
+  if (a === 0) {
+    card.innerHTML = '<h2 class="head ani">' + d.head + '</h2><p class="sub ani d1">' + d.sub + '</p>';
+  } else if (a === 5) {
+    card.innerHTML = '<h2 class="head ani">' + d.head + '</h2>' +
+      '<blockquote class="verse ani d1">「' + d.verse + '」<cite>' + d.ref + '</cite></blockquote>' +
+      '<p class="sub ani d2">' + d.sub + '</p>';
+    later(SFX.bell, 300);
+  } else {
+    card.innerHTML = '<div class="cols">' +
+      '<div class="col then ani"><span class="tag">從前，神應許</span><p class="who">' + d.then.who + '</p>' +
+        '<blockquote>「' + d.then.q + '」<cite>' + d.then.ref + '</cite></blockquote></div>' +
+      '<svg class="arr hold" viewBox="0 0 96 64" aria-hidden="true"><path d="M8 32h74M62 12l20 20-20 20" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<div class="col now hold d1"><span class="tag">耶穌出生的好消息</span><p class="who">' + d.now.who + '</p>' +
+        '<blockquote>「' + d.now.q + '」<cite>' + d.now.ref + '</cite></blockquote></div>' +
+      '</div><h2 class="concl hold big">' + d.concl + '</h2>';
+    later(SFX.key, 200);
+    hook = {next: function(){
+      if (card.classList.contains('more')) return false;
+      card.classList.add('more');
+      beams[a - 1].classList.add('lit');
+      flows[a - 1].classList.add('lit');
+      SFX.shimmer();
+      later(SFX.ok, 1000);
+      return true;
+    }};
+  }
+  restart(card);
+};
+
+R.end = function(){ later(SFX.fanfare, 700); later(function(){ shower(3800); }, 1500); };
+
+/* ---------- 操作：鍵盤、簡報遙控器、滑鼠、觸控 ---------- */
+document.addEventListener('keydown', function(e){
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  var k = e.key, onBtn = e.target && e.target.closest && e.target.closest('button,a');
+  unlock();
+  if (k === 'ArrowRight' || k === 'PageDown' || k === 'ArrowDown' || ((k === ' ' || k === 'Enter') && !onBtn)) {
+    e.preventDefault(); if (!e.repeat) next();
+  } else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp' || k === 'Backspace') {
+    e.preventDefault(); if (!e.repeat) back();
+  } else if (k === 'Home') { e.preventDefault(); go(0); }
+  else if (k === 'End') { e.preventDefault(); go(STEPS.length - 1); }
+  else if (/^[1-3]$/.test(k)) { if (hook && hook.pick) hook.pick(+k - 1); }
+  else if (/^[abc]$/i.test(k)) { if (hook && hook.pick) hook.pick('abc'.indexOf(k.toLowerCase())); }
+  else if (/^o$/i.test(k)) { if (hook && hook.ox) hook.ox('o'); }
+  else if (/^x$/i.test(k)) { if (hook && hook.ox) hook.ox('x'); }
+  else if (/^f$/i.test(k)) toggleFs();
+  else if (/^m$/i.test(k)) toggleMute();
+  else if (/^n$/i.test(k)) toggleNotes();
+});
+stage.addEventListener('click', function(e){
+  if (e.target.closest('button,a,.chrome,.notes')) return;
+  unlock(); next();
+});
+stopEls.forEach(function(el){
+  el.addEventListener('click', function(e){ e.stopPropagation(); unlock(); go(FIRST[+el.dataset.ch]); el.blur(); });
+});
+
+var muteBtn = $('[data-act="mute"]'), notesBtn = $('[data-act="notes"]'), fsBtn = $('[data-act="fs"]');
+function isFs(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+function syncChrome(){
+  muteBtn.textContent = muted ? '聲音：關' : '聲音：開';
+  notesBtn.setAttribute('aria-pressed', stage.classList.contains('show-notes') ? 'true' : 'false');
+  fsBtn.textContent = isFs() ? '離開全螢幕' : '全螢幕';
+}
+function toggleMute(){
+  muted = !muted;
+  try { localStorage.setItem('four-keys-game-mute', muted ? '1' : '0'); } catch (e) {}
+  syncChrome();
+}
+function toggleNotes(){ stage.classList.toggle('show-notes'); syncChrome(); }
+function toggleFs(){
+  if (isFs()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+  var el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (req) { var p = req.call(el); if (p && p.catch) p.catch(function(){}); }
+}
+if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) fsBtn.hidden = true;
+document.addEventListener('fullscreenchange', function(){ fit(); syncChrome(); });
+document.addEventListener('webkitfullscreenchange', function(){ fit(); syncChrome(); });
+$('#chrome').addEventListener('click', function(e){
+  var b = e.target.closest('[data-act]');
+  if (!b) return;
+  e.stopPropagation(); unlock();
+  var act = b.dataset.act;
+  if (act === 'prev') back();
+  else if (act === 'next') next();
+  else if (act === 'notes') toggleNotes();
+  else if (act === 'mute') toggleMute();
+  else if (act === 'fs') toggleFs();
+  b.blur();
+});
+
+/* 滑鼠一動才顯示操作列，停 2.6 秒就連游標一起藏起來 */
+var idleT = 0;
+document.addEventListener('mousemove', function(){
+  stage.classList.add('show-chrome'); stage.classList.remove('idle');
+  clearTimeout(idleT);
+  idleT = setTimeout(function(){ stage.classList.remove('show-chrome'); stage.classList.add('idle'); }, 2600);
+});
+
+/* ---------- 開始 ---------- */
+if (/[?&]notes\b/.test(location.search)) stage.classList.add('show-notes');
+syncChrome();
+var m = (location.search + location.hash).match(/(?:[?&]step=|#)(\d+)/);
+go(m ? Math.max(1, Math.min(STEPS.length, +m[1])) - 1 : 0);
+})();
+</script>
+</body>
+</html>
