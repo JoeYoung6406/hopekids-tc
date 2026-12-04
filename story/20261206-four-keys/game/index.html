@@ -225,6 +225,8 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
 .sealmsg{position:absolute;left:1170px;width:600px;top:760px;margin:0;text-align:center;font-size:44px;color:var(--gold-hi);
   text-shadow:0 3px 12px rgba(0,0,0,.7);opacity:0}
 .sealmsg.show{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both}
+.sealmsg.ask{animation:fadein .5s 1.4s both,askp 1.6s ease-in-out 1.9s infinite}
+@keyframes askp{0%,100%{opacity:1}50%{opacity:.5}}
 
 /* ---------- 應許寶盒（各場景共用同一個） ---------- */
 #box{position:absolute;left:0;top:0;width:400px;height:360px;z-index:12;overflow:visible;pointer-events:none;
@@ -238,7 +240,7 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
 @keyframes boxsink{to{transform:translate(760px,600px) scale(.8);opacity:0}}
 #box .shaker{transform-box:fill-box;transform-origin:50% 100%}
 [data-scene="title"] #box .shaker{animation:jiggle .9s 1.4s}
-[data-scene="locked"] #box .shaker{animation:jiggle .9s 1.6s}
+[data-scene="locked"] #box .shaker.jig{animation:jiggle .9s}
 [data-scene="open"] #box .shaker{animation:jiggle .6s .1s}
 @keyframes jiggle{0%,100%{transform:none}15%{transform:rotate(-4deg)}30%{transform:rotate(4deg)}45%{transform:rotate(-3deg)}60%{transform:rotate(3deg)}75%{transform:rotate(-1.5deg)}}
 #box .seal{transform-box:fill-box;transform-origin:50% 0;transition:opacity .3s}
@@ -319,8 +321,11 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
 .l2{top:820px;font-size:60px;opacity:0;text-shadow:0 3px 14px rgba(0,0,0,.7)}
 .l3{top:905px;font-size:44px;color:var(--gold-hi);opacity:0;text-shadow:0 3px 14px rgba(0,0,0,.7)}
 .scene.on .l1{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both}
-.scene.on .l2{animation:rise .6s 1.7s both}
-.scene.on .l3{animation:rise .6s 2.9s both}
+.l0{top:830px;font-size:56px;color:var(--gold-hi);opacity:0;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+.scene.on .l0{animation:rise .6s 1.2s both}
+.scene.on.tried .l0{animation:none;opacity:0}
+.scene.on.tried .l2{animation:rise .6s .9s both}
+.scene.on.tried .l3{animation:rise .6s 2s both}
 
 /* ---------- 四百年的安靜 ---------- */
 .scene[data-s="wait"]{background:#020309}
@@ -516,25 +521,48 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
 .sp-foot{top:868px;font-size:50px;color:var(--gold-hi);opacity:0;text-shadow:0 3px 12px rgba(0,0,0,.7)}
 .sp-foot.show{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both}
 
-/* ---------- 手作：彩虹相框 ---------- */
-.scene[data-s="craft"]{background:radial-gradient(90% 80% at 50% 40%,#2c3478,#141a42 70%)}
-.bow{position:absolute;left:460px;top:110px;width:1000px;height:540px;overflow:visible}
-.bow path{stroke-dasharray:1;stroke-dashoffset:1}
-.scene.on .bow path{animation:draw 1s cubic-bezier(.3,.8,.3,1) both}
-.scene.on .bow path:nth-child(2){animation-delay:.15s}
-.scene.on .bow path:nth-child(3){animation-delay:.3s}
-.scene.on .bow path:nth-child(4){animation-delay:.45s}
-.scene.on .bow path:nth-child(5){animation-delay:.6s}
-.scene.on .bow path:nth-child(6){animation-delay:.75s}
+/* ---------- 接下來的手作：紙黏土紀念手環（每按一次串上一顆珠子） ---------- */
+.scene[data-s="craft"]{background:radial-gradient(90% 80% at 50% 42%,#2c3478,#141a42 70%)}
+.cr-kick{top:118px;opacity:0}
+.cr-kick span{display:inline-block;padding:6px 28px;border-radius:999px;font-size:32px;color:var(--gold-hi);
+  background:rgba(255,246,220,.12);border:3px solid rgba(255,228,138,.55)}
+.cr-t{top:168px;font-size:96px;opacity:0}
+.cr-sub{top:288px;font-size:38px;color:#fff6dc;opacity:0;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+.scene.on .cr-kick{animation:rise .6s .1s both}
+.scene.on .cr-t{animation:pop .8s .3s cubic-bezier(.3,1.4,.5,1) both}
+.scene.on .cr-sub{animation:rise .6s .8s both}
+.band{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible;pointer-events:none}
+.band .tube{fill:none;stroke:rgba(205,226,255,.4);stroke-width:26;stroke-dasharray:1;stroke-dashoffset:1}
+.band .tube-hi{fill:none;stroke:rgba(255,255,255,.75);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.scene.on .band .tube,.scene.on .band .tube-hi{animation:draw 1.2s .7s cubic-bezier(.3,.8,.3,1) both}
 @keyframes draw{to{stroke-dashoffset:0}}
-.bow .cl{opacity:0}
-.scene.on .bow .cl{animation:fadein .6s 1.1s both}
-.cr1{top:650px;font-size:104px;opacity:0}
-.scene.on .cr1{animation:pop .8s 1.3s cubic-bezier(.3,1.4,.5,1) both}
-.cr2{top:800px;font-size:40px;opacity:0;text-shadow:0 3px 12px rgba(0,0,0,.7)}
-.scene.on .cr2{animation:rise .7s 2s both}
-.cr3{top:866px;font-size:50px;color:var(--gold-hi);opacity:0;text-shadow:0 3px 12px rgba(0,0,0,.7)}
-.scene.on .cr3{animation:rise .7s 2.6s both}
+.bd{opacity:0}
+.scene.on .bd{animation:fadein .5s 1.5s forwards}
+.bd .ghost{transform-box:fill-box;transform-origin:50% 50%;transition:opacity .25s}
+.bd .ghost circle{fill:#1d2356;stroke:rgba(255,228,138,.4);stroke-width:4;stroke-dasharray:12 12}
+.bd .ghost text{fill:rgba(255,228,138,.45);font-family:var(--latin);font-weight:800;font-size:76px;text-anchor:middle}
+.bd.cur .ghost{animation:ghost 1.3s ease-in-out infinite}
+.bd.cur .ghost circle{stroke:rgba(255,228,138,.95)}
+.bd.cur .ghost text{fill:var(--gold-hi)}
+@keyframes ghost{50%{transform:scale(1.12)}}
+.bd.on .ghost{opacity:0;animation:none}
+.bd .real{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.bd.on .real{animation:beadin .8s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes beadin{0%{opacity:0;transform:translateY(-150px) scale(.4)}45%{opacity:1}100%{opacity:1;transform:none}}
+.bdl{position:absolute;width:260px;margin-left:-130px;padding:10px 10px 12px;text-align:center;color:var(--ink);opacity:0;
+  background:#fff6dc;border:5px solid var(--a);border-radius:28px;
+  box-shadow:inset -8px -10px 0 rgba(0,0,0,.05),inset 8px 8px 0 rgba(255,255,255,.7),0 10px 0 rgba(0,0,0,.28),0 22px 36px rgba(0,0,0,.4)}
+.bdl.on{animation:rise .6s .3s both}
+.bdl b{display:block;font-weight:400;font-size:36px;line-height:1.25}
+.bdl i{position:absolute;left:-16px;top:-16px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-style:normal;font-family:var(--latin);font-weight:800;font-size:28px;line-height:1;color:var(--ink);background:var(--a);
+  border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.bdl span{display:inline-block;margin-top:6px;padding:2px 16px;border-radius:999px;font-size:24px;background:#f3e2b3;color:var(--ink-2)}
+.bdl.free span{padding:0 14px;background:#fff;color:var(--ink);border:3px dashed var(--a)}
+.cr-msg{top:862px;opacity:0}
+.cr-msg span{display:inline-block;padding:12px 44px;border-radius:999px;font-size:46px;color:var(--ink);background:var(--gold);
+  border:5px solid rgba(255,255,255,.65);box-shadow:inset 0 -6px 0 rgba(0,0,0,.1),0 8px 0 #b5761a,0 22px 44px rgba(0,0,0,.45)}
+.cr-msg.show{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both}
 
 /* ---------- 對齊的最後一句：新約第一句話 ---------- */
 .pair .mt{margin:12px 0 0;text-align:center;font-size:36px;line-height:1.5}
@@ -613,7 +641,7 @@ html.pv #stage,html.pv .rotate{display:none!important}
   box-shadow:inset -10px -14px 22px rgba(181,118,26,.28),inset 8px 10px 18px rgba(255,255,255,.9),0 12px 0 rgba(0,0,0,.22),0 22px 36px rgba(0,0,0,.45);
   --mx:80px;--my:760px;opacity:0;transform:translate(var(--mx),var(--my)) scale(.35);
   transition:transform .75s cubic-bezier(.34,1.56,.64,1),opacity .35s}
-#mascot .m-in{width:100%;height:100%;animation:bob 2.6s ease-in-out infinite}
+#mascot .m-in{width:100%;height:100%;animation:mbob 2.6s ease-in-out infinite}
 #mascot svg{display:block;width:100%;height:100%}
 [data-scene="title"] #mascot{--mx:1570px;--my:560px}
 [data-scene="quiz"] #mascot{--mx:46px;--my:118px}
@@ -623,7 +651,7 @@ html.pv #stage,html.pv .rotate{display:none!important}
 [data-scene="size"] #mascot{--mx:1560px;--my:690px}
 [data-scene="locked"] #mascot{--mx:110px;--my:640px}
 [data-scene="end"] #mascot{--mx:90px;--my:700px}
-[data-scene="craft"] #mascot{--mx:1580px;--my:650px}
+[data-scene="craft"] #mascot{--mx:1640px;--my:118px}
 [data-scene="title"] #mascot,[data-scene="quiz"] #mascot,[data-scene="ox"] #mascot,[data-scene="count"] #mascot,[data-scene="key"] #mascot,
 [data-scene="size"] #mascot,[data-scene="locked"] #mascot,[data-scene="end"] #mascot,[data-scene="craft"] #mascot{opacity:1;transform:translate(var(--mx),var(--my)) scale(1)}
 #mascot .fc-think,#mascot .fc-yay,#mascot .fc-oops,#mascot .dc-think,#mascot .dc-yay{display:none}
@@ -631,9 +659,9 @@ html.pv #stage,html.pv .rotate{display:none!important}
 #mascot[data-mood="yay"] .dc-yay,#mascot[data-mood="oops"] .fc-oops{display:inline}
 #mascot .hd{transform-box:fill-box;transform-origin:50% 85%;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
 #mascot[data-mood="think"] .hd{transform:rotate(-7deg)}
-#mascot[data-mood="yay"] .m-in{animation:hop .55s cubic-bezier(.3,.7,.4,1) 3,bob 2.6s ease-in-out 1.65s infinite}
-#mascot[data-mood="oops"] .m-in{animation:shake .5s,bob 2.6s ease-in-out .5s infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#mascot[data-mood="yay"] .m-in{animation:hop .55s cubic-bezier(.3,.7,.4,1) 3,mbob 2.6s ease-in-out 1.65s infinite}
+#mascot[data-mood="oops"] .m-in{animation:shake .5s,mbob 2.6s ease-in-out .5s infinite}
+@keyframes mbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-36px) scale(.96,1.05)}70%{transform:translateY(0) scale(1.06,.93)}}
 
 /* ---------- 手機直放時提醒轉橫 ---------- */
@@ -643,7 +671,8 @@ html.pv #stage,html.pv .rotate{display:none!important}
 
 @media (prefers-reduced-motion:reduce){
   .bg img.kb,.storm .wave,.storm .ark,.rain i,.scene.on .bolt,.scene.on .rays,.sparks i,.field i,.flow.lit,.fx.glowing .glow,
-  [data-a="5"] .rflow,[data-scene="end"] .rflow,.fx.eagling .eagle,.fx .eagle svg,#mascot .m-in{animation:none!important}
+  [data-a="5"] .rflow,[data-scene="end"] .rflow,.fx.eagling .eagle,.fx .eagle svg,#mascot .m-in,.bd.cur .ghost{animation:none!important}
+  .sealmsg.ask{animation:none!important;opacity:1}
 }
 </style>
 </head>
@@ -913,6 +942,7 @@ html.pv #stage,html.pv .rotate{display:none!important}
   <!-- 寶盒還打不開 -->
   <section class="scene" data-s="locked">
     <h2 class="c ttl l1">四把鑰匙都找到了！</h2>
+    <p class="c l0">全班一起喊：「寶盒，打開！」</p>
     <p class="c l2">可是……寶盒還是打不開！</p>
     <p class="c l3">因為神應許的那一位，還沒有來。</p>
   </section>
@@ -1009,22 +1039,99 @@ html.pv #stage,html.pv .rotate{display:none!important}
     <p class="c sp-foot">神的計畫幾百年前就寫好了，一步一步照著發生！</p>
   </section>
 
-  <!-- 手作：彩虹相框 -->
+  <!-- 接下來的手作：紙黏土紀念手環（五個約串成一圈，每按一次串上一顆） -->
   <section class="scene" data-s="craft">
-    <svg class="bow" viewBox="0 0 1000 540" aria-hidden="true">
-      <g fill="none" stroke-width="34">
-        <path pathLength="1" d="M80 500a420 420 0 0 1 840 0" stroke="#e2483d"/>
-        <path pathLength="1" d="M114 500a386 386 0 0 1 772 0" stroke="#f08a2c"/>
-        <path pathLength="1" d="M148 500a352 352 0 0 1 704 0" stroke="#f2c230"/>
-        <path pathLength="1" d="M182 500a318 318 0 0 1 636 0" stroke="#43a85a"/>
-        <path pathLength="1" d="M216 500a284 284 0 0 1 568 0" stroke="#3b7fd0"/>
-        <path pathLength="1" d="M250 500a250 250 0 0 1 500 0" stroke="#7c55b8"/>
-      </g>
-      <g class="cl" fill="#fff"><circle cx="110" cy="500" r="56"/><circle cx="178" cy="512" r="44"/><circle cx="60" cy="516" r="38"/><circle cx="890" cy="500" r="56"/><circle cx="822" cy="512" r="44"/><circle cx="940" cy="516" r="38"/></g>
+    <p class="c cr-kick"><span>接下來的手作：紙黏土紀念手環</span></p>
+    <h2 class="c ttl cr-t">神愛我們的約</h2>
+    <p class="c cr-sub">五個約・一份不改變的愛</p>
+    <svg class="band" viewBox="0 0 1920 1080" aria-hidden="true">
+      <defs>
+        <clipPath id="cb-clip"><circle r="76"/></clipPath>
+        <radialGradient id="cb-shade" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".34" stop-color="#fff" stop-opacity="0"/><stop offset=".76" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></radialGradient>
+        <radialGradient id="cb-halo"><stop offset="0" stop-color="#ffe48a" stop-opacity=".45"/><stop offset="1" stop-color="#ffe48a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="cb-night" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#5d6482"/><stop offset=".55" stop-color="#2b2f46"/><stop offset="1" stop-color="#181a2c"/></radialGradient>
+        <radialGradient id="cb-cream" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fffdf7"/><stop offset=".6" stop-color="#f7efdf"/><stop offset="1" stop-color="#dccdb0"/></radialGradient>
+        <linearGradient id="cb-stone" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#dcd8cf"/><stop offset="1" stop-color="#8f8a80"/></linearGradient>
+        <linearGradient id="cb-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27e"/><stop offset="1" stop-color="#eaa92a"/></linearGradient>
+        <filter id="cb-ds" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#000" flood-opacity=".42"/></filter>
+      </defs>
+      <!-- 透明手環管 -->
+      <path class="tube" pathLength="1" d="M260 480a700 130 0 1 0 1400 0a700 130 0 1 0-1400 0"/>
+      <path class="tube-hi" pathLength="1" d="M260 472a700 130 0 1 0 1400 0a700 130 0 1 0-1400 0"/>
+      <!-- 五顆珠子：彩虹、星星、石版、王冠、新約 -->
+      <g transform="translate(360 547)"><g class="bd">
+        <g class="ghost"><circle r="64"/><text y="27">?</text></g>
+        <g class="real"><circle r="124" fill="url(#cb-halo)"/>
+          <g filter="url(#cb-ds)">
+            <g clip-path="url(#cb-clip)">
+              <path fill="#e2483d" d="M-90-100H90V-62Q0-34-90-62Z"/>
+              <path fill="#f08a2c" d="M-90-62Q0-34 90-62V-36Q0-8-90-36Z"/>
+              <path fill="#f6c343" d="M-90-36Q0-8 90-36V-10Q0 18-90-10Z"/>
+              <path fill="#43a85a" d="M-90-10Q0 18 90-10V16Q0 44-90 16Z"/>
+              <path fill="#3b7fd0" d="M-90 16Q0 44 90 16V42Q0 70-90 42Z"/>
+              <path fill="#7c55b8" d="M-90 42Q0 70 90 42V100H-90Z"/>
+            </g>
+            <circle r="76" fill="url(#cb-shade)"/>
+          </g>
+          <ellipse cx="-30" cy="-38" rx="17" ry="9" fill="#fff" opacity=".6" transform="rotate(-32 -30 -38)"/>
+        </g>
+      </g></g>
+      <g transform="translate(660 597)"><g class="bd">
+        <g class="ghost"><circle r="64"/><text y="27">?</text></g>
+        <g class="real"><circle r="124" fill="url(#cb-halo)"/>
+          <g filter="url(#cb-ds)">
+            <circle r="76" fill="url(#cb-night)"/>
+            <path d="M0-40 11.2-11.4 41.8-9.6 18.1 9.9 25.9 39.6 0 23-25.9 39.6-18.1 9.9-41.8-9.6-11.2-11.4Z" fill="#c98a16" stroke="#c98a16" stroke-width="10" stroke-linejoin="round" transform="translate(0 6)"/>
+            <path d="M0-40 11.2-11.4 41.8-9.6 18.1 9.9 25.9 39.6 0 23-25.9 39.6-18.1 9.9-41.8-9.6-11.2-11.4Z" fill="url(#cb-gold)" stroke="#f6c343" stroke-width="10" stroke-linejoin="round"/>
+          </g>
+          <ellipse cx="-36" cy="-42" rx="15" ry="8" fill="#fff" opacity=".35" transform="rotate(-32 -36 -42)"/>
+          <ellipse cx="-8" cy="-22" rx="7" ry="4" fill="#fff" opacity=".7" transform="rotate(-30 -8 -22)"/>
+        </g>
+      </g></g>
+      <g transform="translate(960 610)"><g class="bd">
+        <g class="ghost"><circle r="64"/><text y="27">?</text></g>
+        <g class="real"><circle r="124" fill="url(#cb-halo)"/>
+          <g filter="url(#cb-ds)">
+            <path d="M-72 58V-20a34 34 0 0 1 68 0V58Z" fill="url(#cb-stone)"/>
+            <path d="M4 58V-20a34 34 0 0 1 68 0V58Z" fill="url(#cb-stone)"/>
+            <path d="M-58-8h40M-58 12h40M-58 32h40M18-8h40M18 12h40M18 32h40" stroke="#ece8e0" stroke-width="6" stroke-linecap="round" transform="translate(0 3)"/>
+            <path d="M-58-8h40M-58 12h40M-58 32h40M18-8h40M18 12h40M18 32h40" stroke="#77726a" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <path d="M-62-29a26 26 0 0 1 15-15M14-29a26 26 0 0 1 15-15" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-linecap="round"/>
+        </g>
+      </g></g>
+      <g transform="translate(1260 597)"><g class="bd">
+        <g class="ghost"><circle r="64"/><text y="27">?</text></g>
+        <g class="real"><circle r="124" fill="url(#cb-halo)"/>
+          <g filter="url(#cb-ds)">
+            <path d="M-60 36V-26L-30 4 0-40 30 4 60-26V36Z" fill="url(#cb-gold)" stroke="#f3bd3c" stroke-width="12" stroke-linejoin="round"/>
+            <rect x="-70" y="22" width="140" height="36" rx="16" fill="#eaa62a"/>
+            <circle cx="-60" cy="-32" r="11" fill="#ffe27e"/><circle cx="0" cy="-47" r="11" fill="#ffe27e"/><circle cx="60" cy="-32" r="11" fill="#ffe27e"/>
+            <circle cx="-38" cy="40" r="10" fill="#e2483d"/><circle cx="0" cy="40" r="11" fill="#43a85a"/><circle cx="38" cy="40" r="10" fill="#3b7fd0"/>
+          </g>
+          <path d="M-48 14V-10" stroke="#fff" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="-41" cy="37" r="3" fill="#fff" opacity=".8"/><circle cx="-3" cy="36" r="3.4" fill="#fff" opacity=".8"/><circle cx="35" cy="37" r="3" fill="#fff" opacity=".8"/>
+        </g>
+      </g></g>
+      <g transform="translate(1560 547)"><g class="bd">
+        <g class="ghost"><circle r="64"/><text y="27">?</text></g>
+        <g class="real"><circle r="124" fill="url(#cb-halo)"/>
+          <g filter="url(#cb-ds)">
+            <circle r="76" fill="url(#cb-cream)"/>
+            <g fill="#a3241c" transform="translate(0 5)"><rect x="-12" y="-50" width="24" height="98" rx="10"/><rect x="-40" y="-24" width="80" height="24" rx="10"/></g>
+            <g fill="#dc3b30"><rect x="-12" y="-50" width="24" height="98" rx="10"/><rect x="-40" y="-24" width="80" height="24" rx="10"/></g>
+          </g>
+          <ellipse cx="-34" cy="-40" rx="16" ry="9" fill="#fff" opacity=".7" transform="rotate(-32 -34 -40)"/>
+          <path d="M-6-42v20" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      </g></g>
     </svg>
-    <h2 class="c ttl cr1">天父應許，永不落空！</h2>
-    <p class="c cr2">寶盒裡還有……彩虹底板！每次看到彩虹，就記得：天父說話算話。</p>
-    <p class="c cr3">手作時間：做一個彩虹相框！</p>
+    <div class="bdl" style="left:360px;top:641px;--a:#f2705e"><i>1</i><b>挪亞之約</b><span>老師做好了</span></div>
+    <div class="bdl free" style="left:660px;top:691px;--a:#5b9cf8"><i>2</i><b>亞伯拉罕之約</b><span>自由創作</span></div>
+    <div class="bdl" style="left:960px;top:704px;--a:#2fb8a5"><i>3</i><b>摩西之約</b><span>老師做好了</span></div>
+    <div class="bdl" style="left:1260px;top:691px;--a:#a074f2"><i>4</i><b>大衛之約</b><span>老師做好了</span></div>
+    <div class="bdl free" style="left:1560px;top:641px;--a:#f5c542"><i>5</i><b>新約</b><span>自由創作</span></div>
+    <p class="c cr-msg"><span>上帝主動愛我們，與人立約，並信實地成就祂的應許！</span></p>
   </section>
 
   <!-- 應許寶盒 -->
@@ -1143,14 +1250,14 @@ var ROAD_LEN = 1646;
 /* 字卡項目：['p', 文字]、['ask', 問句]、['big', 大字]、['c', 小字]、['v', 經文, 出處]；最後加 'L' 表示「按一下才出現」 */
 var STEPS = [
   {t: '開場｜應許寶盒', scene: 'title', ch: 0, keys: 0,
-    say: '（指寶盒）今天這裡有一個「應許寶盒」，被四條封條封住了。要打開它，需要四把金鑰匙。鑰匙就藏在今天的故事裡，要仔細聽才找得到喔！'},
+    say: '（指畫面上的寶盒）今天這裡有一個「應許寶盒」，被四條封條封住了。要打開它，需要四把金鑰匙。鑰匙就藏在今天的故事裡，要仔細聽才找得到喔！'},
   {t: '#00 上禮拜，耶穌來了', scene: 'story', ch: 0, keys: 0, bg: '00', glow: [46, 30],
     cap: [['p', '上禮拜，耶穌來了！'], ['p', '耶穌願意變成小嬰孩，躺在馬槽裡。'], ['ask', '★ 耶穌為什麼要來到世界上？'], ['big', '神好幾千年前就約好了！', 'L']],
     say: '先看這張圖，記得嗎？上禮拜我們看到：耶穌本來是神，住在天上，可是祂願意放下一切，變成一個小嬰孩，躺在馬槽裡。\n★ 快問快答：耶穌為什麼要來到世界上？（等一兩個回答，再按 →）\n你們知道嗎？耶穌要來，不是突然決定的。神在好幾千年前就約好了，而且說了一次又一次。今天我們就倒帶回去，把證據一個一個找出來。（腓 2:6-7）'},
 
   {t: '#01 應許之路', scene: 'story', ch: 1, keys: 0, bg: '01', glow: [50, 26], flag: 'road',
     cap: [['p', '你看這條金色的路，一直走到好遠好遠……'], ['big', '應許之路！'], ['p', '路上，神跟人做了四個約定，就是四把金鑰匙。'], ['ask', '路的盡頭是什麼？走完就知道！']],
-    say: '你看這條路，金色的，彎彎曲曲，一直走到好遠好遠，盡頭有一顆好亮的星星。這條路叫做「應許之路」。（指白板上的長路，畫面下方也是同一條路）\n聖經分成哪兩大部分？（舊約、新約）「約」就是約定。今天我們走舊約這一段，路上神跟人做了四個很重要的約定，就是四把金鑰匙。路的盡頭是什麼？走完就知道。'},
+    say: '你看這條路，金色的，彎彎曲曲，一直走到好遠好遠，盡頭有一顆好亮的星星。這條路叫做「應許之路」。（指畫面下方那條路）\n聖經分成哪兩大部分？（舊約、新約）「約」就是約定。今天我們走舊約這一段，路上神跟人做了四個很重要的約定，就是四把金鑰匙。路的盡頭是什麼？走完就知道。'},
   {t: '#02 起點：美好的世界（可略）', scene: 'story', ch: 1, keys: 0, bg: '02', spark: true,
     cap: [['p', '路的起點，在很久很久以前。'], ['p', '神創造了好美的世界，一切都「甚好」。']],
     say: '（時間不夠可以直接按過去）路的起點在很久很久以前。神創造了一個好美的世界：有河、有花、有小鹿。神看著一切都「甚好」。那時候，人和神好親近。（創 1:31；2:8-10）'},
@@ -1182,9 +1289,9 @@ var STEPS = [
     q: {tag: '鑰匙問題｜彩虹', q: '神跟挪亞約定了什麼？',
       opts: [['以後天天下大雨', 'raincloud'], ['不再用洪水毀滅大地', 'land', 1], ['每個人送一艘船', 'boat']],
       why: '神說：以後不再有洪水毀壞地了。'},
-    say: '★ 鑰匙問題：神跟挪亞約定了什麼？優先請還沒發言的孩子回答，說「不會再淹水」也算對，點孩子選的答案。\n答對的孩子上台：唸鑰匙上的字、把紙鑰匙貼在白板的應許之路上、撕掉寶盒上的彩虹封條。'},
+    say: '★ 鑰匙問題：神跟挪亞約定了什麼？優先請還沒發言的孩子回答，說「不會再淹水」也算對，點孩子選的答案。\n答對的孩子請上台，下一步讓他來按（遙控器、空白鍵或點一下螢幕都可以）。'},
   {t: '第一把鑰匙：彩虹', scene: 'key', ch: 2, keys: 0, k: 1,
-    say: '全班一起唸：「不再有洪水毀壞地了。」（創 9:11）上台的孩子貼紙鑰匙、撕紙封條。白板的應許之路上寫「很久以前」。\n按 → 鑰匙會飛進右上角。'},
+    say: '請上台的孩子按一下：寶盒上的彩虹封條撕掉了！\n全班一起唸：「不再有洪水毀壞地了。」（創 9:11）看畫面下方，挪亞這一站寫著「很久以前」。\n再按 → 鑰匙會飛進右上角收好。'},
 
   {t: '#06 亞伯蘭', scene: 'story', ch: 3, keys: 1, bg: '06', spark: true,
     cap: [['p', '又過了很多年，神揀選了一個人，叫亞伯蘭。'], ['p', '有一天晚上，神帶他走到帳棚外面……']],
@@ -1201,9 +1308,9 @@ var STEPS = [
     q: {tag: '鑰匙問題｜星星', q: '神應許亞伯拉罕什麼？',
       opts: [['一千隻駱駝', 'camel'], ['後代像星星一樣多', 'stars', 1], ['一大片蘋果園', 'apple']],
       why: '後代像星星那麼多，萬國都要因他的後代得福！'},
-    say: '★ 鑰匙問題：神應許亞伯拉罕什麼？（後代像星星一樣多、作多國的父、賜給他一塊地，都算對）\n答對的孩子上台唸鑰匙、貼上應許之路，撕掉星星封條。'},
+    say: '★ 鑰匙問題：神應許亞伯拉罕什麼？（後代像星星一樣多、作多國的父、賜給他一塊地，都算對）\n答對的孩子請上台，下一步讓他來按，撕掉星星封條。'},
   {t: '第二把鑰匙：星星', scene: 'key', ch: 3, keys: 1, k: 2,
-    say: '全班一起唸：「數算眾星……你的後裔將要如此。」（創 15:5）應許之路上寫「耶穌出生前約 2000 年」。'},
+    say: '請上台的孩子按一下，撕掉星星封條！\n全班一起唸：「數算眾星……你的後裔將要如此。」（創 15:5）畫面下方，亞伯拉罕這一站是「耶穌前 2000 年」。\n再按 → 鑰匙飛進右上角。'},
 
   {t: '#08 老鷹的翅膀（可略）', scene: 'story', ch: 4, keys: 2, bg: '08', glow: [52, 14], fx: 'eagle',
     cap: [['p', '亞伯拉罕的後代越來越多，成了以色列人。'], ['p', '他們在埃及當奴隸，神派摩西帶他們出來。'], ['v', '我如鷹將你們背在翅膀上，帶來歸我。', '出埃及記 19:4']],
@@ -1225,9 +1332,9 @@ var STEPS = [
     q: {tag: '鑰匙問題｜石版', q: '神先做了什麼，才給他們十誡？',
       opts: [['先把他們從埃及救出來', 'sea', 1], ['先叫他們把規矩守好', 'list']],
       why: '神先救他們，再教他們怎樣生活。'},
-    say: '★ 鑰匙問題：神先做了什麼，才給他們十誡？（把他們從埃及救出來）\n答對的孩子上台唸鑰匙、貼上應許之路，撕掉石版封條。'},
+    say: '★ 鑰匙問題：神先做了什麼，才給他們十誡？（把他們從埃及救出來）\n答對的孩子請上台，下一步讓他來按，撕掉石版封條。'},
   {t: '第三把鑰匙：石版', scene: 'key', ch: 4, keys: 2, k: 3,
-    say: '全班一起唸：「我是耶和華你的神，曾將你從埃及地為奴之家領出來。」（出 20:2）字比較長，老師陪著一起唸。應許之路上寫「耶穌出生前約 1400 年」。'},
+    say: '請上台的孩子按一下，撕掉石版封條！\n全班一起唸：「我是耶和華你的神，曾將你從埃及地為奴之家領出來。」（出 20:2）字比較長，老師陪著一起唸。畫面下方，摩西這一站是「耶穌前 1400 年」。\n再按 → 鑰匙飛進右上角。'},
 
   {t: '#10 大衛王', scene: 'story', ch: 5, keys: 3, bg: '10', glow: [78, 20],
     cap: [['p', '好幾百年後，以色列有一位有名的王：大衛。'], ['p', '他小時候是放羊的，神立他作王。'], ['p', '有一天大衛想：「我要為神蓋一間房子！」']],
@@ -1244,15 +1351,15 @@ var STEPS = [
     q: {tag: '鑰匙問題｜王冠', q: '神應許大衛什麼？',
       opts: [['一棟最大的宮殿', 'palace'], ['他的家要出一位永遠的王', 'crown', 1], ['一千隻羊', 'sheep']],
       why: '大衛的家，要出一位永遠的王！'},
-    say: '★ 鑰匙問題：神應許大衛什麼？（他的家要出一位永遠的王）\n答對的孩子上台唸鑰匙、貼上應許之路，撕掉最後一條封條。'},
+    say: '★ 鑰匙問題：神應許大衛什麼？（他的家要出一位永遠的王）\n答對的孩子請上台，下一步讓他來按，撕掉最後一條封條。'},
   {t: '第四把鑰匙：王冠', scene: 'key', ch: 5, keys: 3, k: 4,
-    say: '全班一起唸：「你的國位也必堅定，直到永遠。」（撒下 7:16）應許之路上寫「耶穌出生前約 1000 年」。'},
+    say: '請上台的孩子按一下，撕掉最後一條封條！\n全班一起唸：「你的國位也必堅定，直到永遠。」（撒下 7:16）畫面下方，大衛這一站是「耶穌前 1000 年」。\n再按 → 鑰匙飛進右上角。'},
 
   {t: '#12 寶盒還打不開', scene: 'locked', ch: 6, keys: 4,
-    say: '四條封條都撕掉了！（可以請孩子試著打開）可是寶盒還不能開，因為神應許的那一位還沒有來。'},
+    say: '四條封條都撕掉了！全班一起喊：「寶盒，打開！」喊完按 →，寶盒會抖一抖……還是打不開！\n因為神應許的那一位，還沒有來。'},
   {t: '#12 先知以賽亞', scene: 'story', ch: 6, keys: 4, bg: '12', glow: [68, 26],
     cap: [['p', '後來，神派了很多先知對大家說話。'], ['p', '耶穌出生前大約七百年，以賽亞寫下：'], ['v', '因有一嬰孩為我們而生；有一子賜給我們。', '以賽亞書 9:6', 'L']],
-    say: '後來神派了很多先知對大家說話，其中一位叫以賽亞。在耶穌出生前大約七百年，他寫下了一段很驚人的話：（按 →）\n「因有一嬰孩為我們而生；有一子賜給我們。」\n（應許之路上寫「耶穌出生前約 700 年」）'},
+    say: '後來神派了很多先知對大家說話，其中一位叫以賽亞。在耶穌出生前大約七百年，他寫下了一段很驚人的話：（按 →）\n「因有一嬰孩為我們而生；有一子賜給我們。」\n（畫面下方的路走到以賽亞：耶穌前 700 年）'},
   {t: '#12 一個嬰孩，四個名字', scene: 'names', ch: 6, keys: 4, bg: '12',
     say: '這個嬰孩有四個名字，跟我做動作記起來！每按一次 → 出現一個：\n奇妙策士（手指點點頭）、全能的神（雙手舉起比力氣）、永在的父（雙手抱住自己）、和平的君（雙手合起來放胸口）。再快一次！\n最後按 →：以賽亞還說，這個孩子要坐在大衛的寶座上，直到永遠。跟第四把鑰匙接起來了！（賽 9:6-7）'},
   {t: '#13 七百年前的劇透', scene: 'spoil', ch: 6, keys: 4, bg: '13',
@@ -1262,10 +1369,10 @@ var STEPS = [
     say: '先知說完這些話以後，就再也沒有新的先知了。整整四百年，沒有人再聽到神新的話。\n請助教關燈、拉上窗簾（有怕黑的孩子就留一盞小燈）。按 → 開始，全班安靜 10 秒，一點聲音都不出。\n10 秒後出現一顆星：「在黑暗中行走的百姓，看見了大光。」'},
   {t: '#14 他們一直抬頭看', scene: 'story', ch: 7, keys: 4, bg: '14', glow: [79, 14],
     cap: [['p', '才 10 秒就好久，他們等了四百年！'], ['p', '可是他們沒有放棄，一直抬頭看，一直等。'], ['big', '我們來打開寶盒！', 'L']],
-    say: '才 10 秒就好久，對不對？他們等了四百年。可是你看這些人，他們沒有放棄，一直抬頭看，一直等。\n（燈先不要開）四把鑰匙都找齊了。（按 →）我們來打開寶盒！請四位拿過鑰匙的孩子到寶盒旁邊，準備一起掀開盒蓋。'},
+    say: '才 10 秒就好久，對不對？他們等了四百年。可是你看這些人，他們沒有放棄，一直抬頭看，一直等。\n（燈先不要開）四把鑰匙都找齊了。（按 →）我們來打開寶盒！請四位拿過鑰匙的孩子上台站在螢幕前，全班一起倒數「3、2、1，打開！」喊到「打開」時按 →。'},
 
   {t: '#15 寶盒裡的光', scene: 'open', ch: 8, keys: 4,
-    say: '（燈還暗著）四位拿過鑰匙的孩子一起掀開盒蓋，盒子裡的 LED 燈亮起來；老師拿出耶穌降生圖卡。\n哇，有光！四把鑰匙打開的寶盒裡，是誰？（耶穌！）（開燈）'},
+    say: '（燈還暗著）寶盒打開了，光照出來！四把鑰匙打開的寶盒裡，是誰？（讓孩子喊「耶穌！」）\n神應許的那一位，出生了！（開燈）'},
   {t: '四把鑰匙對上耶穌的出生', scene: 'align', ch: 8, keys: 4, a: 0,
     say: '原來，神的應許一個一個都實現在耶穌身上！耶穌出生的時候，天使來報好消息。我們一句一句聽，看看對上哪一把鑰匙。'},
   {t: '對齊｜彩虹', scene: 'align', ch: 8, keys: 4, a: 1,
@@ -1280,8 +1387,8 @@ var STEPS = [
     say: '聖經說：「神的應許，不論有多少，在基督都是是的。」神答應過的每一件事，在耶穌身上都說「是！」這條路走了兩千多年，神一次都沒有忘記。\n（按 →）新約聖經的第一句話就是：「亞伯拉罕的後裔，大衛的子孫，耶穌基督……」今天的兩把鑰匙，就寫在新約的第一句話裡！'},
   {t: '一起喊', scene: 'end', ch: 8, keys: 4, bg: '15',
     say: '我們一起大聲說：「天父的應許，永不落空！耶穌來了！」可以喊三次，一次比一次大聲！'},
-  {t: '手作：彩虹相框', scene: 'craft', ch: 8, keys: 4,
-    say: '寶盒裡還有東西……（拿出彩虹底板）每次看到彩虹，就記得：天父說話算話。我們來做彩虹相框！接著照教案進行手作與禱告。'}
+  {t: '接下來的手作：紙黏土紀念手環', scene: 'craft', ch: 8, keys: 4,
+    say: '故事講完了，接下來是手作時間！今天的四把鑰匙，再加上耶穌帶來的「新約」，一共五個約。我們要用紙黏土把它們做成紀念手環，戴在手上。\n每按一次 → 串上一顆珠子。按之前先問：「下一顆是誰的約？」讓孩子搶答（第五顆是新的，老師直接介紹）。\n① 挪亞・彩虹：神應許不再用洪水毀滅全地，並以彩虹為記號。（創 9:8-17）\n② 亞伯拉罕・自由創作：神應許賜福給他，他的後裔如天上的星星。（創 12:1-3；15:5）\n③ 摩西・石版：神賜下律法，教導百姓如何跟隨祂。（出 19-24 章）\n④ 大衛・王冠：神應許大衛，他的國位必堅立，直到永遠。（撒下 7:8-16）\n⑤ 新約・自由創作：耶穌為我們捨命，使我們的罪得赦免，與神建立新的關係。（路 22:19-20；耶 31:31-34）\n最後按 →：上帝主動愛我們，與人立約，並信實地成就祂的應許！彩虹、石版、王冠老師已經先做好了，星星和新約要你們自己創作。'}
 ];
 
 /* 四個約，各自對上耶穌出生時天使報的好消息 */
@@ -1665,16 +1772,26 @@ R.key = function(s, sec){
   $('.bigkey', sec).innerHTML = keySvg(s.k);
   $('.kname', sec).textContent = k.name;
   $('.kverse', sec).innerHTML = '「' + k.verse + '」<cite>' + k.ref + '</cite>';
-  var sm = $('.sealmsg', sec);
-  sm.textContent = k.seal; sm.classList.remove('show');
+  /* 封條由答對、上台的孩子按一下撕掉 */
+  var sm = $('.sealmsg', sec), torn = false;
+  sm.textContent = '按一下，撕掉封條！';
+  sm.classList.remove('show');
+  restart(sm, 'ask');
   restart($('.kcol', sec));
   later(SFX.key, 300);
-  later(function(){
+  hook = {next: function(){
+    if (torn) return false;
+    torn = true;
     var seal = sealEls[s.k - 1];
     if (seal) seal.classList.add('tear');
     SFX.tear();
-    sm.classList.add('show');
-  }, 1700);
+    later(SFX.ok, 350);
+    mood('yay');
+    sm.textContent = k.seal;
+    sm.classList.remove('ask');
+    restart(sm, 'show');
+    return true;
+  }};
 };
 
 R.count = function(s, sec){
@@ -1778,7 +1895,22 @@ R.ox = function(s, sec){
   show();
 };
 
-R.locked = function(){ later(SFX.thud, 1650); later(SFX.thud, 1950); };
+/* 寶盒還打不開：全班喊「寶盒，打開！」，老師按一下，盒子抖一抖還是打不開 */
+var shakerEl = $('#box .shaker');
+R.locked = function(s, sec){
+  var tried = false;
+  sec.classList.remove('tried');
+  shakerEl.classList.remove('jig');
+  hook = {next: function(){
+    if (tried) return false;
+    tried = true;
+    sec.classList.add('tried');
+    shakerEl.classList.add('jig');
+    SFX.thud(); later(SFX.thud, 300);
+    mood('oops', 'think');
+    return true;
+  }};
+};
 
 R.wait = function(s, sec){
   var cd = $('.cd', sec), n = 10;
@@ -1887,7 +2019,33 @@ R.spoil = function(s, sec){
   }};
 };
 
-R.craft = function(){ later(SFX.shimmer, 300); later(SFX.ok, 2200); };
+/* 接下來的手作：每按一次串上一顆珠子（先讓孩子搶答是誰的約），最後出現主題信息 */
+R.craft = function(s, sec){
+  var beads = $$('.bd', sec), labs = $$('.bdl', sec), msg = $('.cr-msg', sec), n = 0;
+  beads.forEach(function(b, i){ b.classList.remove('on'); b.classList.toggle('cur', i === 0); });
+  labs.forEach(function(l){ l.classList.remove('on'); });
+  msg.classList.remove('show');
+  later(SFX.shimmer, 700);
+  hook = {next: function(){
+    if (n < beads.length) {
+      beads[n].classList.remove('cur');
+      beads[n].classList.add('on');
+      labs[n].classList.add('on');
+      n++;
+      if (n < beads.length) beads[n].classList.add('cur');
+      SFX.key();
+      mood('yay');
+      return true;
+    }
+    if (!msg.classList.contains('show')) {
+      msg.classList.add('show');
+      SFX.ok();
+      later(function(){ confetti(960, 820, 50); }, 150);
+      return true;
+    }
+    return false;
+  }};
+};
 
 R.end = function(){ later(SFX.fanfare, 700); later(function(){ shower(3800); }, 1500); };
 
