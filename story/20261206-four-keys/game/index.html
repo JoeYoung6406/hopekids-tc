@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Hope Kids 台中分部 大班《四把金鑰匙》故事動畫：老師投影操作，一頁從頭帶到尾。16 幀故事、四個約的關卡與鑰匙問題、開應許寶盒，最後四把鑰匙一一對上耶穌降生時天使報的好消息；可另開講者畫面看台詞。">
+<meta name="description" content="Hope Kids 台中分部 大班《四把金鑰匙》故事動畫：老師投影操作，一頁從頭帶到尾。神主動與人立約，孩子一路發現四個應許的線索；神按祂的時間成就應許，四個線索一一對上耶穌降生時天使報的好消息，最後思考耶穌來了跟我的生命有什麼關係；可另開講者畫面看台詞。">
 <title>四把金鑰匙｜故事動畫</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -243,10 +243,12 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
 [data-scene="locked"] #box .shaker.jig{animation:jiggle .9s}
 [data-scene="open"] #box .shaker{animation:jiggle .6s .1s}
 @keyframes jiggle{0%,100%{transform:none}15%{transform:rotate(-4deg)}30%{transform:rotate(4deg)}45%{transform:rotate(-3deg)}60%{transform:rotate(3deg)}75%{transform:rotate(-1.5deg)}}
-#box .seal{transform-box:fill-box;transform-origin:50% 0;transition:opacity .3s}
-#box .seal.gone{opacity:0}
-#box .seal.tear{animation:tear 1s cubic-bezier(.5,0,.7,.4) forwards}
-@keyframes tear{0%{transform:none;opacity:1}25%{transform:rotate(-10deg) translateY(-8px);opacity:1}100%{transform:translate(60px,230px) rotate(48deg);opacity:0}}
+#box .seal{transform-box:fill-box;transform-origin:50% 50%}
+#box .seal rect{transition:fill .4s,stroke .4s}
+#box .seal.lit rect{fill:#ffe48a;stroke:#fffbe6}
+#box .seal.lit{filter:url(#litglow)}
+#box .seal.light{animation:litpop .9s cubic-bezier(.3,1.5,.5,1)}
+@keyframes litpop{0%{transform:scale(1)}35%{transform:scale(1.4)}100%{transform:scale(1)}}
 #box .lid{transform-box:fill-box;transform-origin:0% 100%}
 [data-scene="open"] #box .lid{animation:lidopen .9s .7s cubic-bezier(.3,1.3,.5,1) forwards}
 @keyframes lidopen{55%{opacity:1}to{transform:translate(-400px,-150px) rotate(-70deg);opacity:0}}
@@ -327,9 +329,10 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
 .scene.on.tried .l2{animation:rise .6s .9s both}
 .scene.on.tried .l3{animation:rise .6s 2s both}
 
-/* ---------- 四百年的安靜 ---------- */
+/* ---------- 漫長的等候 ---------- */
 .scene[data-s="wait"]{background:#020309}
-.w-ready{top:290px;transition:opacity .6s}
+.w-ready{top:232px;transition:opacity .6s}
+.w-ready .w-t{margin:0 0 18px;font-size:92px;line-height:1.2}
 .w-ready p{margin:0;font-size:58px;line-height:1.6}
 .w-ready b{font-weight:400;color:var(--gold-hi)}
 .w-ready .w-hint{margin-top:34px;color:var(--gold-hi)}
@@ -363,9 +366,12 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
 .o2{top:566px;font-size:150px;opacity:0}
 .scene.on .o2{animation:pop .8s 2.6s cubic-bezier(.3,1.4,.5,1) both}
 .o3{top:780px;font-size:56px;color:#fff6dc;opacity:0;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+.o4{top:872px;font-size:42px;color:var(--gold-hi);opacity:0;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+.o4 span{margin-left:18px;font-size:26px;color:#fff6dc}
+.scene.on .o4{animation:rise .8s 4.3s both}
 .scene.on .o3{animation:rise .8s 3.4s both}
 
-/* ---------- 四把鑰匙對齊耶穌的降生 ---------- */
+/* ---------- 四個線索對上耶穌的降生 ---------- */
 .beams{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
 .beam{fill:none;stroke:#ffd86b;stroke-width:9;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;opacity:0;
   filter:drop-shadow(0 0 10px rgba(255,214,110,.95));transition:stroke-dashoffset 1.1s ease .15s,opacity .3s}
@@ -439,7 +445,7 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
 @keyframes roadglow{50%{filter:brightness(1.7) drop-shadow(0 0 12px rgba(255,214,110,.9))}}
 @keyframes endping{50%{transform:scale(1.35)}}
 
-/* ---------- 寶盒縫隙透出的光：封條越少，光越亮 ---------- */
+/* ---------- 寶盒縫隙透出的光：找到的線索越多，光越亮 ---------- */
 #box .leak{opacity:0;transition:opacity .8s}
 [data-keys="1"] #box .leak{opacity:.25}
 [data-keys="2"] #box .leak{opacity:.45}
@@ -564,6 +570,43 @@ cite{display:block;font-style:normal;font-family:var(--round);font-weight:400}
   border:5px solid rgba(255,255,255,.65);box-shadow:inset 0 -6px 0 rgba(0,0,0,.1),0 8px 0 #b5761a,0 22px 44px rgba(0,0,0,.45)}
 .cr-msg.show{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both}
 
+/* ---------- 開場：奇妙的救恩計畫（三句一句一句出來，四把鑰匙是還沒發現的線索） ---------- */
+.in1,.in2{font-size:54px;line-height:1.55;color:#fff6dc;opacity:0;text-shadow:0 3px 14px rgba(0,0,0,.75)}
+.in1{top:180px}
+.in2{top:300px}
+.inkeys{top:500px;display:flex;justify-content:center;gap:36px}
+.inkeys svg{width:280px;height:112px;opacity:0;filter:grayscale(1) brightness(1.3)}
+.in3{top:680px;font-size:66px;line-height:1.35;-webkit-text-stroke-width:8px;opacity:0}
+.scene.on .in1{animation:rise .8s .2s both}
+[data-s="intro"].s1 .in2{animation:rise .8s both}
+[data-s="intro"].s1 .inkeys svg{animation:keyhint .7s both}
+[data-s="intro"].s1 .inkeys svg:nth-child(2){animation-delay:.25s}
+[data-s="intro"].s1 .inkeys svg:nth-child(3){animation-delay:.5s}
+[data-s="intro"].s1 .inkeys svg:nth-child(4){animation-delay:.75s}
+@keyframes keyhint{from{opacity:0;transform:translateY(24px) scale(.8)}to{opacity:.55;transform:none}}
+[data-s="intro"].s2 .in3{animation:pop .8s cubic-bezier(.3,1.4,.5,1) both}
+
+/* ---------- 一個重要的問題：耶穌來了，跟我的生命有什麼關係？ ---------- */
+.scene[data-s="life"]{background:radial-gradient(90% 80% at 50% 40%,#2c3478,#141a42 70%)}
+.lf-kick{top:118px;opacity:0}
+.lf-kick span{display:inline-block;padding:6px 28px;border-radius:999px;font-size:34px;color:var(--ink);background:var(--gold);
+  border:4px solid rgba(255,255,255,.6);box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.lf-q{top:180px;font-size:80px;line-height:1.25;opacity:0}
+.scene.on .lf-kick{animation:rise .6s .1s both}
+.scene.on .lf-q{animation:pop .8s .35s cubic-bezier(.3,1.4,.5,1) both}
+.lf-cards{position:absolute;left:0;right:0;top:486px;display:flex;justify-content:center;gap:34px}
+.lf{position:relative;width:400px;padding:70px 18px 26px;text-align:center;color:var(--ink);opacity:0;
+  background:#fff6dc;border:5px solid var(--a);border-radius:32px;
+  box-shadow:inset -10px -12px 0 rgba(0,0,0,.05),inset 10px 10px 0 rgba(255,255,255,.7),0 14px 0 rgba(0,0,0,.28),0 28px 44px rgba(0,0,0,.42)}
+.lf.show{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both}
+.lf i{position:absolute;left:50%;top:-54px;width:108px;height:108px;margin-left:-54px;border-radius:50%;display:grid;place-items:center;
+  background:#fff6dc;border:5px solid var(--a);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.lf i svg{width:72px;height:72px}
+.lf b{display:block;font-weight:400;font-size:38px;line-height:1.45}
+.lf-foot{top:800px;font-size:64px;color:var(--gold-hi);opacity:0;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+.lf-foot span{display:block;margin-top:4px;font-size:28px;color:#fff6dc}
+.lf-foot.show{animation:pop .8s cubic-bezier(.3,1.4,.5,1) both}
+
 /* ---------- 對齊的最後一句：新約第一句話 ---------- */
 .pair .mt{margin:12px 0 0;text-align:center;font-size:36px;line-height:1.5}
 .pair .mt mark{padding:0 8px;border-radius:8px;background:#fbeaa8;color:var(--ink)}
@@ -686,6 +729,7 @@ html.pv #stage,html.pv .rotate{display:none!important}
       <radialGradient id="glowg"><stop offset="0" stop-color="#fff7d1"/><stop offset=".5" stop-color="#ffd86b" stop-opacity=".6"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient>
 
       <filter id="soft" x="-20%" y="-400%" width="140%" height="900%"><feGaussianBlur stdDeviation="5"/></filter>
+      <filter id="litglow" x="-60%" y="-40%" width="220%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#ffd86b" flood-opacity="1"/></filter>
 
       <!-- 四個記號 -->
       <symbol id="i-rainbow" viewBox="0 0 100 100"><g fill="none" stroke-width="6.4">
@@ -868,8 +912,16 @@ html.pv #stage,html.pv .rotate{display:none!important}
   <!-- 0 開場 -->
   <section class="scene" data-s="title">
     <svg class="logo" viewBox="0 0 1500 240" role="img" aria-label="四把金鑰匙"><text x="750" y="190" text-anchor="middle">四把金鑰匙</text></svg>
-    <p class="c t-sub">闖關找鑰匙，打開應許寶盒！</p>
+    <p class="c t-sub">一起發現神應許的線索！</p>
     <p class="c t-go">按 → 出發</p>
+  </section>
+
+  <!-- 開場：奇妙的救恩計畫（三句，一句一句出來） -->
+  <section class="scene" data-s="intro">
+    <p class="c in1">在很久很久以前，神就開始了一個奇妙的救恩計畫。</p>
+    <p class="c in2">在這段漫長的故事裡，神留下了四個重要的線索，<br>就像四把金色的鑰匙。</p>
+    <div class="c inkeys"></div>
+    <p class="c ttl in3">今天，讓我們一起走進聖經，<br>看看這些線索究竟指向誰！</p>
   </section>
 
   <!-- 挪亞：洪水與方舟 -->
@@ -941,18 +993,19 @@ html.pv #stage,html.pv .rotate{display:none!important}
 
   <!-- 寶盒還打不開 -->
   <section class="scene" data-s="locked">
-    <h2 class="c ttl l1">四把鑰匙都找到了！</h2>
+    <h2 class="c ttl l1">四個線索都找到了！</h2>
     <p class="c l0">全班一起喊：「寶盒，打開！」</p>
-    <p class="c l2">可是……寶盒還是打不開！</p>
-    <p class="c l3">因為神應許的那一位，還沒有來。</p>
+    <p class="c l2">可是……寶盒還是沒有打開！</p>
+    <p class="c l3">神要按祂的時間，成就祂的應許。</p>
   </section>
 
-  <!-- 四百年的安靜 -->
+  <!-- 漫長的等候 -->
   <section class="scene" data-s="wait" data-state="ready">
     <div class="c w-ready">
-      <p>先知說完這些話以後，</p>
-      <p>整整<b>四百年</b>，沒有新的先知。</p>
-      <p class="w-hint">我們一起安靜 10 秒……</p>
+      <h2 class="ttl w-t">漫長的等候</h2>
+      <p>在舊約最後的先知與耶穌降生之間，</p>
+      <p>人們經歷了<b>數百年</b>的等待。</p>
+      <p class="w-hint">我們一起安靜等候 10 秒……</p>
     </div>
     <div class="c cd">10</div>
     <div class="w-star"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-bethlehem"/></svg></div>
@@ -963,12 +1016,13 @@ html.pv #stage,html.pv .rotate{display:none!important}
   <section class="scene" data-s="open">
     <div class="rays"></div>
     <div class="flash"></div>
-    <p class="c o1">寶盒裡是……</p>
+    <p class="c o1">時候到了……</p>
     <h2 class="c ttl o2">耶穌！</h2>
-    <p class="c o3">神應許的那一位，降生了！</p>
+    <p class="c o3">耶穌基督來到我們當中！</p>
+    <p class="c o4">以馬內利：神與我們同在！<span>馬太福音 1:23</span></p>
   </section>
 
-  <!-- 四把鑰匙對齊耶穌的降生 -->
+  <!-- 四個線索對上耶穌的降生 -->
   <section class="scene" data-s="align">
     <svg class="beams" viewBox="0 0 1920 1080" aria-hidden="true">
       <path class="beam" d="M384 192C500 192 540 300 636 300"/>
@@ -995,6 +1049,19 @@ html.pv #stage,html.pv .rotate{display:none!important}
     <div class="c ekeys"></div>
   </section>
 
+  <!-- 一個重要的問題：耶穌來了，跟我的生命有什麼關係？ -->
+  <section class="scene" data-s="life">
+    <p class="c lf-kick"><span>一個重要的問題</span></p>
+    <h2 class="c ttl lf-q">耶穌來了，<br>跟我的生命有什麼關係？</h2>
+    <div class="lf-cards">
+      <div class="lf" style="--a:#f2705e"><i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-rainbow"/></svg></i><b>神說到做到，<br>我可以放心信靠祂。</b></div>
+      <div class="lf" style="--a:#5b9cf8"><i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></i><b>信耶穌，<br>我成為神的孩子。</b></div>
+      <div class="lf" style="--a:#2fb8a5"><i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-tablets"/></svg></i><b>耶穌來救我，<br>赦免我的罪。</b></div>
+      <div class="lf" style="--a:#a074f2"><i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-crown"/></svg></i><b>耶穌是我的王，<br>我要一生跟隨祂。</b></div>
+    </div>
+    <p class="c lf-foot">以馬內利：神與我同在！<span>馬太福音 1:23</span></p>
+  </section>
+
   <!-- 方舟有多長 -->
   <section class="scene" data-s="size">
     <h2 class="c ttl sz-t">方舟有多長？</h2>
@@ -1016,7 +1083,7 @@ html.pv #stage,html.pv .rotate{display:none!important}
       <div class="nm"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-heart"/></svg><b>永在的父</b><span>雙手抱住自己</span></div>
       <div class="nm"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-dove"/></svg><b>和平的君</b><span>雙手合起來放胸口</span></div>
     </div>
-    <p class="c nm-foot">祂要坐在大衛的寶座上，直到永遠！<span>以賽亞書 9:7　跟第四把鑰匙接起來了！</span></p>
+    <p class="c nm-foot">祂要坐在大衛的寶座上，直到永遠！<span>以賽亞書 9:7　跟第四個線索接起來了！</span></p>
   </section>
 
   <!-- 七百年前的預言 -->
@@ -1228,10 +1295,10 @@ fit();
 
 /* ---------- 內容 ---------- */
 var K = [null,
-  {no: '第一把金鑰匙', name: '彩虹', who: '挪亞', icon: 'rainbow', verse: '不再有洪水毀壞地了。', ref: '創世記 9:11', seal: '彩虹封條，撕掉了！'},
-  {no: '第二把金鑰匙', name: '星星', who: '亞伯拉罕', icon: 'star', verse: '數算眾星……你的後裔將要如此。', ref: '創世記 15:5', seal: '星星封條，撕掉了！'},
-  {no: '第三把金鑰匙', name: '石版', who: '摩西', icon: 'tablets', verse: '我是耶和華你的神，曾將你從埃及地為奴之家領出來。', ref: '出埃及記 20:2', seal: '石版封條，撕掉了！'},
-  {no: '第四把金鑰匙', name: '王冠', who: '大衛', icon: 'crown', verse: '你的國位也必堅定，直到永遠。', ref: '撒母耳記下 7:16', seal: '最後一條封條，撕掉了！'}
+  {no: '第一個應許線索', name: '彩虹', who: '挪亞', icon: 'rainbow', verse: '不再有洪水毀壞地了。', ref: '創世記 9:11', seal: '彩虹的線索，亮起來了！'},
+  {no: '第二個應許線索', name: '星星', who: '亞伯拉罕', icon: 'star', verse: '數算眾星……你的後裔將要如此。', ref: '創世記 15:5', seal: '星星的線索，亮起來了！'},
+  {no: '第三個應許線索', name: '石版', who: '摩西', icon: 'tablets', verse: '我是耶和華你的神，曾將你從埃及地為奴之家領出來。', ref: '出埃及記 20:2', seal: '石版的線索，亮起來了！'},
+  {no: '第四個應許線索', name: '王冠', who: '大衛', icon: 'crown', verse: '你的國位也必堅定，直到永遠。', ref: '撒母耳記下 7:16', seal: '王冠的線索，亮起來了！'}
 ];
 
 var ROAD = [
@@ -1242,7 +1309,7 @@ var ROAD = [
   {x: 924, name: '摩西', era: '耶穌前1400年', icon: 'tablets'},
   {x: 1132, name: '大衛', era: '耶穌前1000年', icon: 'crown'},
   {x: 1340, name: '以賽亞', era: '耶穌前700年', icon: 'scroll'},
-  {x: 1548, name: '四百年', era: '沒有新先知', icon: 'hourglass'},
+  {x: 1548, name: '漫長等候', era: '數百年', icon: 'hourglass'},
   {x: 1756, name: '耶穌', era: '應許成就', icon: 'bethlehem', end: true}
 ];
 var ROAD_LEN = 1646;
@@ -1250,14 +1317,16 @@ var ROAD_LEN = 1646;
 /* 字卡項目：['p', 文字]、['ask', 問句]、['big', 大字]、['c', 小字]、['v', 經文, 出處]；最後加 'L' 表示「按一下才出現」 */
 var STEPS = [
   {t: '開場｜應許寶盒', scene: 'title', ch: 0, keys: 0,
-    say: '（指畫面上的寶盒）今天這裡有一個「應許寶盒」，被四條封條封住了。要打開它，需要四把金鑰匙。鑰匙就藏在今天的故事裡，要仔細聽才找得到喔！'},
+    say: '（指畫面上的寶盒）這是「應許寶盒」，上面有四個記號：彩虹、星星、石版、王冠。它們是神留下的應許線索，今天我們要一個一個發現它們！寶盒什麼時候會打開呢？故事最後就知道。'},
+  {t: '開場｜奇妙的救恩計畫', scene: 'intro', ch: 0, keys: 0,
+    say: '在很久很久以前，神就開始了一個奇妙的救恩計畫。\n（按 →）在這段漫長的故事裡，神留下了四個重要的線索，就像四把金色的鑰匙。\n（按 →）今天，讓我們一起走進聖經，看看這些線索究竟指向誰！'},
   {t: '#00 上禮拜，耶穌降生了', scene: 'story', ch: 0, keys: 0, bg: '00', glow: [46, 30],
     cap: [['p', '上禮拜，我們看到耶穌降生了！'], ['p', '神的兒子道成肉身，降生為人，躺在馬槽裡。'], ['ask', '★ 耶穌為什麼要降生到世界上？'], ['big', '神好幾千年前就應許了！', 'L']],
-    say: '先看這張圖，記得嗎？上禮拜我們看到：耶穌是神的兒子，祂永遠都是神。可是祂願意謙卑自己，道成肉身，降生為人，躺在馬槽裡。「道成肉身」就是：神的兒子成為真正的人，住在我們中間。耶穌是真正的神，也是真正的人。\n★ 快問快答：耶穌為什麼要降生到世界上？（等一兩個回答，再按 →）\n你們知道嗎？耶穌降生，不是突然決定的。神在好幾千年前就應許了，而且說了一次又一次。今天我們就倒帶回去，把神的應許一個一個找出來。（約 1:14；腓 2:6-8）'},
+    say: '先看這張圖，記得嗎？上禮拜我們看到：耶穌是神的兒子，祂永遠都是神。可是祂願意謙卑自己，道成肉身，降生為人，躺在馬槽裡。「道成肉身」就是：神的兒子成為真正的人，住在我們中間。耶穌是真正的神，也是真正的人。\n★ 快問快答：耶穌為什麼要降生到世界上？（等一兩個回答，再按 →）\n你們知道嗎？耶穌降生，不是突然決定的。神在好幾千年前就應許了，而且說了一次又一次。今天我們就倒帶回去，把神留下的應許線索一個一個找出來。（約 1:14；腓 2:6-8）'},
 
   {t: '#01 應許之路', scene: 'story', ch: 1, keys: 0, bg: '01', glow: [50, 26], flag: 'road',
-    cap: [['p', '你看這條金色的路，一直走到好遠好遠……'], ['big', '應許之路！'], ['p', '路上，神與人立了四個約，就是四把金鑰匙。'], ['ask', '路的盡頭是什麼？走完就知道！']],
-    say: '你看這條路，金色的，彎彎曲曲，一直走到好遠好遠，盡頭有一顆好亮的星星。這條路叫做「應許之路」。（指畫面下方那條路）\n聖經分成哪兩大部分？（舊約、新約）「約」是神主動與人立的約：神應許了，就一定做到。今天我們走舊約這一段，路上神與人立了四個很重要的約，就是四把金鑰匙。路的盡頭是什麼？走完就知道。'},
+    cap: [['p', '你看這條金色的路，一直走到好遠好遠……'], ['big', '應許之路！'], ['p', '路上，神主動與人立約，留下四個應許的線索。'], ['ask', '這些線索指向誰？走完就知道！']],
+    say: '你看這條路，金色的，彎彎曲曲，一直走到好遠好遠，盡頭有一顆好亮的星星。這條路叫做「應許之路」。（指畫面下方那條路）\n聖經分成哪兩大部分？（舊約、新約）「約」是神主動與人立的約：神應許了，就一定做到。今天我們走舊約這一段，路上神主動與人立了四個很重要的約，留下四個應許的線索，就像四把金鑰匙。這些線索指向誰？走完就知道。'},
   {t: '#02 起點：美好的世界（可略）', scene: 'story', ch: 1, keys: 0, bg: '02', spark: true,
     cap: [['p', '路的起點，在很久很久以前。'], ['p', '神創造了好美的世界，一切都「甚好」。']],
     say: '（時間不夠可以直接按過去）路的起點在很久很久以前。神創造了一個好美的世界：有河、有花、有小鹿。神看著一切都「甚好」。那時候，人和神好親近。（創 1:31；2:8-10）'},
@@ -1267,7 +1336,7 @@ var STEPS = [
 
   {t: '#04 神要挪亞造方舟', scene: 'story', ch: 2, keys: 0, bg: '04', glow: [50, 18],
     cap: [['p', '地上的人越來越壞，神很難過。'], ['p', '只有挪亞在神眼前蒙恩，神要他造一艘大船。'], ['big', '「我要與你立約。」', 'L'], ['c', '這是聖經裡第一次出現「約」這個字！', 'L']],
-    say: '過了很多年，地上的人越來越壞，到處欺負人、打架，神很難過。只有一個人在神眼前蒙恩，他叫挪亞，他與神同行。神對他說：「你要造一艘大船，叫方舟。（按 →）我要與你立約。」這是聖經裡第一次出現「約」這個字！'},
+    say: '過了很多年，地上的人越來越壞，到處欺負人、打架，神很難過。只有一個人在神眼前蒙恩，他叫挪亞，他與神同行。神對他說：「你要造一艘大船，叫方舟。（按 →）我要與你立約。」這是聖經裡第一次出現「約」這個字，是神主動要跟人立約！'},
   {t: '第一關｜方舟有多大？', scene: 'quiz', ch: 2, keys: 0,
     q: {tag: '第一關｜方舟有多大？', q: '方舟要長 300 肘，有多長？', sub: '一肘＝手肘到中指尖',
       opts: [['像一間教室', 'class'], ['像一台遊覽車', 'bus'], ['比一個足球場還長', 'field', 1]],
@@ -1289,9 +1358,9 @@ var STEPS = [
     q: {tag: '鑰匙問題｜彩虹', q: '神跟挪亞立了什麼約？',
       opts: [['以後天天下大雨', 'raincloud'], ['不再用洪水毀滅大地', 'land', 1], ['每個人送一艘船', 'boat']],
       why: '神說：以後不再有洪水毀壞地了。'},
-    say: '★ 鑰匙問題：神跟挪亞立了什麼約？優先請還沒發言的孩子回答，說「不會再淹水」也算對，點孩子選的答案。\n答對的孩子請上台，下一步讓他來按（遙控器、空白鍵或點一下螢幕都可以）。'},
-  {t: '第一把鑰匙：彩虹', scene: 'key', ch: 2, keys: 0, k: 1,
-    say: '請上台的孩子按一下：寶盒上的彩虹封條撕掉了！\n全班一起唸：「不再有洪水毀壞地了。」（創 9:11）看畫面下方，挪亞這一站寫著「很久以前」。\n再按 → 鑰匙會飛進右上角收好。'},
+    say: '★ 鑰匙問題：神跟挪亞立了什麼約？優先請還沒發言的孩子回答，說「不會再淹水」也算對，點孩子選的答案。\n答對的孩子請上台，下一步讓他來按，點亮彩虹線索（遙控器、空白鍵或點一下螢幕都可以）。'},
+  {t: '第一個線索：彩虹', scene: 'key', ch: 2, keys: 0, k: 1,
+    say: '請上台的孩子按一下，點亮寶盒上的彩虹線索！\n全班一起唸：「不再有洪水毀壞地了。」（創 9:11）看畫面下方，挪亞這一站寫著「很久以前」。\n再按 → 鑰匙會飛進右上角收好。'},
 
   {t: '#06 亞伯蘭', scene: 'story', ch: 3, keys: 1, bg: '06', spark: true,
     cap: [['p', '又過了很多年，神揀選了一個人，叫亞伯蘭。'], ['p', '有一天晚上，神帶他走到帳棚外面……']],
@@ -1308,9 +1377,9 @@ var STEPS = [
     q: {tag: '鑰匙問題｜星星', q: '神應許亞伯拉罕什麼？',
       opts: [['一千隻駱駝', 'camel'], ['後代像星星一樣多', 'stars', 1], ['一大片蘋果園', 'apple']],
       why: '後代像星星那麼多，萬國都要因他的後代得福！'},
-    say: '★ 鑰匙問題：神應許亞伯拉罕什麼？（後代像星星一樣多、作多國的父、賜給他一塊地，都算對）\n答對的孩子請上台，下一步讓他來按，撕掉星星封條。'},
-  {t: '第二把鑰匙：星星', scene: 'key', ch: 3, keys: 1, k: 2,
-    say: '請上台的孩子按一下，撕掉星星封條！\n全班一起唸：「數算眾星……你的後裔將要如此。」（創 15:5）畫面下方，亞伯拉罕這一站是「耶穌前 2000 年」。\n再按 → 鑰匙飛進右上角。'},
+    say: '★ 鑰匙問題：神應許亞伯拉罕什麼？（後代像星星一樣多、作多國的父、賜給他一塊地，都算對）\n答對的孩子請上台，下一步讓他來按，點亮星星線索。'},
+  {t: '第二個線索：星星', scene: 'key', ch: 3, keys: 1, k: 2,
+    say: '請上台的孩子按一下，點亮星星線索！\n全班一起唸：「數算眾星……你的後裔將要如此。」（創 15:5）畫面下方，亞伯拉罕這一站是「耶穌前 2000 年」。\n再按 → 鑰匙飛進右上角。'},
 
   {t: '#08 老鷹的翅膀（可略）', scene: 'story', ch: 4, keys: 2, bg: '08', glow: [52, 14], fx: 'eagle',
     cap: [['p', '亞伯拉罕的後代越來越多，成了以色列人。'], ['p', '他們在埃及當奴隸，神派摩西帶他們出來。'], ['v', '我如鷹將你們背在翅膀上，帶來歸我。', '出埃及記 19:4']],
@@ -1332,9 +1401,9 @@ var STEPS = [
     q: {tag: '鑰匙問題｜石版', q: '神先做了什麼，才給他們十誡？',
       opts: [['先把他們從埃及救出來', 'sea', 1], ['先叫他們把規矩守好', 'list']],
       why: '神先救他們，再教他們怎樣生活。'},
-    say: '★ 鑰匙問題：神先做了什麼，才給他們十誡？（把他們從埃及救出來）\n答對的孩子請上台，下一步讓他來按，撕掉石版封條。'},
-  {t: '第三把鑰匙：石版', scene: 'key', ch: 4, keys: 2, k: 3,
-    say: '請上台的孩子按一下，撕掉石版封條！\n全班一起唸：「我是耶和華你的神，曾將你從埃及地為奴之家領出來。」（出 20:2）字比較長，老師陪著一起唸。畫面下方，摩西這一站是「耶穌前 1400 年」。\n再按 → 鑰匙飛進右上角。'},
+    say: '★ 鑰匙問題：神先做了什麼，才給他們十誡？（把他們從埃及救出來）\n答對的孩子請上台，下一步讓他來按，點亮石版線索。'},
+  {t: '第三個線索：石版', scene: 'key', ch: 4, keys: 2, k: 3,
+    say: '請上台的孩子按一下，點亮石版線索！\n全班一起唸：「我是耶和華你的神，曾將你從埃及地為奴之家領出來。」（出 20:2）字比較長，老師陪著一起唸。畫面下方，摩西這一站是「耶穌前 1400 年」。\n再按 → 鑰匙飛進右上角。'},
 
   {t: '#10 大衛王', scene: 'story', ch: 5, keys: 3, bg: '10', glow: [78, 20],
     cap: [['p', '好幾百年後，以色列有一位有名的王：大衛。'], ['p', '他小時候是放羊的，神立他作王。'], ['p', '有一天大衛想：「我要為神蓋一間房子！」']],
@@ -1351,30 +1420,30 @@ var STEPS = [
     q: {tag: '鑰匙問題｜王冠', q: '神應許大衛什麼？',
       opts: [['一棟最大的宮殿', 'palace'], ['他的家要出一位永遠的王', 'crown', 1], ['一千隻羊', 'sheep']],
       why: '大衛的家，要出一位永遠的王！'},
-    say: '★ 鑰匙問題：神應許大衛什麼？（他的家要出一位永遠的王）\n答對的孩子請上台，下一步讓他來按，撕掉最後一條封條。'},
-  {t: '第四把鑰匙：王冠', scene: 'key', ch: 5, keys: 3, k: 4,
-    say: '請上台的孩子按一下，撕掉最後一條封條！\n全班一起唸：「你的國位也必堅定，直到永遠。」（撒下 7:16）畫面下方，大衛這一站是「耶穌前 1000 年」。\n再按 → 鑰匙飛進右上角。'},
+    say: '★ 鑰匙問題：神應許大衛什麼？（他的家要出一位永遠的王）\n答對的孩子請上台，下一步讓他來按，點亮王冠線索。'},
+  {t: '第四個線索：王冠', scene: 'key', ch: 5, keys: 3, k: 4,
+    say: '請上台的孩子按一下，點亮王冠線索！\n全班一起唸：「你的國位也必堅定，直到永遠。」（撒下 7:16）畫面下方，大衛這一站是「耶穌前 1000 年」。\n再按 → 鑰匙飛進右上角。'},
 
-  {t: '#12 寶盒還打不開', scene: 'locked', ch: 6, keys: 4,
-    say: '四條封條都撕掉了！全班一起喊：「寶盒，打開！」喊完按 →，寶盒會抖一抖……還是打不開！\n因為神應許的那一位，還沒有來。'},
+  {t: '#12 寶盒還沒打開', scene: 'locked', ch: 6, keys: 4,
+    say: '四個線索都找到了！全班一起喊：「寶盒，打開！」喊完按 →，寶盒抖一抖……還是沒有打開！\n寶盒不是靠我們打開的。神應許的救主還沒有來，神要按祂的時間，成就祂的應許。'},
   {t: '#12 先知以賽亞', scene: 'story', ch: 6, keys: 4, bg: '12', glow: [68, 26],
     cap: [['p', '後來，神派了很多先知對大家說話。'], ['p', '耶穌降生前大約七百年，以賽亞寫下：'], ['v', '因有一嬰孩為我們而生；有一子賜給我們。', '以賽亞書 9:6', 'L']],
     say: '後來神派了很多先知對大家說話，其中一位叫以賽亞。在耶穌降生前大約七百年，他寫下了一段很驚人的話：（按 →）\n「因有一嬰孩為我們而生；有一子賜給我們。」\n（畫面下方的路走到以賽亞：耶穌前 700 年）'},
   {t: '#12 一個嬰孩，四個名字', scene: 'names', ch: 6, keys: 4, bg: '12',
-    say: '這個嬰孩有四個名字，跟我做動作記起來！每按一次 → 出現一個：\n奇妙策士（手指點點頭）、全能的神（雙手舉起比力氣）、永在的父（雙手抱住自己）、和平的君（雙手合起來放胸口）。再快一次！\n最後按 →：以賽亞還說，這個孩子要坐在大衛的寶座上，直到永遠。跟第四把鑰匙接起來了！（賽 9:6-7）'},
+    say: '這個嬰孩有四個名字，跟我做動作記起來！每按一次 → 出現一個：\n奇妙策士（手指點點頭）、全能的神（雙手舉起比力氣）、永在的父（雙手抱住自己）、和平的君（雙手合起來放胸口）。再快一次！\n最後按 →：以賽亞還說，這個孩子要坐在大衛的寶座上，直到永遠。跟第四個線索接起來了！（賽 9:6-7）'},
   {t: '#13 七百年前的預言', scene: 'spoil', ch: 6, keys: 4, bg: '13',
     say: '神還藉著先知說了好多預言，在耶穌降生前好幾百年，就先告訴大家救主要怎樣來！老師唸亮起來的那張，全班搶答，再按 → 翻牌。\n預言一：伯利恆，耶穌降生的地方（你看圖的後面，那個小城就是伯利恆）。\n預言二：童女馬利亞懷孕，生下耶穌。以馬內利的意思是「神與我們同在」。\n預言三：神差來的救主，是「神的羔羊」，願意為我們受苦。（點到為止）\n最後按 →：神藉先知說的話，後來一句一句都應驗了。'},
 
-  {t: '#14 四百年的安靜', scene: 'wait', ch: 7, keys: 4,
-    say: '先知說完這些話以後，就再也沒有新的先知了。整整四百年，沒有人再聽到神新的話。\n請助教關燈、拉上窗簾（有怕黑的孩子就留一盞小燈）。按 → 開始，全班安靜 10 秒，一點聲音都不出。\n10 秒後出現一顆星：「在黑暗中行走的百姓，看見了大光。」'},
+  {t: '#14 漫長的等候', scene: 'wait', ch: 7, keys: 4,
+    say: '漫長的等候：在舊約最後的先知與耶穌降生之間，人們經歷了數百年的等待。\n請助教關燈、拉上窗簾（有怕黑的孩子就留一盞小燈）。按 → 開始，全班安靜等候 10 秒，一點聲音都不出。\n10 秒後出現一顆星：「在黑暗中行走的百姓，看見了大光。」（賽 9:2）'},
   {t: '#14 他們一直抬頭看', scene: 'story', ch: 7, keys: 4, bg: '14', glow: [79, 14],
-    cap: [['p', '才 10 秒就好久，他們等了四百年！'], ['p', '可是他們沒有放棄，一直抬頭看，一直等。'], ['big', '我們來打開寶盒！', 'L']],
-    say: '才 10 秒就好久，對不對？他們等了四百年。可是你看這些人，他們沒有放棄，一直抬頭看，一直等。\n（燈先不要開）四把鑰匙都找齊了。（按 →）我們來打開寶盒！請四位拿過鑰匙的孩子上台站在螢幕前，全班一起倒數「3、2、1，打開！」喊到「打開」時按 →。'},
+    cap: [['p', '才 10 秒就好久，他們等了好幾百年！'], ['p', '他們還沒有看見神所應許的救主，'], ['p', '但神並沒有忘記祂的應許。'], ['p', '即使我們還沒有看見，', 'L'], ['big', '神仍然在工作！', 'L']],
+    say: '才 10 秒就好久，對不對？他們等了好幾百年。他們還沒有看見神所應許的救主，但神並沒有忘記祂的應許。你看這些人，一直抬頭看，一直等。\n（按 →）即使我們還沒有看見，神仍然在工作！\n（燈先不要開）神會按祂的時間成就應許。時候到了，會發生什麼事呢？按 → 打開寶盒。'},
 
-  {t: '#15 寶盒裡的光', scene: 'open', ch: 8, keys: 4,
-    say: '（燈還暗著）寶盒打開了，光照出來！四把鑰匙打開的寶盒裡，是誰？（讓孩子喊「耶穌！」）\n神應許的那一位，降生了！（開燈）'},
-  {t: '四把鑰匙對上耶穌的降生', scene: 'align', ch: 8, keys: 4, a: 0,
-    say: '原來，神的應許一個一個都實現在耶穌身上！耶穌降生的時候，天使來報好消息。我們一句一句聽，看看對上哪一把鑰匙。'},
+  {t: '#15 時候到了：耶穌基督來到我們當中', scene: 'open', ch: 8, keys: 4,
+    say: '（燈還暗著）時候到了！神按祂的時間成就了應許，寶盒打開了，光照出來！裡面是誰？（讓孩子喊「耶穌！」）\n「及至時候滿足，神就差遣他的兒子，為女子所生。」耶穌基督來到我們當中！祂的名字叫以馬內利，就是「神與我們同在」。（加 4:4；太 1:23）（開燈）'},
+  {t: '四個線索，都指向耶穌的降生', scene: 'align', ch: 8, keys: 4, a: 0,
+    say: '原來，神的應許一個一個都在耶穌身上成就了！耶穌降生的時候，天使來報好消息。我們一句一句聽，看看對上哪一個線索。'},
   {t: '對齊｜彩虹', scene: 'align', ch: 8, keys: 4, a: 1,
     say: '先唸左邊「從前」那一句，再按 → 讓光連到耶穌。\n彩虹：神不放棄這個世界。耶穌降生那一夜，一大群天使讚美神：「在地上平安歸與他所喜悅的人！」神不放棄這個世界，耶穌帶著平安來了！'},
   {t: '對齊｜星星', scene: 'align', ch: 8, keys: 4, a: 2,
@@ -1383,17 +1452,19 @@ var STEPS = [
     say: '石版：神先把以色列人從埃及救出來。天使在夢中對約瑟說：「你要給他起名叫耶穌，因他要將自己的百姓從罪惡裡救出來。」「耶穌」這個名字的意思就是「神拯救」，祂來救我們脫離罪！'},
   {t: '對齊｜王冠', scene: 'align', ch: 8, keys: 4, a: 4,
     say: '王冠：神應許大衛，他的國位直到永遠。天使對馬利亞說：「主神要把他祖大衛的位給他……他的國也沒有窮盡。」那位直到永遠的王降生了，就是耶穌！（下禮拜的故事會再講到天使對馬利亞說的這句話）'},
-  {t: '四把鑰匙都指向耶穌', scene: 'align', ch: 8, keys: 4, a: 5,
-    say: '聖經說：「神的應許，不論有多少，在基督都是是的。」神答應過的每一件事，在耶穌身上都說「是！」這條路走了兩千多年，神一次都沒有忘記。\n（按 →）新約聖經的第一句話就是：「亞伯拉罕的後裔，大衛的子孫，耶穌基督……」今天的兩把鑰匙，就寫在新約的第一句話裡！'},
+  {t: '四個線索都指向耶穌', scene: 'align', ch: 8, keys: 4, a: 5,
+    say: '聖經說：「神的應許，不論有多少，在基督都是是的。」神答應過的每一件事，在耶穌身上都說「是！」這條路走了兩千多年，神一次都沒有忘記。\n（按 →）新約聖經的第一句話就是：「亞伯拉罕的後裔，大衛的子孫，耶穌基督……」今天的兩個線索，就寫在新約的第一句話裡！'},
   {t: '一起喊', scene: 'end', ch: 8, keys: 4, bg: '15',
-    say: '我們一起大聲說：「天父的應許，永不落空！耶穌來了！」可以喊三次，一次比一次大聲！'},
+    say: '我們一起大聲說：「天父的應許，永不落空！耶穌來了！」可以喊三次，一次比一次大聲！\n（按 → 一個重要的問題）'},
+  {t: '一個重要的問題', scene: 'life', ch: 8, keys: 4,
+    say: '一個重要的問題：耶穌來了，跟我的生命有什麼關係？（先讓孩子說說看，再按 →）\n每按一次出現一張，可以先問「這是哪一個線索？」\n彩虹：神說到做到，我可以放心信靠祂的應許。\n星星：萬國都因耶穌得福，信耶穌的人都成為神的孩子。（約 1:12）\n石版：神從前救以色列人出埃及，耶穌來救我，赦免我的罪。（太 1:21）\n王冠：耶穌是永遠的王，我要一生跟隨祂。\n最後按 →：祂的名字叫以馬內利，就是「神與我們同在」。等候的時候，我們不放棄禱告；我們也學天父，答應的事認真做到。（太 1:23）\n可以一起說：「主耶穌，謝謝祢來到我們當中！」'},
   {t: '接下來的手作：紙黏土紀念手環', scene: 'craft', ch: 8, keys: 4,
-    say: '故事講完了，接下來是手作時間！今天的四把鑰匙，再加上耶穌為我們立的「新約」，一共五個約。我們要用紙黏土把它們做成紀念手環，戴在手上。\n每按一次 → 串上一顆珠子。按之前先問：「下一顆是誰的約？」讓孩子搶答（第五顆是新的，老師直接介紹）。\n① 挪亞・彩虹：神應許不再用洪水毀滅全地，並以彩虹為記號。（創 9:8-17）\n② 亞伯拉罕・自由創作：神應許賜福給他，他的後裔如天上的星星。（創 12:1-3；15:5）\n③ 摩西・石版：神賜下律法，教導百姓如何跟隨祂。（出 19-24 章）\n④ 大衛・王冠：神應許大衛，他的國位必堅立，直到永遠。（撒下 7:8-16）\n⑤ 新約・自由創作：耶穌為我們捨命，使我們的罪得赦免，與神建立新的關係。（路 22:19-20；耶 31:31-34）\n最後按 →：上帝主動愛我們，與人立約，並信實地成就祂的應許！彩虹、石版、王冠老師已經先做好了，星星和新約要你們自己創作。'}
+    say: '故事講完了，接下來是手作時間！今天找到的四個線索，再加上耶穌為我們立的「新約」，一共五個約。我們要用紙黏土把它們做成紀念手環，戴在手上。\n每按一次 → 串上一顆珠子。按之前先問：「下一顆是誰的約？」讓孩子搶答（第五顆是新的，老師直接介紹）。\n① 挪亞・彩虹：神應許不再用洪水毀滅全地，並以彩虹為記號。（創 9:8-17）\n② 亞伯拉罕・自由創作：神應許賜福給他，他的後裔如天上的星星。（創 12:1-3；15:5）\n③ 摩西・石版：神賜下律法，教導百姓如何跟隨祂。（出 19-24 章）\n④ 大衛・王冠：神應許大衛，他的國位必堅立，直到永遠。（撒下 7:8-16）\n⑤ 新約・自由創作：耶穌為我們捨命，使我們的罪得赦免，與神建立新的關係。（路 22:19-20；耶 31:31-34）\n最後按 →：上帝主動愛我們，與人立約，並信實地成就祂的應許！彩虹、石版、王冠老師已經先做好了，星星和新約要你們自己創作。'}
 ];
 
 /* 四個約，各自對上耶穌降生時天使報的好消息 */
 var ALIGN = [
-  {head: '四把鑰匙，都對上耶穌的降生！', sub: '耶穌降生的時候，天使來報好消息。<br>一句一句聽，看看對上哪一把鑰匙！'},
+  {head: '四個線索，都指向耶穌的降生！', sub: '耶穌降生的時候，天使來報好消息。<br>一句一句聽，看看對上哪一個線索！'},
   {concl: '神不放棄這個世界，耶穌帶著平安來了！',
     then: {who: '很久很久以前，神對挪亞說：', q: '不再有洪水毀壞地了。', ref: '創世記 9:11'},
     now: {who: '耶穌降生那一夜，一大群天使讚美神：', q: '在地上平安歸與他所喜悅的人！', ref: '路加福音 2:14'}},
@@ -1406,7 +1477,7 @@ var ALIGN = [
   {concl: '直到永遠的王降生了，就是耶穌！',
     then: {who: '耶穌降生前約一千年，神對大衛說：', q: '你的國位也必堅定，直到永遠。', ref: '撒母耳記下 7:16'},
     now: {who: '天使對馬利亞說：', q: '主神要把他祖大衛的位給他……他的國也沒有窮盡。', ref: '路加福音 1:32-33'}},
-  {head: '四把鑰匙，都指向耶穌！', verse: '神的應許，不論有多少，在基督都是是的。', ref: '哥林多後書 1:20',
+  {head: '四個線索，都指向耶穌！', verse: '神的應許，不論有多少，在基督都是是的。', ref: '哥林多後書 1:20',
     sub: '這條路走了兩千多年，神一次都沒有忘記。',
     mt: '新約第一句話：「<mark>亞伯拉罕</mark>的後裔，<mark>大衛</mark>的子孫，耶穌基督的家譜」'}
 ];
@@ -1515,6 +1586,7 @@ ROAD.forEach(function(r, ch){
     el.innerHTML = keySvg(k) + '<p><b>' + K[k].name + '</b><span>' + K[k].who + '</span></p>';
   });
   $('.ekeys').innerHTML = keySvg(1) + keySvg(2) + keySvg(3) + keySvg(4);
+  $('.inkeys').innerHTML = keySvg(1) + keySvg(2) + keySvg(3) + keySvg(4);
 })();
 /* 故事圖（2560 寬的高解析度版）在背景依序先載好，換頁時就不用等 */
 (function(){
@@ -1600,7 +1672,7 @@ function render(){
 function setKeys(n){
   stage.dataset.keys = n;
   slotEls.forEach(function(el, i){ el.classList.toggle('got', i < n); });
-  sealEls.forEach(function(el, i){ el.classList.toggle('gone', i < n); el.classList.remove('tear'); });
+  sealEls.forEach(function(el, i){ el.classList.toggle('lit', i < n); el.classList.remove('light'); });
 }
 var bgImgs = $$('.bg img'), bgCur = null, bgFront = 0;
 function setBg(id){
@@ -1698,6 +1770,17 @@ var R = {}, ABC = 'ABC';
 
 R.title = function(){ later(SFX.thud, 1450); };
 
+/* 開場：第一句先出來，按一下出第二句和四把鑰匙（還沒發現的線索），再按一下出第三句 */
+R.intro = function(s, sec){
+  var n = 0;
+  sec.classList.remove('s1', 's2');
+  hook = {next: function(){
+    if (n === 0) { sec.classList.add('s1'); n = 1; SFX.shimmer(); return true; }
+    if (n === 1) { sec.classList.add('s2'); n = 2; SFX.bell(); return true; }
+    return false;
+  }};
+};
+
 /* 字卡：一行一行出現；標了 'L' 的要老師再按一下才出現 */
 function bigSize(t){ var n = t.length; return n <= 9 ? '' : n <= 13 ? ' m' : n <= 16 ? ' s' : ' xs'; }
 function caption(el, s){
@@ -1782,19 +1865,19 @@ R.key = function(s, sec){
   $('.bigkey', sec).innerHTML = keySvg(s.k);
   $('.kname', sec).textContent = k.name;
   $('.kverse', sec).innerHTML = '「' + k.verse + '」<cite>' + k.ref + '</cite>';
-  /* 封條由答對、上台的孩子按一下撕掉 */
-  var sm = $('.sealmsg', sec), torn = false;
-  sm.textContent = '按一下，撕掉封條！';
+  /* 線索由答對、上台的孩子按一下點亮 */
+  var sm = $('.sealmsg', sec), lit = false;
+  sm.textContent = '按一下，點亮線索！';
   sm.classList.remove('show');
   restart(sm, 'ask');
   restart($('.kcol', sec));
   later(SFX.key, 300);
   hook = {next: function(){
-    if (torn) return false;
-    torn = true;
+    if (lit) return false;
+    lit = true;
     var seal = sealEls[s.k - 1];
-    if (seal) seal.classList.add('tear');
-    SFX.tear();
+    if (seal) seal.classList.add('lit', 'light');
+    SFX.shimmer();
     later(SFX.ok, 350);
     mood('yay');
     sm.textContent = k.seal;
@@ -2058,6 +2141,23 @@ R.craft = function(s, sec){
 };
 
 R.end = function(){ later(SFX.fanfare, 700); later(function(){ shower(3800); }, 1500); };
+
+/* 一個重要的問題：先讓孩子回答，再每按一次出現一張，最後「以馬內利」 */
+R.life = function(s, sec){
+  var cards = $$('.lf', sec), foot = $('.lf-foot', sec), n = 0;
+  cards.forEach(function(c){ c.classList.remove('show'); });
+  foot.classList.remove('show');
+  hook = {next: function(){
+    if (n < cards.length) { cards[n].classList.add('show'); n++; SFX.key(); return true; }
+    if (!foot.classList.contains('show')) {
+      foot.classList.add('show');
+      SFX.bell();
+      later(function(){ confetti(960, 840, 40); }, 200);
+      return true;
+    }
+    return false;
+  }};
+};
 
 /* ---------- 講者畫面：另開一個視窗看台詞，用 BroadcastChannel 跟投影畫面同步 ---------- */
 var PV = /[?&]presenter\b/.test(location.search);
