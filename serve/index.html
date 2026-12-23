@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hope Kids 台中分部 · 服事表</title>
-<meta name="description" content="Hope Kids 台中分部服事表：選自己的名字，看這週什麼時間要做什麼，以及接下來三週的月份班表。">
+<meta name="description" content="Hope Kids 台中分部服事表：選自己的名字，看這週什麼時間要做什麼，以及這個月和下個月的月份班表。">
 <meta property="og:title" content="Hope Kids 台中分部 · 服事表">
-<meta property="og:description" content="選自己的名字，看這週的服事細流和接下來三週的班表。">
+<meta property="og:description" content="選自己的名字，看這週的服事細流和月份班表。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
@@ -233,6 +233,9 @@
   .wk.empty p{margin:6px 0 0; color:var(--ink-2);}
   .mm{background:var(--card); border:2px solid var(--sun); border-radius:20px; overflow:hidden; margin-bottom:14px; box-shadow:0 12px 26px rgba(242,169,0,.22);}
   .mm h2{margin:0; padding:12px 16px; background:var(--sun); color:var(--sun-ink); font-size:1.1rem; font-weight:900;}
+  .mm h2 small{font-size:.8rem; font-weight:700; margin-left:8px; opacity:.85;}
+  .mm li.on{background:#fff2c4; box-shadow:inset 6px 0 0 var(--sun-deep); border-top-color:#fbe3a0;}
+  .mm li.on span{font-weight:900; color:var(--sun-ink);}
   .mm ul{list-style:none; margin:0; padding:6px 0;}
   .mm li{display:grid; grid-template-columns:82px 1fr; gap:10px; padding:9px 16px; border-top:1px solid #fbf1d9;}
   .mm li:first-child{border-top:0;}
@@ -571,10 +574,12 @@
     return out;
   }
 
+  const weekLabel = w => String(w.label || "").replace(/\s*\d{1,2}\/\d{1,2}\s*$/, "");   // 「第四週 12/27」→「第四週」
+
   function weekHTML(w) {
     const name = state.name;
-    const label = String(w.label || "").replace(/\s*\d{1,2}\/\d{1,2}\s*$/, "");
-    const head = `<div class="wk-head"><span class="wk-when">${esc(w.when)}</span><b>${esc(md(w.date))}</b><span class="wd">（${esc(w.weekday)}）</span>${label ? `<span class="lbl">${esc(label)}</span>` : ""}</div>`;
+    const label = weekLabel(w);
+    const head = `<div class="wk-head">${w.when ? `<span class="wk-when">${esc(w.when)}</span>` : ""}<b>${esc(md(w.date))}</b><span class="wd">（${esc(w.weekday)}）</span>${label ? `<span class="lbl">${esc(label)}</span>` : ""}</div>`;
     if (!w.found) return `<article class="wk empty">${head}<p>這週的班表還沒排好。</p></article>`;
     const row = r => `<div class="r${name && r.people.includes(name) ? " is-me" : ""}"><dt>${esc(r.role)}</dt><dd>${
       r.people.length ? r.people.map(p => `<span class="p${p === name ? " me" : ""}">${esc(p)}</span>`).join("") : esc(r.text)}</dd></div>`;
@@ -588,18 +593,33 @@
       ${blocks.join("")}</article>`;
   }
 
+  // 月份班表：本週起這個月剩下的週次＋下個月分頁的每一週（週數不固定），依月份分段
   function renderMonth() {
     const d = state.data, name = state.name;
     let summary = "";
     if (name) {
+      let on = 0;
       const rows = d.weeks.map(w => {
         const roles = w.found ? rolesOf(w, name) : [];
-        return `<li><b>${esc(md(w.date))}<small>${esc(w.when)}</small></b><span class="${roles.length ? "" : "none"}">${
+        if (roles.length) on++;
+        return `<li class="${roles.length ? "on" : ""}"><b>${esc(md(w.date))}<small>${esc(w.when || weekLabel(w))}</small></b><span class="${roles.length ? "" : "none"}">${
           roles.length ? roles.map(esc).join("、") : (w.found ? "沒有排到" : "班表還沒排好")}</span></li>`;
       }).join("");
-      summary = `<section class="mm" aria-label="${esc(name)} 接下來三週"><h2>${esc(name)} 接下來三週</h2><ul>${rows}</ul></section>`;
+      summary = `<section class="mm" aria-label="${esc(name)} 接下來的服事"><h2>${esc(name)} 接下來的服事<small>${d.weeks.length} 週裡有 ${on} 週</small></h2><ul>${rows}</ul></section>`;
     }
-    $("#v-month").innerHTML = `${summary}<div class="weeks">${d.weeks.map(weekHTML).join("")}</div>`;
+    const months = [];
+    d.weeks.forEach(w => {
+      const [y, m] = w.date.split("/");
+      let g = months.find(x => x.key === y + m);
+      if (!g) months.push(g = { key: y + m, label: `${+m} 月`, weeks: [] });
+      g.weeks.push(w);
+    });
+    const colors = ["c-sun", "c-teal", "c-coral"];
+    $("#v-month").innerHTML = summary + months.map((g, i) => `
+      <section class="mon ${colors[i % colors.length]}">
+        <h2 class="sec-tab">${esc(g.label)}<small>${g.weeks.length} 週</small></h2>
+        <div class="weeks">${g.weeks.map(weekHTML).join("")}</div>
+      </section>`).join("");
   }
 
   // ---------- 切換 ----------
