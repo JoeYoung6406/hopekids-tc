@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hope Kids 台中分部 · 服事表</title>
+<meta name="description" content="Hope Kids 台中分部服事表：選自己的名字，看這週什麼時間要做什麼，以及接下來三週的月份班表。">
+<meta property="og:title" content="Hope Kids 台中分部 · 服事表">
+<meta property="og:description" content="選自己的名字，看這週的服事細流和接下來三週的班表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sun:#ffc33b; --sun-deep:#f2a900; --sun-soft:#fff0c6; --sun-ink:#5a4200;
+    --ink:#4a3b22; --ink-2:#6b5733; --muted:#a08d6a;
+    --bg:#fffdf6; --card:#ffffff; --line:#f3e6c8;
+    --coral:#ff7a59; --coral-soft:#ffe3da; --coral-ink:#a63a22;
+    --teal:#2bb3a3; --teal-soft:#d5f2ee; --teal-ink:#17695f;
+    --shadow:0 10px 26px rgba(242,169,0,.16);
+    --bar-h:64px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%; scroll-padding-top:calc(var(--bar-h) + 12px);}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Noto Sans TC",system-ui,"Microsoft JhengHei",sans-serif;
+    background:radial-gradient(900px 420px at 50% -120px,#fff3d1,transparent 72%),var(--bg);
+    min-height:100dvh; line-height:1.5;
+  }
+  button{font:inherit; color:inherit;}
+  .page{max-width:560px; margin:0 auto; padding:18px 18px 48px;}
+  .crumb{font-size:.88rem; font-weight:700;}
+  .crumb a{color:var(--ink-2); text-decoration:none; display:inline-flex; align-items:center; min-height:44px;}
+  .crumb a:hover{color:var(--ink);}
+
+  /* ---------- 標題＋服事票 ---------- */
+  .head{margin:2px 0 16px;}
+  .brand{display:flex; align-items:center; gap:10px; margin:0 0 4px;}
+  .brand .hk{font-family:"Chewy","Noto Sans TC",cursive; color:var(--sun-deep); font-size:1.35rem; line-height:1;}
+  .badge-tc{font-weight:900; font-size:.78rem; color:#fff; background:var(--ink); padding:3px 11px; border-radius:999px; transform:rotate(-2deg);}
+  h1{font-size:2.1rem; font-weight:900; margin:0 0 12px; letter-spacing:.02em; line-height:1.15;}
+  .ticket{
+    position:relative; display:grid; grid-template-columns:1fr auto; align-items:center;
+    background:var(--sun); color:var(--sun-ink); border-radius:20px; padding:14px 18px;
+    box-shadow:0 12px 26px rgba(242,169,0,.28);
+  }
+  /* 票根的兩個缺口 */
+  .ticket::before,.ticket::after{
+    content:""; position:absolute; right:118px; width:20px; height:20px; border-radius:50%; background:var(--bg);
+  }
+  .ticket::before{top:-10px;} .ticket::after{bottom:-10px;}
+  .ticket .day{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;}
+  .ticket .day b{font-size:2.4rem; font-weight:900; line-height:1; font-variant-numeric:tabular-nums; letter-spacing:.01em;}
+  .ticket .day span{font-weight:900; font-size:1rem;}
+  .ticket .upd{display:block; font-size:.78rem; font-weight:700; opacity:.78; margin-top:6px;}
+  .ticket .stub{width:110px; border-left:2px dashed rgba(90,66,0,.38); padding-left:16px; margin-left:12px;}
+  .ticket .stub small{display:block; font-size:.74rem; font-weight:700; opacity:.8;}
+  .ticket .stub b{display:block; font-size:1.45rem; font-weight:900; font-variant-numeric:tabular-nums; line-height:1.15;}
+  .notice{margin:12px 0 0; padding:10px 14px; border-radius:14px; background:#fff; border:1.5px dashed var(--sun-deep); font-size:.88rem; font-weight:500;}
+
+  /* ---------- 選名字 ---------- */
+  .who{background:var(--card); border:1.5px solid var(--line); border-radius:20px; padding:16px; box-shadow:var(--shadow); margin-bottom:14px;}
+  .who label{display:block; font-weight:900; font-size:1.05rem; margin-bottom:8px;}
+  .who input{
+    width:100%; font:inherit; font-size:1rem; padding:11px 14px; min-height:46px;
+    border:1.5px solid var(--line); border-radius:14px; background:#fffcf3; color:var(--ink);
+  }
+  .who input:focus{outline:3px solid var(--sun); outline-offset:1px; border-color:var(--sun-deep);}
+  .chip-h{font-size:.8rem; font-weight:700; color:var(--ink-2); margin:14px 0 8px;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    min-height:44px; padding:8px 15px; border-radius:999px; cursor:pointer;
+    border:1.5px solid var(--line); background:#fff; font-weight:700; font-size:.95rem;
+    transition:transform .12s ease, border-color .12s, background-color .12s;
+  }
+  .chip.serving{border-color:#f6d27a; background:#fffaeb;}
+  .chip:hover{border-color:var(--sun-deep); transform:translateY(-1px);}
+  .chip:focus-visible{outline:3px solid var(--sun-deep); outline-offset:2px;}
+  .chip[hidden],.chips[hidden],.chip-h[hidden],.more-btn[hidden]{display:none;}
+  .more-btn{
+    margin-top:12px; min-height:44px; padding:8px 16px; border-radius:999px; cursor:pointer;
+    border:1.5px dashed #e8cf8f; background:transparent; font-weight:700; font-size:.92rem; color:var(--ink-2);
+  }
+  .more-btn:hover{border-color:var(--sun-deep); color:var(--ink);}
+  .more-btn:focus-visible{outline:3px solid var(--sun-deep); outline-offset:2px;}
+  .nomatch{font-size:.88rem; color:var(--ink-2); margin:12px 2px 0;}
+
+  /* ---------- 黏在上方的切換列 ---------- */
+  .bar{
+    position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:10px;
+    padding:10px 0; margin:0 0 6px; background:rgba(255,253,246,.94);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  }
+  .seg{flex:1; display:flex; background:#fff0c6; border-radius:14px; padding:4px; gap:4px;}
+  .seg button{
+    flex:1; border:0; background:transparent; min-height:40px; padding:8px 10px; border-radius:10px;
+    font-weight:900; font-size:.98rem; cursor:pointer; color:var(--sun-ink);
+  }
+  .seg button[aria-selected="true"]{background:#fff; color:var(--ink); box-shadow:0 2px 8px rgba(242,169,0,.28);}
+  .seg button:focus-visible{outline:3px solid var(--sun-deep); outline-offset:1px;}
+  .me-pill{
+    flex:none; display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:6px 8px 6px 14px;
+    border-radius:999px; border:1.5px solid var(--sun-deep); background:#fff; font-weight:900; cursor:pointer; max-width:46%;
+  }
+  .me-pill .nm{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .me-pill .x{font-size:.76rem; font-weight:700; color:var(--ink-2); background:var(--sun-soft); border-radius:999px; padding:3px 9px; white-space:nowrap;}
+  .me-pill.empty{border-style:dashed; color:var(--ink-2); padding-right:14px;}
+  .me-pill:focus-visible{outline:3px solid var(--sun-deep); outline-offset:2px;}
+
+  /* ---------- 共用小元件 ---------- */
+  .p{display:inline-block; padding:2px 10px; border-radius:999px; background:#fff7e0; border:1px solid #f6e3b0; font-weight:700; font-size:.9rem; line-height:1.6;}
+  .p.me{background:var(--sun); border-color:var(--sun-deep); color:var(--sun-ink);}
+  .p.all{background:#fff; border-style:dashed; color:var(--ink-2);}
+  .p.none{background:#fff; border:1px dashed #e2c98f; color:var(--muted); font-weight:500;}
+  .tag{display:inline-block; font-size:.7rem; font-weight:900; padding:2px 8px; border-radius:7px; vertical-align:middle; white-space:nowrap;}
+  .tag.par{background:var(--teal-soft); color:var(--teal-ink);}
+  .tag.live{background:var(--coral); color:#fff;}
+  .tag.me{background:var(--sun); color:var(--sun-ink);}
+  .tag.warn{background:var(--coral-soft); color:var(--coral-ink);}
+  .sec-tab{
+    display:inline-flex; align-items:center; gap:7px; font-weight:900; font-size:.95rem; color:#fff;
+    padding:6px 16px; border-radius:12px 12px 12px 3px; transform:rotate(-1.4deg);
+    box-shadow:0 4px 10px rgba(0,0,0,.12); margin:22px 0 12px 4px;
+  }
+  .c-teal .sec-tab{background:var(--teal);} .c-sun .sec-tab{background:var(--sun); color:var(--sun-ink);} .c-coral .sec-tab{background:var(--coral);}
+  .sec-tab small{font-weight:700; font-size:.78rem; opacity:.9;}
+
+  /* ---------- 我的服事 ---------- */
+  .mine{background:var(--card); border:2px solid var(--sun); border-radius:20px; overflow:hidden; box-shadow:0 12px 26px rgba(242,169,0,.22); margin-bottom:16px;}
+  .mine-head{background:var(--sun); color:var(--sun-ink); padding:14px 16px 12px;}
+  .mine-head h2{margin:0; font-size:1.25rem; font-weight:900; line-height:1.3;}
+  .mine-meta{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px;}
+  .mine-meta .pill{background:#fff; border-radius:999px; padding:3px 11px; font-weight:900; font-size:.85rem;}
+  .switch{margin-left:auto; display:inline-flex; align-items:center; gap:8px; font-size:.82rem; font-weight:700; cursor:pointer; min-height:36px;}
+  .switch input{appearance:none; -webkit-appearance:none; width:38px; height:22px; border-radius:999px; background:rgba(90,66,0,.25); position:relative; cursor:pointer; margin:0; transition:background-color .15s;}
+  .switch input::after{content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff; transition:transform .15s;}
+  .switch input:checked{background:var(--ink);}
+  .switch input:checked::after{transform:translateX(16px);}
+  .switch input:focus-visible{outline:3px solid var(--ink); outline-offset:2px;}
+  .agenda{list-style:none; margin:0; padding:6px 0;}
+  .agenda li a{display:grid; grid-template-columns:56px 1fr; gap:10px; padding:10px 16px; text-decoration:none; color:inherit; border-top:1px solid #fbf1d9;}
+  .agenda li:first-child a{border-top:0;}
+  .agenda li a:hover,.agenda li a:focus-visible{background:#fffaeb; outline:none;}
+  .agenda li a:focus-visible{box-shadow:inset 0 0 0 3px var(--sun-deep);}
+  .agenda .tm{font-weight:900; font-variant-numeric:tabular-nums; font-size:1.02rem;}
+  .agenda .tm small{display:block; font-size:.72rem; color:var(--muted); font-weight:700;}
+  .agenda .ag-main{min-width:0;}
+  .agenda .ag-role{font-weight:900;}
+  .agenda .ag-seg{color:var(--ink-2); font-size:.86rem; margin-left:6px;}
+  .agenda .ag-with{display:block; font-size:.84rem; color:var(--ink-2); margin-top:2px;}
+  .agenda .ag-guide{display:block; font-size:.88rem; color:var(--ink-2); margin-top:4px; white-space:pre-line;}
+  .agenda .tag{margin-left:6px;}
+  .agenda li.common a{padding-top:7px; padding-bottom:7px;}
+  .agenda li.common .ag-role{font-weight:700; color:var(--ink-2);}
+  .agenda li.common .tm{color:var(--muted); font-size:.92rem;}
+  .mine-empty{padding:16px; margin:0;}
+  .mine-empty p{margin:0 0 10px;}
+  .btn{
+    display:inline-flex; align-items:center; min-height:44px; padding:8px 16px; border-radius:12px; cursor:pointer;
+    border:1.5px solid var(--sun-deep); background:#fff; font-weight:900; text-decoration:none; color:var(--ink);
+  }
+  .btn:focus-visible{outline:3px solid var(--sun-deep); outline-offset:2px;}
+
+  /* ---------- 時間索引 ---------- */
+  .index-h{font-size:.82rem; font-weight:700; color:var(--ink-2); margin:4px 2px 8px;}
+  .index{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px; margin:0 -18px; padding-left:18px; padding-right:18px; scrollbar-width:thin; list-style:none;}
+  .index a{
+    display:inline-flex; align-items:baseline; gap:6px; white-space:nowrap; text-decoration:none; color:inherit;
+    padding:8px 13px; min-height:40px; border-radius:999px; background:#fff; border:1.5px solid var(--line); font-size:.86rem; font-weight:700;
+  }
+  .index a b{font-variant-numeric:tabular-nums; font-weight:900;}
+  .index a.mine-on{background:var(--sun-soft); border-color:var(--sun);}
+  .index a.live-on{border-color:var(--coral);}
+  .index a:focus-visible{outline:3px solid var(--sun-deep); outline-offset:1px;}
+
+  /* ---------- 細流 ---------- */
+  .flow ol{list-style:none; margin:0; padding:0; position:relative;}
+  .flow ol::before{content:""; position:absolute; left:33px; top:10px; bottom:10px; border-left:2px dashed #f1d88f;}
+  .slot{
+    position:relative; display:grid; grid-template-columns:58px 1fr; gap:12px;
+    background:var(--card); border:1.5px solid var(--line); border-radius:18px;
+    padding:14px 14px 12px; margin-bottom:12px; box-shadow:var(--shadow);
+    transition:box-shadow .2s, border-color .2s;
+  }
+  .slot .when b{display:block; font-size:1.12rem; font-weight:900; font-variant-numeric:tabular-nums; line-height:1.15;}
+  .slot .when small{display:block; font-size:.76rem; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums;}
+  .slot h3{margin:0 0 8px; font-size:1.05rem; font-weight:900; line-height:1.35;}
+  .slot h3 .tag{margin-left:6px;}
+  .slot.is-me{border-color:var(--sun-deep); box-shadow:0 0 0 3px rgba(255,195,59,.5), var(--shadow);}
+  .slot.is-live{border-color:var(--coral);}
+  .slot.flash{animation:flash 1.3s ease;}
+  @keyframes flash{0%,40%{box-shadow:0 0 0 6px rgba(255,122,89,.45), var(--shadow);} 100%{box-shadow:var(--shadow);}}
+  .tasks{list-style:none; margin:0; padding:0;}
+  .task{padding:8px 0; border-top:1px dashed #f3e6c8;}
+  .task:first-child{padding-top:0; border-top:0;}
+  .task-head{display:flex; flex-wrap:wrap; align-items:center; gap:6px;}
+  .role{font-size:.8rem; font-weight:900; padding:3px 9px; border-radius:8px; background:var(--sun-soft); color:#6b4e00;}
+  .c-teal .role{background:var(--teal-soft); color:var(--teal-ink);}
+  .c-coral .role{background:var(--coral-soft); color:var(--coral-ink);}
+  .task.is-me .role{outline:2px solid var(--sun-deep);}
+  .guide{margin:6px 0 0; font-size:.9rem; color:var(--ink-2); white-space:pre-line;}
+
+  /* ---------- 月份班表 ---------- */
+  .weeks{display:grid; gap:14px;}
+  .wk{background:var(--card); border:1.5px solid var(--line); border-radius:20px; padding:16px; box-shadow:var(--shadow);}
+  .wk.has-me{border-color:var(--sun-deep); box-shadow:0 0 0 3px rgba(255,195,59,.45), var(--shadow);}
+  .wk-head{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 8px; margin-bottom:8px;}
+  .wk-when{font-size:.8rem; font-weight:900; padding:3px 10px; border-radius:999px; background:var(--ink); color:#fff; align-self:center;}
+  .wk-head b{font-size:1.6rem; font-weight:900; font-variant-numeric:tabular-nums; line-height:1.1;}
+  .wk-head .wd{font-weight:900;}
+  .wk-head .lbl{margin-left:auto; font-size:.82rem; font-weight:700; color:var(--ink-2);}
+  .scr{margin:0 0 4px; font-size:.86rem; color:var(--ink-2);}
+  .scr span{font-weight:900; color:var(--ink); margin-right:6px;}
+  .wk h4{margin:14px 0 6px; font-size:.86rem; font-weight:900; display:flex; align-items:center; gap:8px;}
+  .wk h4::after{content:""; flex:1; border-top:1.5px dashed var(--line);}
+  .wk dl{margin:0; display:grid; gap:6px;}
+  .wk .r{display:grid; grid-template-columns:96px 1fr; gap:8px; align-items:start;}
+  .wk dt{font-size:.84rem; font-weight:700; color:var(--ink-2); padding-top:3px;}
+  .wk dd{margin:0; display:flex; flex-wrap:wrap; gap:5px;}
+  .wk .r.is-me dt{color:var(--ink); font-weight:900;}
+  .wk.empty p{margin:6px 0 0; color:var(--ink-2);}
+  .mm{background:var(--card); border:2px solid var(--sun); border-radius:20px; overflow:hidden; margin-bottom:14px; box-shadow:0 12px 26px rgba(242,169,0,.22);}
+  .mm h2{margin:0; padding:12px 16px; background:var(--sun); color:var(--sun-ink); font-size:1.1rem; font-weight:900;}
+  .mm ul{list-style:none; margin:0; padding:6px 0;}
+  .mm li{display:grid; grid-template-columns:82px 1fr; gap:10px; padding:9px 16px; border-top:1px solid #fbf1d9;}
+  .mm li:first-child{border-top:0;}
+  .mm li b{font-weight:900; font-variant-numeric:tabular-nums;}
+  .mm li b small{display:block; font-size:.72rem; color:var(--muted); font-weight:700;}
+  .mm .none{color:var(--muted);}
+
+  /* ---------- 狀態 ---------- */
+  .skel{height:120px; border-radius:18px; background:linear-gradient(90deg,#fff6dd 0%,#fffbef 50%,#fff6dd 100%); background-size:200% 100%; animation:sk 1.4s linear infinite; margin-bottom:12px;}
+  @keyframes sk{to{background-position:-200% 0;}}
+  .err{background:#fff; border:1.5px dashed var(--coral); border-radius:18px; padding:18px; text-align:center;}
+  .err p{margin:0 0 12px; font-weight:700;}
+  footer{text-align:center; margin-top:34px; color:var(--ink-2); font-size:.82rem;}
+  footer p{margin:4px 0;}
+  footer .hk{font-family:"Chewy",cursive; font-size:1.05rem; color:var(--sun-deep);}
+
+  /* ---------- 電腦版 ---------- */
+  @media (min-width:920px){
+    .page{max-width:1080px; padding:26px 32px 56px;}
+    .top.picking{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:22px; align-items:start;}
+    .top:not(.picking) .head{max-width:600px;}
+    .top .who{margin:0;}
+    .head{margin:0;}
+    h1{font-size:2.5rem;}
+    .bar{margin-top:10px;}
+    .seg{flex:none; width:380px;}
+    .me-pill{margin-left:auto;}
+    .week-grid{display:grid; grid-template-columns:340px minmax(0,1fr); gap:24px; align-items:start;}
+    .week-side{position:sticky; top:calc(var(--bar-h) + 10px); max-height:calc(100dvh - var(--bar-h) - 24px); overflow:auto; padding:2px 4px 12px 2px; scrollbar-width:thin;}
+    .index{display:block; overflow:visible; margin:0; padding:0;}
+    .index li{margin:0;}
+    .index a{display:flex; border-radius:12px; margin-bottom:6px; min-height:38px; white-space:normal;}
+    .index a b{flex:none; width:46px;}
+    .flow .sec-tab:first-child{margin-top:4px;}
+    .weeks{grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start;}
+  }
+  @media (max-width:380px){
+    .ticket .day b{font-size:2rem;}
+    .ticket .stub{width:96px;} .ticket::before,.ticket::after{right:104px;}
+    .wk .r{grid-template-columns:82px 1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="crumb"><a href="../">← 服事夥伴專區</a></nav>
+
+  <div class="top">
+    <header class="head">
+      <p class="brand"><span class="hk">Hope Kids</span><span class="badge-tc">台中分部</span></p>
+      <h1>服事表</h1>
+      <div class="ticket" id="ticket" aria-live="polite">
+        <div><div class="day"><b>—</b><span>讀取中</span></div></div>
+        <div class="stub"><small>Rally</small><b>--:--</b><small>Main Hall</small></div>
+      </div>
+      <div id="notice"></div>
+    </header>
+
+    <section class="who" id="who" aria-label="選擇名字">
+      <label for="q">我是</label>
+      <input id="q" type="search" placeholder="輸入或點選你的名字" autocomplete="off" enterkeyhint="go">
+      <div id="chips"></div>
+      <p class="nomatch" id="nomatch" hidden></p>
+    </section>
+  </div>
+
+  <div class="bar" id="bar">
+    <div class="seg" role="tablist" aria-label="切換">
+      <button role="tab" id="tab-week" aria-controls="v-week" aria-selected="true">本週服事</button>
+      <button role="tab" id="tab-month" aria-controls="v-month" aria-selected="false" tabindex="-1">月份班表</button>
+    </div>
+    <button class="me-pill empty" id="mePill" type="button">找我的任務</button>
+  </div>
+
+  <main>
+    <section id="v-week" role="tabpanel" aria-labelledby="tab-week">
+      <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+    </section>
+    <section id="v-month" role="tabpanel" aria-labelledby="tab-month" hidden></section>
+  </main>
+
+  <footer>
+    <p>每週三 10:00 跟著 LINE 推播一起更新</p>
+    <p>班表有問題，請找當週主責</p>
+    <p class="hk">Hope Kids</p>
+  </footer>
+  <noscript><p class="err">這一頁需要開啟 JavaScript 才能顯示服事表。</p></noscript>
+</div>
+
+<script>
+(() => {
+  // 資料由 hopekids-bot 每週三推播時產生（data/serve.json），來源是試算表「01 排班主控」與月份班表
+  const DATA_URL = "https://raw.githubusercontent.com/JoeYoung6406/hopekids-bot/main/data/serve.json";
+  const KEY = "hk-serve-name";
+  const WD = "日一二三四五六";
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const state = { data: null, name: "", view: location.hash === "#month" ? "month" : "week", showAll: true, showOthers: false, slots: [] };
+
+  // ---------- 時間工具（一律用台北時間） ----------
+  function tpNow() {
+    const p = {};
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+    return { date: `${p.year}/${p.month}/${p.day}`, hm: `${p.hour}:${p.minute}` };
+  }
+  const md = s => { const [, m, d] = String(s).split("/"); return `${+m}/${+d}`; };
+  function updatedText(iso) {
+    const m = /(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso || "");
+    if (!m) return "";
+    const wd = WD[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()];
+    return `${+m[2]}/${+m[3]}（${wd}）${m[4]}:${m[5]} 更新`;
+  }
+  const isLive = t => { const n = tpNow(); return n.date === state.data.date && t.start && t.end && t.start <= n.hm && n.hm < t.end; };
+
+  // ---------- 資料整理 ----------
+  const sectionOf = phase => /^結束/.test(phase || "") ? "結束" : (phase || "其他");
+  const colorOf = sec => /前置/.test(sec) ? "c-teal" : /結束/.test(sec) ? "c-coral" : "c-sun";
+  const isAllRole = r => /^(全體|all)$/i.test(r || "");
+
+  function buildSlots(tasks) {
+    const byKey = new Map(), order = [];
+    tasks.forEach((t, i) => {
+      const sec = sectionOf(t.phase);
+      const key = [sec, t.start, t.end, t.segment].join("|");
+      if (!byKey.has(key)) {
+        const s = { sec, start: t.start, end: t.end, time: t.time, segment: t.segment, tasks: [], parallel: false, first: i };
+        byKey.set(key, s); order.push(s);
+      }
+      const s = byKey.get(key);
+      s.tasks.push(t);
+      if (/平行/.test(t.phase)) s.parallel = true;
+    });
+    const secs = [];
+    order.forEach(s => { if (!secs.includes(s.sec)) secs.push(s.sec); });
+    let n = 0;
+    return secs.map(sec => {
+      const slots = order.filter(s => s.sec === sec)
+        .sort((a, b) => (a.start || "99").localeCompare(b.start || "99") || a.first - b.first);
+      slots.forEach(s => { s.id = "slot-" + (++n); s.tasks.forEach(t => { t._slot = s.id; }); });
+      return { sec, slots };
+    });
+  }
+
+  function allNames() {
+    const d = state.data;
+    return d.roster.concat((d.extra_names || []).filter(n => !d.roster.includes(n)));
+  }
+
+  function myDay(name) {
+    const tasks = state.data.tasks;
+    const mine = tasks.filter(t => t.people.includes(name));
+    const common = mine.length ? tasks.filter(t => t.all) : [];
+    const clash = new Set();
+    mine.forEach(a => mine.forEach(b => {
+      if (a === b || !a.start || !b.start) return;
+      const same = a.segment === b.segment && a.start === b.start && a.end === b.end;
+      if (!same && a.start < b.end && b.start < a.end) { clash.add(a); clash.add(b); }
+    }));
+    const items = mine.map(t => ({ t, own: true })).concat(common.map(t => ({ t, own: false })))
+      .sort((x, y) => (x.t.start || "99").localeCompare(y.t.start || "99") || (y.own - x.own));
+    return { mine, common, clash, items };
+  }
+
+  // ---------- 畫面：標題票 ----------
+  function renderTicket() {
+    const d = state.data;
+    $("#ticket").innerHTML = `
+      <div>
+        <div class="day"><b>${esc(md(d.date))}</b><span>（${esc(d.weekday)}）主日</span></div>
+        <span class="upd">${esc(updatedText(d.generated_at))}</span>
+      </div>
+      <div class="stub"><small>Rally</small><b>${esc(d.rally || "--:--")}</b><small>Main Hall 集合</small></div>`;
+    const today = tpNow().date;
+    $("#notice").innerHTML = today > d.date
+      ? `<p class="notice">這是 ${esc(md(d.date))} 的服事表。下一週的會在週三 10:00 跟著 LINE 推播更新。</p>` : "";
+  }
+
+  // ---------- 畫面：選名字 ----------
+  function renderPicker() {
+    const d = state.data;
+    const serving = new Set(d.tasks.flatMap(t => t.people));
+    const names = allNames();
+    const on = names.filter(n => serving.has(n)), off = names.filter(n => !serving.has(n));
+    const chip = (n, cls) => `<button type="button" class="chip ${cls}" data-name="${esc(n)}">${esc(n)}</button>`;
+    if (!on.length) state.showOthers = true;     // 這週沒有任何人有任務時，直接列出全部
+    $("#chips").innerHTML =
+      (on.length ? `<p class="chip-h">這週有服事（${on.length} 位）</p><div class="chips" data-g="on">${on.map(n => chip(n, "serving")).join("")}</div>` : "") +
+      (off.length ? `<p class="chip-h">其他夥伴（${off.length} 位）</p><div class="chips" data-g="off">${off.map(n => chip(n, "")).join("")}</div>
+        <button type="button" class="more-btn" id="moreBtn" aria-expanded="false">顯示其他夥伴（${off.length} 位）</button>` : "");
+    $("#who").hidden = !!state.name;
+    $(".top").classList.toggle("picking", !state.name);
+    filterChips();
+  }
+
+  // 沒打字時只列這週有服事的人（其他夥伴收起來）；打字時兩組一起搜尋
+  function filterChips() {
+    const q = $("#q").value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll(".chip").forEach(b => {
+      const other = b.parentElement.dataset.g === "off";
+      const hit = q ? b.dataset.name.toLowerCase().includes(q) : (!other || state.showOthers);
+      b.hidden = !hit; if (hit) shown++;
+    });
+    document.querySelectorAll(".chips").forEach(g => {
+      const any = [...g.children].some(c => !c.hidden);
+      g.hidden = !any; g.previousElementSibling.hidden = !any;
+    });
+    const more = $("#moreBtn");
+    if (more) more.hidden = !!q || state.showOthers;
+    const nm = $("#nomatch");
+    nm.hidden = !q || shown > 0;
+    if (q && !shown) nm.textContent = `找不到「${$("#q").value.trim()}」。名字要跟班表上的寫法一樣，或請主責把你加進夥伴名單。`;
+  }
+
+  function setName(name, focusTop) {
+    state.name = name || "";
+    try { name ? localStorage.setItem(KEY, name) : localStorage.removeItem(KEY); } catch (e) {}
+    const url = new URL(location.href);
+    name ? url.searchParams.set("name", name) : url.searchParams.delete("name");
+    history.replaceState(null, "", url);
+    renderAll();
+    if (name && focusTop) {
+      const target = state.view === "month" ? $("#v-month") : $("#v-week");
+      target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    }
+    if (!name) { $("#q").value = ""; filterChips(); $("#q").focus(); }
+  }
+
+  function renderPill() {
+    const b = $("#mePill");
+    if (state.name) {
+      b.className = "me-pill";
+      b.innerHTML = `<span class="nm">${esc(state.name)}</span><span class="x">換人</span>`;
+      b.setAttribute("aria-label", `目前是 ${state.name}，點一下換人`);
+    } else {
+      b.className = "me-pill empty";
+      b.textContent = "找我的任務";
+      b.setAttribute("aria-label", "選擇你的名字");
+    }
+  }
+
+  // ---------- 畫面：本週服事 ----------
+  function peopleHTML(t) {
+    if (t.all) return `<span class="p all">全體</span>`;
+    if (!t.people.length) return `<span class="p none">尚未安排</span>`;
+    return t.people.map(p => `<span class="p${p === state.name ? " me" : ""}">${esc(p)}</span>`).join("");
+  }
+
+  function slotHTML(s) {
+    const me = state.name && s.tasks.some(t => t.people.includes(state.name));
+    const live = s.tasks.some(isLive);
+    const tags = (me ? `<span class="tag me">有你</span>` : "") + (live ? `<span class="tag live">進行中</span>` : "") +
+      (s.parallel ? `<span class="tag par">平行進行</span>` : "");
+    const tasks = s.tasks.map(t => `
+      <li class="task${t.people.includes(state.name) ? " is-me" : ""}">
+        <div class="task-head">${isAllRole(t.role) ? "" : `<span class="role">${esc(t.role)}</span>`}${peopleHTML(t)}</div>
+        ${t.guide ? `<p class="guide">${esc(t.guide)}</p>` : ""}
+      </li>`).join("");
+    return `
+      <li class="slot${me ? " is-me" : ""}${live ? " is-live" : ""}" id="${s.id}" data-start="${esc(s.start)}" data-end="${esc(s.end)}">
+        <div class="when"><b>${esc(s.start || s.time)}</b>${s.end ? `<small>–${esc(s.end)}</small>` : ""}</div>
+        <div class="what"><h3>${esc(s.segment)}${tags}</h3><ul class="tasks">${tasks}</ul></div>
+      </li>`;
+  }
+
+  function mineHTML() {
+    const name = state.name;
+    if (!name) return "";
+    const day = myDay(name);
+    if (!day.mine.length) {
+      return `<section class="mine" aria-label="${esc(name)} 這週的服事">
+        <div class="mine-head"><h2>${esc(name)} 這週沒有排到服事</h2></div>
+        <div class="mine-empty"><p>可以看看接下來幾週有沒有排到你。</p>
+          <button class="btn" type="button" data-go="month">看月份班表</button></div>
+      </section>`;
+    }
+    const first = day.items.map(x => x.t.start).filter(Boolean).sort()[0] || "";
+    const rows = day.items.filter(x => x.own || state.showAll).map(({ t, own }) => {
+      if (!own) {
+        return `<li class="common"><a href="#${t._slot}"><span class="tm">${esc(t.start || t.time)}</span>
+          <span class="ag-main"><span class="ag-role">${esc(t.segment)}</span><span class="ag-seg">全體</span></span></a></li>`;
+      }
+      const mates = t.people.filter(p => p !== name);
+      const role = isAllRole(t.role) ? t.segment : t.role;
+      return `<li><a href="#${t._slot}"><span class="tm">${esc(t.start || t.time)}${t.end ? `<small>–${esc(t.end)}</small>` : ""}</span>
+        <span class="ag-main"><span class="ag-role">${esc(role)}</span>${role !== t.segment ? `<span class="ag-seg">${esc(t.segment)}</span>` : ""}${day.clash.has(t) ? `<span class="tag warn">同時段還有任務</span>` : ""}${isLive(t) ? `<span class="tag live">進行中</span>` : ""}
+          ${mates.length ? `<span class="ag-with">和 ${mates.map(esc).join("、")}</span>` : ""}
+          ${t.guide ? `<span class="ag-guide">${esc(t.guide)}</span>` : ""}</span></a></li>`;
+    }).join("");
+    return `<section class="mine" aria-label="${esc(name)} 這週的服事">
+      <div class="mine-head">
+        <h2>${esc(name)} 這週的服事</h2>
+        <div class="mine-meta">
+          <span class="pill">${day.mine.length} 項任務</span>
+          ${first ? `<span class="pill">${esc(first)} 到場</span>` : ""}
+          ${day.common.length ? `<label class="switch"><input type="checkbox" id="showAll" ${state.showAll ? "checked" : ""}>全體流程</label>` : ""}
+        </div>
+      </div>
+      <ol class="agenda">${rows}</ol>
+    </section>`;
+  }
+
+  function renderWeek() {
+    const groups = state.slots;
+    const index = groups.flatMap(g => g.slots).map(s => {
+      const me = state.name && s.tasks.some(t => t.people.includes(state.name));
+      const live = s.tasks.some(isLive);
+      return `<li><a href="#${s.id}" class="${me ? "mine-on" : ""}${live ? " live-on" : ""}"><b>${esc(s.start || s.time)}</b><span>${esc(s.segment)}</span></a></li>`;
+    }).join("");
+    const flow = groups.map(g => `
+      <div class="${colorOf(g.sec)}">
+        <h2 class="sec-tab">${esc(g.sec)}<small>${esc(g.slots[0].start)}–${esc(g.slots.reduce((m, s) => s.end > m ? s.end : m, ""))}</small></h2>
+        <ol>${g.slots.map(slotHTML).join("")}</ol>
+      </div>`).join("");
+    $("#v-week").innerHTML = `
+      <div class="week-grid">
+        <aside class="week-side">
+          ${mineHTML()}
+          <p class="index-h">${state.name ? "全部時段" : "點時間，跳到那個環節"}</p>
+          <ol class="index">${index}</ol>
+        </aside>
+        <div class="flow">${flow}</div>
+      </div>`;
+  }
+
+  // ---------- 畫面：月份班表 ----------
+  function rolesOf(w, name) {
+    const out = [];
+    (w.shared || []).forEach(r => { if (r.people.includes(name)) out.push(r.role); });
+    (w.groups || []).forEach(g => g.roles.forEach(r => {
+      if (r.people.includes(name)) out.push(g.label ? `${g.label}${r.role}` : r.role);
+    }));
+    return out;
+  }
+
+  function weekHTML(w) {
+    const name = state.name;
+    const label = String(w.label || "").replace(/\s*\d{1,2}\/\d{1,2}\s*$/, "");
+    const head = `<div class="wk-head"><span class="wk-when">${esc(w.when)}</span><b>${esc(md(w.date))}</b><span class="wd">（${esc(w.weekday)}）</span>${label ? `<span class="lbl">${esc(label)}</span>` : ""}</div>`;
+    if (!w.found) return `<article class="wk empty">${head}<p>這週的班表還沒排好。</p></article>`;
+    const row = r => `<div class="r${name && r.people.includes(name) ? " is-me" : ""}"><dt>${esc(r.role)}</dt><dd>${
+      r.people.length ? r.people.map(p => `<span class="p${p === name ? " me" : ""}">${esc(p)}</span>`).join("") : esc(r.text)}</dd></div>`;
+    const blocks = [];
+    if ((w.shared || []).length) blocks.push(`<h4>全場</h4><dl>${w.shared.map(row).join("")}</dl>`);
+    (w.groups || []).filter(g => g.roles.length).forEach(g => blocks.push(`<h4>${esc(g.label || "分組")}</h4><dl>${g.roles.map(row).join("")}</dl>`));
+    const mine = name && rolesOf(w, name).length;
+    return `<article class="wk${mine ? " has-me" : ""}">${head}
+      ${w.scripture ? `<p class="scr"><span>經文</span>${esc(w.scripture)}</p>` : ""}
+      ${w.slides ? `<p class="scr"><a href="${esc(w.slides)}" target="_blank" rel="noopener">投影片</a></p>` : ""}
+      ${blocks.join("")}</article>`;
+  }
+
+  function renderMonth() {
+    const d = state.data, name = state.name;
+    let summary = "";
+    if (name) {
+      const rows = d.weeks.map(w => {
+        const roles = w.found ? rolesOf(w, name) : [];
+        return `<li><b>${esc(md(w.date))}<small>${esc(w.when)}</small></b><span class="${roles.length ? "" : "none"}">${
+          roles.length ? roles.map(esc).join("、") : (w.found ? "沒有排到" : "班表還沒排好")}</span></li>`;
+      }).join("");
+      summary = `<section class="mm" aria-label="${esc(name)} 接下來三週"><h2>${esc(name)} 接下來三週</h2><ul>${rows}</ul></section>`;
+    }
+    $("#v-month").innerHTML = `${summary}<div class="weeks">${d.weeks.map(weekHTML).join("")}</div>`;
+  }
+
+  // ---------- 切換 ----------
+  function setView(view, focus) {
+    state.view = view;
+    const week = view === "week";
+    $("#tab-week").setAttribute("aria-selected", week); $("#tab-week").tabIndex = week ? 0 : -1;
+    $("#tab-month").setAttribute("aria-selected", !week); $("#tab-month").tabIndex = week ? -1 : 0;
+    $("#v-week").hidden = !week; $("#v-month").hidden = week;
+    history.replaceState(null, "", location.pathname + location.search + (week ? "" : "#month"));
+    if (focus) (week ? $("#tab-week") : $("#tab-month")).focus();
+  }
+
+  function renderAll() {
+    renderPill();
+    renderPicker();
+    renderWeek();
+    renderMonth();
+    setView(state.view);
+  }
+
+  function jump(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  }
+
+  // ---------- 事件 ----------
+  $("#q").addEventListener("input", filterChips);
+  $("#q").addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    const first = [...document.querySelectorAll(".chip")].find(b => !b.hidden);
+    if (first) setName(first.dataset.name, true);
+  });
+  document.addEventListener("click", e => {
+    const chip = e.target.closest(".chip");
+    if (chip) { setName(chip.dataset.name, true); return; }
+    if (e.target.closest("#moreBtn")) {
+      state.showOthers = true; filterChips();
+      const firstOther = document.querySelector('.chips[data-g="off"] .chip');
+      if (firstOther) firstOther.focus();
+      return;
+    }
+    const go = e.target.closest("[data-go]");
+    if (go) { setView(go.dataset.go); window.scrollTo({ top: $("#bar").offsetTop, behavior: reduced ? "auto" : "smooth" }); return; }
+    const a = e.target.closest('a[href^="#slot-"]');
+    if (a) { e.preventDefault(); jump(a.getAttribute("href").slice(1)); }
+  });
+  document.addEventListener("change", e => {
+    if (e.target.id === "showAll") { state.showAll = e.target.checked; renderWeek(); $("#showAll") && $("#showAll").focus(); }
+  });
+  $("#mePill").addEventListener("click", () => {
+    if (state.name) { setName(""); window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); }
+    else { window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); $("#q").focus({ preventScroll: true }); }
+  });
+  $("#tab-week").addEventListener("click", () => setView("week"));
+  $("#tab-month").addEventListener("click", () => setView("month"));
+  $(".seg").addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); setView(state.view === "week" ? "month" : "week", true); }
+  });
+
+  // 主日當天每分鐘更新「進行中」
+  setInterval(() => {
+    if (!state.data || tpNow().date !== state.data.date) return;
+    renderWeek();
+  }, 60000);
+
+  // ---------- 讀資料 ----------
+  async function load() {
+    try {
+      const bucket = Math.floor(Date.now() / 300000);   // 每 5 分鐘換一次，避開舊快取
+      const resp = await fetch(`${DATA_URL}?v=${bucket}`, { cache: "no-cache" });
+      if (!resp.ok) throw new Error(resp.status);
+      const data = await resp.json();
+      if (!data || !Array.isArray(data.tasks)) throw new Error("bad data");
+      state.data = data;
+      state.slots = buildSlots(data.tasks);
+      const names = allNames();
+      const fromUrl = new URL(location.href).searchParams.get("name");
+      let saved = ""; try { saved = localStorage.getItem(KEY) || ""; } catch (e) {}
+      state.name = [fromUrl, saved].find(n => n && names.includes(n)) || "";
+      renderTicket();
+      renderAll();
+    } catch (err) {
+      $("#ticket").querySelector(".day").innerHTML = "<b>—</b><span>讀不到資料</span>";
+      $("#v-week").innerHTML = `<div class="err"><p>服事表暫時讀不到，請稍後再重新整理。</p><button class="btn" type="button" onclick="location.reload()">重新整理</button></div>`;
+      $("#who").hidden = true;
+    }
+  }
+  load();
+})();
+</script>
+</body>
+</html>

@@ -433,13 +433,14 @@ window.addEventListener("error", e => {
   const KNOWN = {
     "hopekids-bot|.github/workflows/weekly.yml": { name: "小週", char: "週", role: "每週服事表推播", color: "#3b82f6",
       work: tpeRule((y, m, d, w) => w === 3, 10, 0), grace: 20, by: "clock", pat: "hopekids", line: true,
-      duty: "每週三早上把「當週服事表」整理成卡片，推播到 Hope Kids 服事群組。",
+      duty: "每週三早上從試算表「01 排班主控」整理出本週服事夥伴卡片，推播到 Hope Kids 服事群組，同時更新網站的服事表頁。",
       hours: "每週三 10:00，由 1F 打卡鐘準時叫醒。",
       manual: [
         "沒發、而且這裡完全沒有紀錄：打卡鐘沒叫醒它，點 1F 打卡鐘看金鑰 GH_PAT 是否過期。",
         "有紀錄但失敗：看下面紀錄卡在哪一步。常見是 LINE 本月額度用完，群組推播是按群組人數扣則數。",
         "當月用 A 還是 B 帳號由 hopekids-bot 的 account_b_months.txt 決定，服事群組裡的 bot 要跟它一致。",
         "想讓某一週不發：把日期寫進 hopekids-bot 的 skip_dates.txt。",
+        "網站服事表沒換成新的一週：它跟著這個工作一起更新（hopekids-bot 的 data/serve.json），先看這次有沒有成功；讀不到「01 排班主控」時這個工作會標成失敗。",
         "補發：私訊 bot「本週服事夥伴」，或在 GitHub 這個工作的頁面按 Run workflow。",
       ] },
     "hopekids-bot|.github/workflows/unavailable_form.yml": { name: "表單姐", char: "表", role: "無法服事日期表單提醒", color: "#ff7a59",
