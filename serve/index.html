@@ -152,6 +152,12 @@
   .agenda .ag-with{display:block; font-size:.84rem; color:var(--ink-2); margin-top:2px;}
   .agenda .ag-guide{display:block; font-size:.88rem; color:var(--ink-2); margin-top:4px; white-space:pre-line;}
   .agenda .tag{margin-left:6px;}
+  /* 自己的任務：整列黃底＋左側色條，崗位用實心黃標籤，跟「全體」列一眼分開 */
+  .agenda li.own a{background:#fff2c4; box-shadow:inset 6px 0 0 var(--sun-deep); border-top-color:#fbe3a0;}
+  .agenda li.own a:hover,.agenda li.own a:focus-visible{background:#ffe9a6;}
+  .agenda li.own .ag-role{display:inline-block; background:var(--sun); color:var(--sun-ink); padding:1px 9px; border-radius:7px;}
+  .agenda li.own .tm{color:var(--sun-ink);}
+  .agenda li.own .ag-with,.agenda li.own .ag-guide,.agenda li.own .ag-seg{color:#5e4a22;}
   .agenda li.common a{padding-top:7px; padding-bottom:7px;}
   .agenda li.common .ag-role{font-weight:700; color:var(--ink-2);}
   .agenda li.common .tm{color:var(--muted); font-size:.92rem;}
@@ -171,7 +177,7 @@
     padding:8px 13px; min-height:40px; border-radius:999px; background:#fff; border:1.5px solid var(--line); font-size:.86rem; font-weight:700;
   }
   .index a b{font-variant-numeric:tabular-nums; font-weight:900;}
-  .index a.mine-on{background:var(--sun-soft); border-color:var(--sun);}
+  .index a.mine-on{background:var(--sun); border-color:var(--sun-deep); color:var(--sun-ink);}
   .index a.live-on{border-color:var(--coral);}
   .index a:focus-visible{outline:3px solid var(--sun-deep); outline-offset:1px;}
 
@@ -199,7 +205,10 @@
   .role{font-size:.8rem; font-weight:900; padding:3px 9px; border-radius:8px; background:var(--sun-soft); color:#6b4e00;}
   .c-teal .role{background:var(--teal-soft); color:var(--teal-ink);}
   .c-coral .role{background:var(--coral-soft); color:var(--coral-ink);}
-  .task.is-me .role{outline:2px solid var(--sun-deep);}
+  .task.is-me{background:#fff2c4; box-shadow:inset 5px 0 0 var(--sun-deep); border-radius:12px; margin:4px -6px; padding:8px 10px 8px 14px; border-top-color:transparent;}
+  .task.is-me + .task{border-top-color:transparent;}
+  .task.is-me .role{background:var(--sun); color:var(--sun-ink);}
+  .task.is-me .guide{color:#5e4a22;}
   .guide{margin:6px 0 0; font-size:.9rem; color:var(--ink-2); white-space:pre-line;}
 
   /* ---------- 月份班表 ---------- */
@@ -219,7 +228,8 @@
   .wk .r{display:grid; grid-template-columns:96px 1fr; gap:8px; align-items:start;}
   .wk dt{font-size:.84rem; font-weight:700; color:var(--ink-2); padding-top:3px;}
   .wk dd{margin:0; display:flex; flex-wrap:wrap; gap:5px;}
-  .wk .r.is-me dt{color:var(--ink); font-weight:900;}
+  .wk .r.is-me{background:#fff2c4; box-shadow:inset 5px 0 0 var(--sun-deep); border-radius:10px; margin:0 -8px; padding:5px 8px 5px 13px;}
+  .wk .r.is-me dt{color:var(--sun-ink); font-weight:900;}
   .wk.empty p{margin:6px 0 0; color:var(--ink-2);}
   .mm{background:var(--card); border:2px solid var(--sun); border-radius:20px; overflow:hidden; margin-bottom:14px; box-shadow:0 12px 26px rgba(242,169,0,.22);}
   .mm h2{margin:0; padding:12px 16px; background:var(--sun); color:var(--sun-ink); font-size:1.1rem; font-weight:900;}
@@ -308,8 +318,6 @@
   </main>
 
   <footer>
-    <p>每週三 10:00 跟著 LINE 推播一起更新</p>
-    <p>班表有問題，請找當週主責</p>
     <p class="hk">Hope Kids</p>
   </footer>
   <noscript><p class="err">這一頁需要開啟 JavaScript 才能顯示服事表。</p></noscript>
@@ -512,7 +520,7 @@
       }
       const mates = t.people.filter(p => p !== name);
       const role = isAllRole(t.role) ? t.segment : t.role;
-      return `<li><a href="#${t._slot}"><span class="tm">${esc(t.start || t.time)}${t.end ? `<small>–${esc(t.end)}</small>` : ""}</span>
+      return `<li class="own"><a href="#${t._slot}"><span class="tm">${esc(t.start || t.time)}${t.end ? `<small>–${esc(t.end)}</small>` : ""}</span>
         <span class="ag-main"><span class="ag-role">${esc(role)}</span>${role !== t.segment ? `<span class="ag-seg">${esc(t.segment)}</span>` : ""}${day.clash.has(t) ? `<span class="tag warn">同時段還有任務</span>` : ""}${isLive(t) ? `<span class="tag live">進行中</span>` : ""}
           ${mates.length ? `<span class="ag-with">和 ${mates.map(esc).join("、")}</span>` : ""}
           ${t.guide ? `<span class="ag-guide">${esc(t.guide)}</span>` : ""}</span></a></li>`;
